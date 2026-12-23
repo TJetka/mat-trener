@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Pisklę dostaje od 4 do 5 ryb dziennie. Sprawdź, po ilu dniach może mieć dokładnie 26 ryb. Potem odejmij tę liczbę od wszystkich rozdanych ryb.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "3a9811886f19ccde054a7943288a706e67aa8220b6025592a8b89f03e0a6b83a",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "8fe9eaf8896454b0a39393712c08761e7957265b055f56745b9860834e5fe8d4"
+  }
+}

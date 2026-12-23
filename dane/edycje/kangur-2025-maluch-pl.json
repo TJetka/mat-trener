@@ -1,0 +1,157 @@
+{
+  "id_edycji": "kangur-2025-maluch-pl",
+  "id_konkursu": "kangur",
+  "rok": 2025,
+  "kategoria": "maluch",
+  "klasy": [
+    3,
+    4
+  ],
+  "wariant": "pl",
+  "oczekiwane": [
+    {
+      "numer": 1,
+      "punkty": 3
+    },
+    {
+      "numer": 2,
+      "punkty": 3
+    },
+    {
+      "numer": 3,
+      "punkty": 3
+    },
+    {
+      "numer": 4,
+      "punkty": 3
+    },
+    {
+      "numer": 5,
+      "punkty": 3
+    },
+    {
+      "numer": 6,
+      "punkty": 3
+    },
+    {
+      "numer": 7,
+      "punkty": 3
+    },
+    {
+      "numer": 8,
+      "punkty": 3
+    },
+    {
+      "numer": 9,
+      "punkty": 4
+    },
+    {
+      "numer": 10,
+      "punkty": 4
+    },
+    {
+      "numer": 11,
+      "punkty": 4
+    },
+    {
+      "numer": 12,
+      "punkty": 4
+    },
+    {
+      "numer": 13,
+      "punkty": 4
+    },
+    {
+      "numer": 14,
+      "punkty": 4
+    },
+    {
+      "numer": 15,
+      "punkty": 4
+    },
+    {
+      "numer": 16,
+      "punkty": 4
+    },
+    {
+      "numer": 17,
+      "punkty": 5
+    },
+    {
+      "numer": 18,
+      "punkty": 5
+    },
+    {
+      "numer": 19,
+      "punkty": 5
+    },
+    {
+      "numer": 20,
+      "punkty": 5
+    },
+    {
+      "numer": 21,
+      "punkty": 5
+    },
+    {
+      "numer": 22,
+      "punkty": 5
+    },
+    {
+      "numer": 23,
+      "punkty": 5
+    },
+    {
+      "numer": 24,
+      "punkty": 5
+    }
+  ],
+  "czas_sekundy": 4500,
+  "punktacja": {
+    "start_cwiartki": 96,
+    "kara_cwiartki_za_punkt": 1
+  },
+  "wersja_regul": "kangur-maluch-v1",
+  "zrodlo_regul": "https://www.kangur-mat.pl/zasady.php",
+  "reguly_sprawdzone": true,
+  "budzety_sekundy": {
+    "3": 120,
+    "4": 180,
+    "5": 270
+  },
+  "publikacja": {
+    "decyzja": "Właściciel projektu, 2026-12-23",
+    "podstawa": "Publish reviewed material from both collections with source attribution.",
+    "zadania": "wszystkie"
+  },
+  "dokumenty": [
+    {
+      "id": "kangur-2025-maluch-pl-arkusz",
+      "rodzaj": "arkusz",
+      "organizator": "Kangourou Sans Frontières / TUWiNM",
+      "rok": 2025,
+      "id_konkursu": "kangur",
+      "kategoria": "maluch",
+      "wariant": "pl",
+      "wersja": "9b2f531cdbbe",
+      "url": "https://kangur-krakow.pl/pliki/zadania2025/M-2025-PL.pdf",
+      "plik": "2025-m.pdf",
+      "sha256": "9b2f531cdbbeac5d38ec978755d2cc167a94a3eef83a4ee193d30d5ca91ceb21",
+      "strony": 4
+    },
+    {
+      "id": "kangur-2025-maluch-pl-klucz",
+      "rodzaj": "klucz",
+      "organizator": "Kangourou Sans Frontières / TUWiNM",
+      "rok": 2025,
+      "id_konkursu": "kangur",
+      "kategoria": "maluch",
+      "wariant": "pl",
+      "wersja": "935f79c61f60",
+      "url": "https://kangur-krakow.pl/pliki/zadania2025/odpowiedzi2025.pdf",
+      "plik": "2025-key.pdf",
+      "sha256": "935f79c61f60865803a6036e27809866034f0c9e14d7de9794ce8de904eb44fe",
+      "strony": 1
+    }
+  ]
+}

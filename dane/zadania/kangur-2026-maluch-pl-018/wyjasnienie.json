@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Narysuj koło z pięcioma miejscami. Wstaw obie pary zgodnie ze stroną prawej i lewej ręki, a potem wykorzystaj warunek o Ani.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "1a60b2e1f3a6e55fe598c62b4f7c6725732f8ab9ca632e98742c9cdd665c5e9e",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "08df69f4960a0b4304460f22c116ef80faf0efab4c872a7dbaf443c94ae662af"
+  }
+}

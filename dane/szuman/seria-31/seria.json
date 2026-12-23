@@ -1,0 +1,134 @@
+{
+  "series": 31,
+  "source": "seria_31.pdf",
+  "sha256": "26a83f983d8ab0273ae20063727747ce889bfafe021c55b576a2c58b1dd1d3bb",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        89.85,
+        577.28,
+        312.67
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        325.07,
+        577.28,
+        488.97
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        501.37,
+        577.28,
+        694.68
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "brakujace-cyfry",
+      "page": 3,
+      "cropPt": [
+        24,
+        707.08,
+        577.28,
+        841.49
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        49.52,
+        577.28,
+        139.0
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "losowanie",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "topic": "wiek",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "zliczanie",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 12,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 13,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 14,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 15,
+      "topic": "geometria",
+      "page": 4
+    },
+    {
+      "number": 16,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        603.57,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "081f9409865ead415090a03bfa1bf04c72949c5ee5c44fdae0d216ea4966b704"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

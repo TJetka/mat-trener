@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Porównuj wysokości słupków, także po obrocie całej budowli. Tylko jeden słupek mógł zmaleć o jeden klocek.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "cb70f1c53f0c8b412e92c475aa1d073a2d7ca893bad6a0373eb455277acb14fe",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "fd7b000a09701a31a31cdbe004b52d7966b72372b5df3b6b7bc6c3cb84cb444c"
+  }
+}

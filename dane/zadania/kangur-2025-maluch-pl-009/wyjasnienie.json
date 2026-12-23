@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Najpierw oblicz liczbę wszystkich ciastek po dołożeniu i podziel ją przez trzy. Odejmij to, co Helenka miała już na talerzu.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "bf4aad71d832edb8e7bb1e24f4ce8b31bb2f4ac0df257f94a1369a57cbd46ac7",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "57190a175019c295e809d368281b05aef21a5a45506b92896180d4605014e464"
+  }
+}

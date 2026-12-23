@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Po obróceniu wokół pionowej krawędzi lewa strona staje się prawą. Ustal liczby na odwrocie 5 i 6, a potem dodaj dwie pozostałe szare liczby.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "8c768017fad8b435dfa93c71196fe17b571a4524a28c312889366dd70b91ef5b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "ebdb73c5dee7c6c7ab5f17a2fa9f160203c784d55e9c238a6666fb8852a4fdbf"
+  }
+}

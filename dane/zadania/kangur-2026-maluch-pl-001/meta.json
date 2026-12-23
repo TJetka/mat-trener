@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2026-maluch-pl-001",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 1,
+  "punkty": 3,
+  "latex": "zadanie.tex",
+  "grupa": "liczby",
+  "tag": "sumowanie",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      1
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "A",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 1"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "ffac720478e4da81edc408985f96133cbaa578b3485fa02ddf97f31815692d37"
+  }
+}

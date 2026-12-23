@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Narysuj wieżę i skreślaj po jednym żetonie. Po każdym skreśleniu zacznij liczenie miejsc na nowo od dołu.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "b25d68f2e0805aa44a948cae0a518488e4ead855705222f282e6c28d6a74b27f",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "ce7627e7671dc171790267fced7b78072b4141efb374987529f5ff46271b3066"
+  }
+}

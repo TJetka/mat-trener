@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Rozpatrz osobno środki krawędzi, sąsiadów usuniętych narożników oraz sąsiadów otworów na ścianach. Licz odsłonięte ścianki kostek w każdej grupie.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "7966723a152cbc5109316bc0a6b84b871bb588676121c81610d0c9dbd2fd1167",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "c157a2029e9b4541c2ba727947759398541f88cd1967dbcee2eeb525deb0dde3"
+  }
+}

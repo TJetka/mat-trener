@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zaznacz trzy puste pola. Sprawdzaj pary skoków, po których zyski i straty w każdym wierszu i każdej kolumnie się równoważą.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "83b125fcaebb13ae6c90176d85394b6d9094d8c8ef780713718ebbdf29e43f36",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "1ed11a7dc0fb1f26b8daad4f103fbb66f77bb9b03b2f127365a031ec454f4faa"
+  }
+}

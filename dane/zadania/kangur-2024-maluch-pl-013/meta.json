@@ -1,0 +1,36 @@
+{
+  "id": "kangur-2024-maluch-pl-013",
+  "id_edycji": "kangur-2024-maluch-pl",
+  "numer": 13,
+  "punkty": 4,
+  "latex": "zadanie.tex",
+  "grupa": "kombinatoryka",
+  "tag": "systematyczne-zliczanie",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2024-maluch-pl-arkusz",
+    "strony": [
+      3
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2024-maluch-pl-klucz",
+    "litera": "B",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 13"
+  },
+  "kadry_pt": {
+    "rysunek.png": [
+      114.966,
+      272.109,
+      476.19,
+      319.728
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "4451e00b30cee29c5249a190cc6c7202fe119c6cba7f4188e09b11138c586d2a"
+  }
+}

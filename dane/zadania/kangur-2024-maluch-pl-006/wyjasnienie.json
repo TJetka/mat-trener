@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Najmniejsze trzy różne dodatnie ceny to 1, 2 i 3 zł. Do sumy 7 zł brakuje złotówki. Którą cenę można zwiększyć, zachowując trzy różne ceny?",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "5ac9cc9025f336ace7ddf85fb88e50a88e131374f01ca9d4f0dba2076896b821",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "19e92867d47c849164a306a52245dcdfee2d6d6050d61b88163af028f65d6676"
+  }
+}

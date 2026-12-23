@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Po dodaniu wyników trzech ważeń każda bryła została policzona dwa razy.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "d53bbd94dec3bf016fb2259cb1883dc0984c442463bfe4b79c7f46e15957912e",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "25862d766eeae822f8ec6c183d32f6fe3bd30cfd27e23f6dfa4d17cd10a27926"
+  }
+}

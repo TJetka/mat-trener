@@ -1,0 +1,75 @@
+{
+  "id": "kangur-2025-maluch-pl-004",
+  "id_edycji": "kangur-2025-maluch-pl",
+  "numer": 4,
+  "punkty": 3,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "polozenie-figur",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2025-maluch-pl-arkusz",
+    "strony": [
+      1
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2025-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 4"
+  },
+  "kadry_widok_560px": {
+    "A.png": {
+      "uprightWidth": 560,
+      "rect": [
+        63,
+        582,
+        129,
+        637
+      ]
+    },
+    "B.png": {
+      "uprightWidth": 560,
+      "rect": [
+        156,
+        582,
+        221,
+        637
+      ]
+    },
+    "C.png": {
+      "uprightWidth": 560,
+      "rect": [
+        248,
+        582,
+        312,
+        637
+      ]
+    },
+    "D.png": {
+      "uprightWidth": 560,
+      "rect": [
+        339,
+        582,
+        405,
+        637
+      ]
+    },
+    "E.png": {
+      "uprightWidth": 560,
+      "rect": [
+        430,
+        582,
+        497,
+        637
+      ]
+    }
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "d75eb84a53bcdb0f55c4a130ec0c27f39e63117413063466daf18d03ae1008b1"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "series": 26,
+  "source": "seria_26.pdf",
+  "sha256": "1401c8d9ec62aa276d0741213b7850af62d6b46b33d66f7a433a19d6662a73fc",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        95.91,
+        577.28,
+        323.03
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        335.43,
+        577.28,
+        499.55
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        511.95,
+        577.28,
+        705.89
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "brakujace-cyfry",
+      "page": 3,
+      "cropPt": [
+        24,
+        718.29,
+        577.28,
+        841.49
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        51.49,
+        577.28,
+        139.77
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        198.34,
+        577.28,
+        376
+      ]
+    },
+    {
+      "number": 8,
+      "topic": "logika",
+      "page": 4,
+      "cropPt": [
+        316,
+        378,
+        552,
+        591
+      ]
+    },
+    {
+      "number": 9,
+      "topic": "losowanie",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "miary",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "zliczanie",
+      "page": 4
+    },
+    {
+      "number": 12,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 13,
+      "topic": "podzial",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "a1b8b387187a47be6754fab71dcb7fec4a4126bbf8269bbbd43191dcf572d5d5"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

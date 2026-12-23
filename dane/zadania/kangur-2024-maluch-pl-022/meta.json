@@ -1,0 +1,36 @@
+{
+  "id": "kangur-2024-maluch-pl-022",
+  "id_edycji": "kangur-2024-maluch-pl",
+  "numer": 22,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "eliminacja-mozliwosci",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2024-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2024-maluch-pl-klucz",
+    "litera": "C",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 22"
+  },
+  "kadry_pt": {
+    "rysunek.png": [
+      434.694,
+      389.116,
+      551.02,
+      465.986
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "2c3e1302b93c82b244a1e37b03fad3f252504eabddfc6dad4b68e61bf013043d"
+  }
+}

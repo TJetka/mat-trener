@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Śledź każdą dostępną drogę, omijając ściany. Możesz także zacząć od drugiego szarego pola.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "12404a3c3a24c98f92c01c2019edb44e420aee95751ab87109c98200dd574668",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "ba64ed49a12532d8263a26e808ff454ae5f46c2b02f2a560f77ff2e2f4f7c1d3"
+  }
+}

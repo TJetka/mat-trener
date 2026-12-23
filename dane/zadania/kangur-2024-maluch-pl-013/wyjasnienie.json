@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Wypisz układy z jednym środkiem, potem z dwoma i trzema. W każdym sprawdź połączenie głowy i ogona z sąsiednimi puzzlami.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "4451e00b30cee29c5249a190cc6c7202fe119c6cba7f4188e09b11138c586d2a",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "51068f864e1504126418d39232e9f88302312f8f6afc53166c07bc3d9d2b246e"
+  }
+}

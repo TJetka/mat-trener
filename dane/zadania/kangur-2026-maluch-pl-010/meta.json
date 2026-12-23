@@ -1,0 +1,36 @@
+{
+  "id": "kangur-2026-maluch-pl-010",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 10,
+  "punkty": 4,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "podzial-figury",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      2
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 10"
+  },
+  "kadry_pt": {
+    "rysunek.png": [
+      412.245,
+      529.252,
+      550.34,
+      638.776
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "44dc932c530fba0baa7d737919102060b723e2d89b6524a95d53109fdec29822"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zwróć uwagę, których wartości brakuje w kolumnach i wierszach pytajników. Zera i szóstki mogą w każdym z nich wystąpić tylko raz.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "ae167aad3b2bf8ca38515ee6a31abae08de116f1df26f0bbe3153cf9b0129932",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "d7569739e41bcb7cbb90b31e1bc42dd29391fcc94d04e72fa18ba9b168ae1bc2"
+  }
+}

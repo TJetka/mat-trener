@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Ponowne dotknięcie tego samego pola cofa jego wcześniejszy wpływ. Rozważ najpierw zestawy dwóch różnych dotknięć, potem trzech.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "e77c56e58762d32249e07e9b688e867133dc85f608344b0297f95f21aa865d90",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "2df90a8ed62cd194a84edb62b5cddafb28a7322103402d9edf6989f54aaa0590"
+  }
+}

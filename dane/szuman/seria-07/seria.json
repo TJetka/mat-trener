@@ -1,0 +1,85 @@
+{
+  "series": 7,
+  "source": "seria_07.pdf",
+  "sha256": "4da6aa692a1e32d0e2665b0a5f2b238a28d36d3dad09fac9b48108ac12040d3f",
+  "answerPages": [
+    10
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        93.61,
+        577.28,
+        288.46
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        300.86,
+        577.28,
+        484.02
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 4,
+      "topic": "wiek",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "wiek",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "miary",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 8,
+      "topic": "ciagi",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        410,
+        87,
+        537,
+        211
+      ]
+    },
+    {
+      "number": 10,
+      "topic": "geometria",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "ce01388e2212dc7037fa8f3e6bb9d13358d5c1e166a12c4d3a496b67956b9d42"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

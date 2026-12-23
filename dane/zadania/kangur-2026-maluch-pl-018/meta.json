@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2026-maluch-pl-018",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 18,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "polozenie-figur",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      3
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "D",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 18"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "1a60b2e1f3a6e55fe598c62b4f7c6725732f8ab9ca632e98742c9cdd665c5e9e"
+  }
+}

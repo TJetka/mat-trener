@@ -1,0 +1,113 @@
+{
+  "series": 30,
+  "source": "seria_30.pdf",
+  "sha256": "83bf2d6545ab6aed551879d2930b9ba4ca19a9226b294f685c795e49cb740905",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        93.61,
+        577.28,
+        317.36
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        329.76,
+        577.28,
+        493.87
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        506.27,
+        577.28,
+        704.32
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "losowanie",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        62.49,
+        577.28,
+        223.66
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "zliczanie",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "zliczanie",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "czas",
+      "page": 4
+    },
+    {
+      "number": 12,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 13,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        495.88,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "9e1d82da1204efe13232b5500f3ccbd0e4d62cf464123b41776b069c1f8b4a18"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

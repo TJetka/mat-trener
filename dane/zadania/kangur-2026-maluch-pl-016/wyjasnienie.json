@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Przed przekazaniem ryb Emiś ma o cztery więcej niż Amiś. Wśród możliwych par poszukaj takiej, dla której średnia także występuje na liście połowów.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "cfcbb8977aebb51870a27c66717d5322fa9b87b8b9f01d1bfa0d85e995937555",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "365dd9c3d2bc8400d52551c6d440b6ceecac528705f9df85f2f29158266ea365"
+  }
+}

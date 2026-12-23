@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Dla każdej możliwej liczby chodziaków policz ich nogi i oczy. Sprawdź, czy pozostałe nogi i oczy można rozdzielić między patrzaki.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "399e640051e4d1dc7713190a7b67992032df12afecd983367eca8002e00e426c",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "85b9559d40ed9a083057a48be6cc5f1e4c203d1047348c0a54da3e4a8706435c"
+  }
+}

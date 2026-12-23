@@ -1,0 +1,66 @@
+{
+  "id": "kangur-2024-maluch-pl-008",
+  "id_edycji": "kangur-2024-maluch-pl",
+  "numer": 8,
+  "punkty": 3,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "obrot-figury",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2024-maluch-pl-arkusz",
+    "strony": [
+      2
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2024-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 8"
+  },
+  "kadry_pt": {
+    "rysunek.png": [
+      414.966,
+      227.211,
+      551.701,
+      297.959
+    ],
+    "A.png": [
+      64.626,
+      297.959,
+      144.218,
+      385.034
+    ],
+    "B.png": [
+      268.707,
+      297.959,
+      348.299,
+      385.034
+    ],
+    "C.png": [
+      471.429,
+      307.483,
+      551.02,
+      375.51
+    ],
+    "D.png": [
+      65.306,
+      390.476,
+      144.218,
+      461.905
+    ],
+    "E.png": [
+      470.748,
+      382.993,
+      551.02,
+      468.027
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "cb70f1c53f0c8b412e92c475aa1d073a2d7ca893bad6a0373eb455277acb14fe"
+  }
+}

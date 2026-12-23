@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2026-maluch-pl-023",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 23,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "minimum-maksimum",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "B",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 23"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "e77c56e58762d32249e07e9b688e867133dc85f608344b0297f95f21aa865d90"
+  }
+}

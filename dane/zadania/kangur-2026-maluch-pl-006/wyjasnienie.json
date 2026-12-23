@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Odrzuć najkrótszy ołówek i parę równych. Z dwóch pozostałych wybierz krótszy.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "4252f19015fb87723bc48d454a3719ae58857077418bcd08ad90b1bf3a368dfd",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "7f65b2891b2492421942442caaa051bb2332492b6f561fea5d630484885a4618"
+  }
+}

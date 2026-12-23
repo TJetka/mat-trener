@@ -1,0 +1,69 @@
+{
+  "series": 2,
+  "source": "seria_02.pdf",
+  "sha256": "6fb3d811a84a13e4e66fd7f6708cbfbec6b938ce563a9aae75fe13284f5714e7",
+  "answerPages": [
+    8
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "dzialania",
+      "page": 3
+    },
+    {
+      "number": 2,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        626.45,
+        577.28,
+        841.49
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 4,
+      "cropPt": [
+        24,
+        60.52,
+        577.28,
+        257
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 5,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 6,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "topic": "wiek",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "geometria",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "d240350d5ae9e2a391ec22704462fada3a7fec4ac76fa3b1201cc9ea11e043bf"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

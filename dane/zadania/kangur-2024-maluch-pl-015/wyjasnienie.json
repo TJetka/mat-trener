@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Rozpocznij od skrajnych okręgów. Jeden zawiera 6 i jeszcze jedną liczbę, drugi zawiera 3 i jeszcze jedną liczbę.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2838265b07abe3a513a594de995e32e3838152785e782f262831a139cc2b3286",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "9bb0cb0621a2862f65575d272470b86812658a1181e839ea88aa208fdc09eaca"
+  }
+}

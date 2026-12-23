@@ -1,0 +1,36 @@
+{
+  "id": "kangur-2026-maluch-pl-011",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 11,
+  "punkty": 4,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "obrot-figury",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      2
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 11"
+  },
+  "kadry_pt": {
+    "rysunek.png": [
+      471.429,
+      646.939,
+      550.34,
+      714.966
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "ec953f6ac6b1e242a1ed9f742e7c4bb9aab38f0f06b875b8d28d3fab2f28db1e"
+  }
+}

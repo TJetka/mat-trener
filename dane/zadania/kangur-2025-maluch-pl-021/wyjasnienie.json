@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Dwie gwiazdki ważą co najmniej 2 kg, a dwa kółka ważą co najwyżej 10 kg. Co to mówi o masie kwadratu?",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "1d655ee88b0d0769eeed8d517724b0e3a2587e869934e235df23f3292cfce248",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "7c8e0633d0fb745da986980a57361df5d9c76b7d86629eeaf53ab1f14cc5f7af"
+  }
+}

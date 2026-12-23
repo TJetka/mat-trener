@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zacznij od jedności. Potem uwzględnij przeniesienie przy dodawaniu dziesiątek. Nie musisz wyznaczać każdej z zakrytych cyfr osobno.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "bc18f7cb2f7fc33ffc4e6813f15b78a3ab5f6bcb37aab6a79f84ef8d13f36a09",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "bd26c63ad71cc006250b447e49da20d36266202f47b40b14df1611a613cc333a"
+  }
+}

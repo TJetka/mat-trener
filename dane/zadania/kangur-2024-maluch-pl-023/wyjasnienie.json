@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Policz ciastka każdej cechy na początku. Pierwsze dziecko musi od razu dostać 3, 6 albo 7 sztuk. Po jego wyborze ponownie policz to, co zostało.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "408c83cde40fc743518e60c4fa94d433488c90e4583db3782c4619af00866d3b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "554a2ca121f22e32f63808de5ed850e57b3fd4bf0646e3cb88572141b70ba048"
+  }
+}

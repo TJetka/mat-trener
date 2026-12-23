@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Prześledź po kolei kolory pól wokół środka. Po obrocie ich kolejność musi pozostać taka sama.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2209bc3e6297ca8f9f3d80373c40c92335ee54605e903de4b3101112888168e1",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "dba05ee3b382514e34261956fd33d985b7fa36a4c78f5f8b8519732aeb5eb508"
+  }
+}

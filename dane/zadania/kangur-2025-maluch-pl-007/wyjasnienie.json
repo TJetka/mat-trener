@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Wszystkie liczby zostaną wykorzystane. O wyniku decyduje, którą odejmiesz zamiast dodać.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "ef1799bffd4472dccbf24e79a49dce65fb567328470073eedfec884320da5631",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "6d0e922d622de2677232c5fd92deea7efb462e80440791a365ac92e6fde53f65"
+  }
+}

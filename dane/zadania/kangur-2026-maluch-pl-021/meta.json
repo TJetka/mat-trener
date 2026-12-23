@@ -1,0 +1,36 @@
+{
+  "id": "kangur-2026-maluch-pl-021",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 21,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "sumowanie",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 21"
+  },
+  "kadry_pt": {
+    "rysunek.png": [
+      446.259,
+      304.762,
+      551.02,
+      397.279
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "2a160a1d4cc03d0e8c904f3aca34bbc9bcfb9451b8398c606be263d79cc752b0"
+  }
+}

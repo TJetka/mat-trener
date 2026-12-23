@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Liczba 2 w rogu oznacza po jednym cukierku w dwóch sąsiednich przegródkach. Wykorzystaj te jedynki do odczytania następnych pól.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2c97cb705105522438993ba1c20143b42d9b7f013834473bd2342733523eecb0",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "29eb99902327cacebf4fcc7ea173156cca41cc8920021e31b5a0458986b8bce4"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "series": 5,
+  "source": "seria_05.pdf",
+  "sha256": "64f0854f885b4108d41fb7e3e8d43d13d35a241fa02bf318680a5b417d1d1d2e",
+  "answerPages": [
+    10
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        94.0,
+        577.28,
+        285.26
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 3,
+      "topic": "czas",
+      "page": 3
+    },
+    {
+      "number": 4,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        458.25,
+        577.28,
+        766.12
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "wiek",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "kwadraty-magiczne",
+      "page": 4,
+      "cropPt": [
+        400,
+        70,
+        535,
+        210
+      ]
+    },
+    {
+      "number": 9,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "miary",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "7b9dcc7e6ab35553916cb0b9fadcc4a12ae8b01ccc0f5854817a6d2423e3080b"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

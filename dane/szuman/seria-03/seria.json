@@ -1,0 +1,74 @@
+{
+  "series": 3,
+  "source": "seria_03.pdf",
+  "sha256": "ae57354c87e6b2bdf9b0c04c8d0e97f91cf3dd2c01207444b281182e97644349",
+  "answerPages": [
+    10
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "wiek",
+      "page": 3
+    },
+    {
+      "number": 2,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 3,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        161.59,
+        577.28,
+        432.92
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        445.32,
+        577.28,
+        641.89
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "ciagi",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "czas",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 8,
+      "topic": "wiek",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "losowanie",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "5f44b64b84d09153e2b7ea9bf3cfcd24ca440e7b31c8ae8c07abb3ef77fc7c1d"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

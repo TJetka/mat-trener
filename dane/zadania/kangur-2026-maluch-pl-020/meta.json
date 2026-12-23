@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2026-maluch-pl-020",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 20,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "kombinatoryka",
+  "tag": "reszta-z-dzielenia",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 20"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "413806e4ffe1cf396737b0c6fe255219d6d3465029eb74565c87c4bb79e931df"
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "series": 28,
+  "source": "seria_28.pdf",
+  "sha256": "a9d39e5beb75c03f717b6842bf99a45a3b82b58f4d249d3cc93857285d663f0b",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        90.78,
+        577.28,
+        314.52
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        326.92,
+        577.28,
+        493.87
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        506.27,
+        577.28,
+        703.05
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "losowanie",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        94.22,
+        577.28,
+        253
+      ]
+    },
+    {
+      "number": 8,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        370,
+        255,
+        548,
+        422
+      ]
+    },
+    {
+      "number": 9,
+      "topic": "ciagi",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "zliczanie",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "miary",
+      "page": 4
+    },
+    {
+      "number": 12,
+      "topic": "zliczanie",
+      "page": 4
+    },
+    {
+      "number": 13,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 14,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        602.0,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "5dfcd1510d0750137d67be2f356a542a9cdc28e563582ff91556514c33235224"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

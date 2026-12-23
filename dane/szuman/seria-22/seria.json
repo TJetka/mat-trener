@@ -1,0 +1,119 @@
+{
+  "series": 22,
+  "source": "seria_22.pdf",
+  "sha256": "287718a6b1e96c2e41410820a8fd0c5f35ffbc7c57bd68114251e3d65ee84e32",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        93.61,
+        577.28,
+        297.52
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 3,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        361.76,
+        577.28,
+        527.92
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "miary",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        577.71,
+        577.28,
+        841.49
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        62.49,
+        577.28,
+        240.67
+      ]
+    },
+    {
+      "number": 7,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "wiek",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 12,
+      "topic": "brakujace-cyfry",
+      "page": 4,
+      "cropPt": [
+        24,
+        543.89,
+        577.28,
+        635.54
+      ]
+    },
+    {
+      "number": 13,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        636.94,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "1210c0a42f9d7eabf25d32d274da65597b67c61048aaa5e19039f7d8771fc08a"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

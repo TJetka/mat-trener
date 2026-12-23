@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Porównaj przesunięcie między dwoma końcami ścieżki z kształtem każdego elementu. Sprawdź, czy końce łączą się bokami.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "4261b9a54458bad151b825662735bfb5f6de96515b3a19ebb4d61dc8a351c7a8",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "c7b24b09ca47a3ff6ad81edf5f773d433f3c3f74159174cba5a1f41c811ae211"
+  }
+}

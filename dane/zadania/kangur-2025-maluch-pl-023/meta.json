@@ -1,0 +1,39 @@
+{
+  "id": "kangur-2025-maluch-pl-023",
+  "id_edycji": "kangur-2025-maluch-pl",
+  "numer": 23,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "uklad-warunkow",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2025-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2025-maluch-pl-klucz",
+    "litera": "D",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 23"
+  },
+  "kadry_widok_560px": {
+    "rysunek.png": {
+      "uprightWidth": 560,
+      "rect": [
+        398,
+        551,
+        501,
+        662
+      ]
+    }
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "8098f56ce01feb975c7cad5810a704b99633275182d7a3d1c289b35f27a7a62c"
+  }
+}

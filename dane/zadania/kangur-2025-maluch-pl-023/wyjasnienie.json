@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Każde kółko leży na dwóch prostych. Dodając sumy ze wszystkich prostych, policzysz każdą liczbę dwa razy.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "8098f56ce01feb975c7cad5810a704b99633275182d7a3d1c289b35f27a7a62c",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "a37615bfa7eec211a6657193d4db78c0903913d6798ba56add5c00142a77319d"
+  }
+}

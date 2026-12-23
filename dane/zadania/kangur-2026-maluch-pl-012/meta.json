@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2026-maluch-pl-012",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 12,
+  "punkty": 4,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "eliminacja-mozliwosci",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      3
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "B",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 12"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "d6a63339f23e7ad9dcacb79b293691479ba9379ab82661bd8dec44d38bb49f04"
+  }
+}

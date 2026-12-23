@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Najpierw porównaj największe składniki. Już sama liczba 202 przewyższa każdą z pozostałych sum.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "19ddbbee4d5ce453f8ca465509ab2aab610caa815881bd63a1423e8efe3ba82b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "264bd019cb1a4021392be7f7322e1a5820870b22ada0edd6190b98088a2e2d2d"
+  }
+}

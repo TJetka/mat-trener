@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Ustal, kto mógł kupić największą porcję: Ignaś ma najmniejszą, a Helenka nie ma smaku największej porcji.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "a58efb495223e4442e4465f929bacb757aa2fabe2170aca5806e63487075b6db",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "902e267dcf57a0715681d5757d4e8e4cf9feddab487ce585d51f914bc89c0035"
+  }
+}

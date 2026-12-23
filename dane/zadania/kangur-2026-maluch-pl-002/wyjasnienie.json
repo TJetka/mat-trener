@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Sprawdź, który przybór skończy się pierwszy. Każdy zestaw potrzebuje jednego pędzelka.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "afbbfc427c55e7bd4d4c7a40f7845e3c5daf351e57d616d4c53d04e617253676",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "0ba8d041484534d25eef4fe8f0682053e72c902ee9b8659c6d4a0e3409e01ded"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Dodaj sumy z trzech boków. Liczby w wierzchołkach zostały policzone dwa razy. Wykorzystaj jeszcze sumę na dolnym boku.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2a160a1d4cc03d0e8c904f3aca34bbc9bcfb9451b8398c606be263d79cc752b0",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "5f3d1a364c786dc8f0f1651835e2ae34fb4b072d702285d8f957d4607afd56bf"
+  }
+}

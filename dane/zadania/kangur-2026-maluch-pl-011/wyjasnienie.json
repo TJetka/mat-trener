@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Obejdź budowlę w myśli. Lewa i prawa strona zamienią się miejscami, a każdy widoczny kolor trzeba zastąpić kolorem przeciwległej ścianki.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "ec953f6ac6b1e242a1ed9f742e7c4bb9aab38f0f06b875b8d28d3fab2f28db1e",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "48c35df23f0678dd3c7d4e37b944c6bdccc4e5c1e52668f5ecff023249238a14"
+  }
+}

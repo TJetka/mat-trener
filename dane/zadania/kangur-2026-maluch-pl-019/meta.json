@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2026-maluch-pl-019",
+  "id_edycji": "kangur-2026-maluch-pl",
+  "numer": 19,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "systematyczne-zliczanie",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2026-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2026-maluch-pl-klucz",
+    "litera": "A",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 19"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "7966723a152cbc5109316bc0a6b84b871bb588676121c81610d0c9dbd2fd1167"
+  }
+}

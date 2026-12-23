@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Śledź jeden koniec sznurka przez kolejne skrzyżowania. Sprawdź, czy przechodzi przez pętlę w taki sposób, że nie może się z niej wysunąć.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "d75eb84a53bcdb0f55c4a130ec0c27f39e63117413063466daf18d03ae1008b1",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "e7482d4b1f0f23d3b9427e3f71e237f76e3206347853d38985aaa01ec7570f82"
+  }
+}

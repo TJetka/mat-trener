@@ -1,0 +1,30 @@
+% Run LuaLaTeX in this directory. The question files remain the editable source.
+\documentclass[12pt,a4paper]{article}
+\usepackage[polish]{babel}
+\usepackage{fontspec,amsmath,amssymb,graphicx,multicol}
+\usepackage[hidelinks,pdfencoding=auto,pdftitle={Kółko matematyczne Szumana — klasa IV}]{hyperref}
+\usepackage[margin=2cm]{geometry}
+\setlength{\parindent}{0pt}
+\newcounter{seria}
+\newcounter{zadanie}
+\newcommand{\dwucyfry}[1]{\ifnum\value{#1}<10 0\fi\arabic{#1}}
+\newcommand{\folder}{seria-\dwucyfry{seria}}
+\newcommand{\plik}{\folder/z\dwucyfry{zadanie}.tex}
+\newenvironment{tresc}{\par\medskip\begin{minipage}{\linewidth}\textbf{\arabic{zadanie}.}\enspace}{\end{minipage}\par\medskip}
+\newcommand{\rysunek}[2]{\par\smallskip\includegraphics[width=.90\linewidth,height=.53\textheight,keepaspectratio]{\folder/#1}\par}
+\newcommand{\kolejnezadanie}{%
+  \IfFileExists{\plik}{\input{\plik}\stepcounter{zadanie}\kolejnezadanie}{}}
+\newcommand{\kolejnaseria}{%
+  \setcounter{zadanie}{1}%
+  \IfFileExists{\plik}{%
+    \clearpage\section*{Seria \arabic{seria}}%
+    \addcontentsline{toc}{section}{Seria \arabic{seria}}%
+    \kolejnezadanie\stepcounter{seria}\kolejnaseria}{}}
+\begin{document}
+{\LARGE\bfseries Kółko matematyczne Szumana}\par\medskip
+Klasa IV. Zadania ze Szkolnego Koła Matematycznego w Szczecinie.\par
+\begin{multicols}{2}
+\tableofcontents
+\end{multicols}
+\setcounter{seria}{1}\kolejnaseria
+\end{document}

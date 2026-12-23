@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2024-maluch-pl-009",
+  "id_edycji": "kangur-2024-maluch-pl",
+  "numer": 9,
+  "punkty": 4,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "uklad-warunkow",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2024-maluch-pl-arkusz",
+    "strony": [
+      2
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2024-maluch-pl-klucz",
+    "litera": "C",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 9"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "9ab307ca50b25c6be4d426444c1ace7abe78faacd294628584f3847e61b4facf"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Poszukaj pola, na które nie prowadzi żadna strzałka. Potem przejdź całą trasę od tego pola.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "7d67e4ee83123ee16ba68eff7e9ae7d66566281eb6ccf949f6bcd6d2489ef829",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "1dc8c05d858457e1f0e9a9b30c02c4e70d8866e2ee1d4aef8e933b7e8c106084"
+  }
+}

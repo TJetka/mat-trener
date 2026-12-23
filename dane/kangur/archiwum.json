@@ -1,0 +1,494 @@
+{
+  "source": "https://kangur-krakow.pl/viewpage.php?page_id=68",
+  "rules": "https://www.kangur-mat.pl/zasady.php",
+  "attribution": "Kangourou Sans Frontières / TUWiNM · archiwum Małopolskiego Stowarzyszenia Matematycznego Kangur",
+  "publication": "Publish reviewed material from both collections with source attribution.",
+  "review": "Codex, 2026-12-23. Matched the Maluch column, numbered rows, paper sections and page boundaries.",
+  "editions": [
+    {
+      "year": 2010,
+      "ends": [
+        6,
+        13,
+        19,
+        24
+      ],
+      "answers": "DCCCDACBEBBDDCDAECDDEBDE",
+      "documents": [
+        {
+          "year": 2010,
+          "part": "M1",
+          "url": "https://kangur-krakow.pl/pliki/zadania2010/2010M-1.pdf",
+          "file": "2010-m1.pdf",
+          "sha256": "6018b8b1ed9c855cfeb2ceff2afb64836ed5dd38858382f181430b0b6e439205"
+        },
+        {
+          "year": 2010,
+          "part": "M2",
+          "url": "https://kangur-krakow.pl/pliki/zadania2010/2010M-2.pdf",
+          "file": "2010-m2.pdf",
+          "sha256": "396028c1f7bcc2ed9a2f8ac21d45526007dfc9f66282966d16c59b66dcd4bd3e"
+        },
+        {
+          "year": 2010,
+          "part": "M3",
+          "url": "https://kangur-krakow.pl/pliki/zadania2010/2010M-3.pdf",
+          "file": "2010-m3.pdf",
+          "sha256": "e926a464024afd153c9d506e934ba9e2711890247eb996cafb367b2b56139845"
+        },
+        {
+          "year": 2010,
+          "part": "M4",
+          "url": "https://kangur-krakow.pl/pliki/zadania2010/2010M-4.pdf",
+          "file": "2010-m4.pdf",
+          "sha256": "2f461f5b32a30bb8e285e3e69f76411e96db710b59139c99c5e7d48dee0349cd"
+        },
+        {
+          "year": 2010,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/images/odpowiedzi_2010.jpg",
+          "file": "2010-key.jpg",
+          "sha256": "15213a3c4bf5dda1e5044f2120e7fa358597480e263b3bb6f5a54be87822e6d9"
+        }
+      ]
+    },
+    {
+      "year": 2011,
+      "ends": [
+        5,
+        13,
+        20,
+        24
+      ],
+      "answers": "AACEBABDCBBCEADCACCCEDAE",
+      "documents": [
+        {
+          "year": 2011,
+          "part": "M1",
+          "url": "https://kangur-krakow.pl/polska_2011/m1.jpg",
+          "file": "2011-m1.jpg",
+          "sha256": "0165d63055748ace2bfa82f1e4cf5b3acf13b01687cdd127e67ac94ae669a8ff"
+        },
+        {
+          "year": 2011,
+          "part": "M2",
+          "url": "https://kangur-krakow.pl/polska_2011/m2.jpg",
+          "file": "2011-m2.jpg",
+          "sha256": "f6c668fbf98192215424f057f96481836ea0e4d6fe4ea3d1af6487c1b3a9f41f"
+        },
+        {
+          "year": 2011,
+          "part": "M3",
+          "url": "https://kangur-krakow.pl/polska_2011/m3.jpg",
+          "file": "2011-m3.jpg",
+          "sha256": "913642deea31f35ce026e816c2e6dca6e63a9d568a252291c58170c45bfb3f73"
+        },
+        {
+          "year": 2011,
+          "part": "M4",
+          "url": "https://kangur-krakow.pl/polska_2011/m4.jpg",
+          "file": "2011-m4.jpg",
+          "sha256": "bf2d457e9db6c16b8df11252e6e9d312bc4242ee78e52d1d602eda43cfc503f5"
+        },
+        {
+          "year": 2011,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/images/odpowiedzi_2011.jpg",
+          "file": "2011-key.jpg",
+          "sha256": "88e8eda1f888820fddf29d5ede993e2f307fedad4b9a6102ac73dbbfd85eda22"
+        }
+      ]
+    },
+    {
+      "year": 2012,
+      "ends": [
+        4,
+        11,
+        18,
+        24
+      ],
+      "answers": "ADBCBECDECECBCBDDDEEEDCD",
+      "documents": [
+        {
+          "year": 2012,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2012/m_2012.pdf",
+          "file": "2012-m.pdf",
+          "sha256": "0106e7e4e2bd9d83053340a4267a96d1e474d2c9e120857cead047410d8ddfb7"
+        },
+        {
+          "year": 2012,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2012/2012-odpowiedzi.pdf",
+          "file": "2012-key.pdf",
+          "sha256": "4c6aa47d20a706717782598bb8763ff1b4a1cfd997217d564a63e774c46687a8"
+        }
+      ]
+    },
+    {
+      "year": 2013,
+      "ends": [
+        4,
+        11,
+        18,
+        24
+      ],
+      "answers": "DDBCDBEBEDDAEBBDCBDCEBBC",
+      "documents": [
+        {
+          "year": 2013,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2013/m_2013.pdf",
+          "file": "2013-m.pdf",
+          "sha256": "2b486b3c91764eb59c2b9636fcf1d492d1703820d747473e79c83086348d5d31"
+        },
+        {
+          "year": 2013,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2013/2013-odpowiedzi.pdf",
+          "file": "2013-key.pdf",
+          "sha256": "53834309dff7a5b482690ae96bbcf2487c31244c601b6cb20f1b31e8fd416fc0"
+        }
+      ]
+    },
+    {
+      "year": 2014,
+      "ends": [
+        5,
+        13,
+        18,
+        24
+      ],
+      "answers": "DDDAAEEEBEEBDBCBCCDBDBDD",
+      "documents": [
+        {
+          "year": 2014,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2014/m_2014.pdf",
+          "file": "2014-m.pdf",
+          "sha256": "7038ca3ef435404616dbc55a0b4a6e85fb0a24674e20e6788f92f928e6e73328"
+        },
+        {
+          "year": 2014,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2014/2014-odpowiedzi.pdf",
+          "file": "2014-key.pdf",
+          "sha256": "d731b676c5b79f00c12d8f18c77b5de97d0dfc48eabcef474ccd0972d8327909"
+        }
+      ]
+    },
+    {
+      "year": 2015,
+      "ends": [
+        4,
+        10,
+        17,
+        24
+      ],
+      "answers": "EAECEEBDADBBCBDCACADECEC",
+      "documents": [
+        {
+          "year": 2015,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2015/m_2015.pdf",
+          "file": "2015-m.pdf",
+          "sha256": "db135f89874b7aaa9646d43ca158ddd8a1808457adbb44d52f5786583a190084"
+        },
+        {
+          "year": 2015,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/downloads/2015-odpowiedzi.pdf",
+          "file": "2015-key.pdf",
+          "sha256": "5b703daf26514015b6c5b8d3111caae2a7ae686e46ea403f4568884bcc0cddb6"
+        }
+      ]
+    },
+    {
+      "year": 2016,
+      "ends": [
+        5,
+        13,
+        20,
+        24
+      ],
+      "answers": "EEADDCBECABBADACEDEEBDBC",
+      "documents": [
+        {
+          "year": 2016,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2016/m_2016.pdf",
+          "file": "2016-m.pdf",
+          "sha256": "07c578e484c9000298dc54ba54dce5fe350cde5b71a10de2839cac85798bf8c7"
+        },
+        {
+          "year": 2016,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2016/odpowiedzi_2016.pdf",
+          "file": "2016-key.pdf",
+          "sha256": "93934e6263d25288eeb73f1e804cf543d65016faef9c83124df8107bc2369d6a"
+        }
+      ]
+    },
+    {
+      "year": 2017,
+      "ends": [
+        6,
+        11,
+        18,
+        24
+      ],
+      "answers": "ABDCEBACAECDDDCBEBADCEBD",
+      "documents": [
+        {
+          "year": 2017,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2017/m_2017.pdf",
+          "file": "2017-m.pdf",
+          "sha256": "e4b3c041245ecae41781d52d35db7c8cf31ecbf552f0844fe372110810498a77"
+        },
+        {
+          "year": 2017,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2017/odpowiedzi_2017.pdf",
+          "file": "2017-key.pdf",
+          "sha256": "affb17bf4a76737a16df569bda1056b6e50850761b0e90f197f189a49a1907d0"
+        }
+      ]
+    },
+    {
+      "year": 2018,
+      "ends": [
+        6,
+        13,
+        19,
+        24
+      ],
+      "answers": "BECDDEBAEDEBCCEBBAEDBCDE",
+      "documents": [
+        {
+          "year": 2018,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2018/m_2018.pdf",
+          "file": "2018-m.pdf",
+          "sha256": "543d0ed6bee93c9582e9c7df5de465c1952028a0d7cf8db772bc994eab9f2cbf"
+        },
+        {
+          "year": 2018,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2018/odpowiedzi2018.pdf",
+          "file": "2018-key.pdf",
+          "sha256": "372df9117055566ef689b0c8ffc1eed12f5a678057b5f0167f44dc8332d035d6"
+        }
+      ]
+    },
+    {
+      "year": 2019,
+      "ends": [
+        4,
+        12,
+        18,
+        24
+      ],
+      "answers": "AEDDBBEEECBADCDCEBBEDBDE",
+      "documents": [
+        {
+          "year": 2019,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2019/m_2019.pdf",
+          "file": "2019-m.pdf",
+          "sha256": "af4db840b6b2e00b38c0c0b7eeaefc8842a148459e3bb8652c3a954f691cff87"
+        },
+        {
+          "year": 2019,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2019/2019-odpowiedzi.pdf",
+          "file": "2019-key.pdf",
+          "sha256": "ddaee975c44058f1237f0fb89455ef2c219bca02f3a526c78595a32c08a2a40d"
+        }
+      ]
+    },
+    {
+      "year": 2020,
+      "ends": [
+        5,
+        11,
+        18,
+        24
+      ],
+      "answers": "DEAEADEECDDACBDBBBCDABCC",
+      "documents": [
+        {
+          "year": 2020,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2020/m_2020.pdf",
+          "file": "2020-m.pdf",
+          "sha256": "751928e58c86a176ae5e2a7190be2deeeb7660b23a80b0f50b763afd48482e0a"
+        },
+        {
+          "year": 2020,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2020/odpowiedzi2020.pdf",
+          "file": "2020-key.pdf",
+          "sha256": "2ab4c0a17764282b512752487ea1d62ff83b5a63f7f2afb6c62f97b37ee0cd40"
+        }
+      ]
+    },
+    {
+      "year": 2021,
+      "ends": [
+        6,
+        11,
+        17,
+        24
+      ],
+      "answers": "CCBDEDCDEEBACCBBDDADEAAE",
+      "documents": [
+        {
+          "year": 2021,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2021/m_2021.pdf",
+          "file": "2021-m.pdf",
+          "sha256": "e15d4b9e9b8a508c30121e0d6807e5c4e2aaefa25e415ad741f08e5c1f97baa3"
+        },
+        {
+          "year": 2021,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2021/odpowiedzi2021.pdf",
+          "file": "2021-key.pdf",
+          "sha256": "8b62400a332eeb64d0be25d1e79e3b8bf1f6704c517dc66e79b862bc1e32f62e"
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "ends": [
+        6,
+        12,
+        18,
+        24
+      ],
+      "answers": "ACCCBEDBACAAACDEBEBEEEDD",
+      "documents": [
+        {
+          "year": 2022,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2022/m_2022.pdf",
+          "file": "2022-m.pdf",
+          "sha256": "6930656d89ab1341f75c05483da349f3b895d6b2d09e94b9a257ac52c6346316"
+        },
+        {
+          "year": 2022,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2022/odpowiedzi2022.pdf",
+          "file": "2022-key.pdf",
+          "sha256": "b2babe035fb43db118c4337d906723d4996146b49b924b931fa2a06286e6cfca"
+        }
+      ]
+    },
+    {
+      "year": 2023,
+      "ends": [
+        4,
+        12,
+        18,
+        24
+      ],
+      "answers": "DECECCCEAABBDEACEDABBDDE",
+      "documents": [
+        {
+          "year": 2023,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2023/M-2023-PL.pdf",
+          "file": "2023-m.pdf",
+          "sha256": "9bcc29adcaf32ec6288e9966eb8801cc4bc363a31ba08955992487344db77cd7"
+        },
+        {
+          "year": 2023,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2023/odpowiedzi2023.pdf",
+          "file": "2023-key.pdf",
+          "sha256": "de37d9a32b7ec0e4c21955298ce20d4a9414b26959d6f5cec9badf8068d79b6b"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "ends": [
+        5,
+        10,
+        17,
+        24
+      ],
+      "answers": "EACBECBECADDBAABADEDBCED",
+      "documents": [
+        {
+          "year": 2024,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2024/M-2024-PL.pdf",
+          "file": "2024-m.pdf",
+          "sha256": "d79abbc62cc8fc7623e9a65ffaac599492ef5fe18fcc1951af80aca1d03ca0be"
+        },
+        {
+          "year": 2024,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2024/odpowiedzi2024.pdf",
+          "file": "2024-key.pdf",
+          "sha256": "7e30a8d4ce558c3e23b241ca6d14e39f0c5043c3b9e392e78bc875a10a1684e6"
+        }
+      ]
+    },
+    {
+      "year": 2025,
+      "ends": [
+        5,
+        12,
+        18,
+        24
+      ],
+      "answers": "ABAEEDEECBBCDEDABBCDCADC",
+      "documents": [
+        {
+          "year": 2025,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2025/M-2025-PL.pdf",
+          "file": "2025-m.pdf",
+          "sha256": "9b2f531cdbbeac5d38ec978755d2cc167a94a3eef83a4ee193d30d5ca91ceb21"
+        },
+        {
+          "year": 2025,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2025/odpowiedzi2025.pdf",
+          "file": "2025-key.pdf",
+          "sha256": "935f79c61f60865803a6036e27809866034f0c9e14d7de9794ce8de904eb44fe"
+        }
+      ]
+    },
+    {
+      "year": 2026,
+      "ends": [
+        5,
+        11,
+        18,
+        24
+      ],
+      "answers": "AAEDAACDBEEBCECDCDAEEBBA",
+      "documents": [
+        {
+          "year": 2026,
+          "part": "M",
+          "url": "https://kangur-krakow.pl/pliki/zadania2026/M-2026-PL.pdf",
+          "file": "2026-m.pdf",
+          "sha256": "dbc7c477875ca6aefd3ea01ef953fade5a4918d807a6b2a5a1614134a9ad41e5"
+        },
+        {
+          "year": 2026,
+          "part": "key",
+          "url": "https://kangur-krakow.pl/pliki/zadania2026/odpowiedzi2026.pdf",
+          "file": "2026-key.pdf",
+          "sha256": "1ea6c78dd6eaa92259df02dd0eb354f0e0dd4762f5ec6e01b9823a8dfc3aa715"
+        }
+      ]
+    }
+  ],
+  "sha256": "e0ce9aea66ef29639648516bbc84c9252e1617df3dc099f5b8e0b8c707bb1dd5"
+}

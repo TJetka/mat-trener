@@ -1,0 +1,130 @@
+{
+  "series": 18,
+  "source": "seria_18.pdf",
+  "sha256": "a28f9f28ce45e4922644ef14db061c41b765ce49d7b82c67ec79c018f2eccaf2",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        93.61,
+        577.28,
+        296.26
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "brakujace-cyfry",
+      "page": 3,
+      "cropPt": [
+        24,
+        308.66,
+        577.28,
+        394.64
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        407.04,
+        577.28,
+        586.21
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "miary",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "dzialania",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "czas",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "mosty",
+      "page": 4,
+      "cropPt": [
+        24,
+        125.94,
+        577.28,
+        352.52
+      ]
+    },
+    {
+      "number": 10,
+      "topic": "miary",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        406,
+        387,
+        527,
+        510
+      ]
+    },
+    {
+      "number": 12,
+      "topic": "logika",
+      "page": 4
+    },
+    {
+      "number": 13,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        525.62,
+        577.28,
+        567.9
+      ]
+    },
+    {
+      "number": 14,
+      "topic": "namioty",
+      "page": 4,
+      "cropPt": [
+        24,
+        580.3,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "50e677f94d1d263d5ef317cc40104475683fb68e6d3db5bc47eba43cc0ff515d"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

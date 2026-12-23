@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Prześledź zagięcie linii cięcia na obu rysunkach. Porównaj liczbę równych odcinków mieszczących się na bokach prostokąta i kwadratu.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "f7902433a925e5db43274dd6d9461e9f37963f2d81f77af4780910b2a2bbe9e1",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "7d10d6da16506ca214fb55a96e758d17276b3f62b07a51e7d7c4bbeb1b8e6164"
+  }
+}

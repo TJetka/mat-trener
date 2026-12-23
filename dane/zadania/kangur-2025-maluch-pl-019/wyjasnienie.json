@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Najpierw porównuj szklanki o równym poziomie płynu z kulkami. Więcej zanurzonych kulek oznacza mniej wody. Następnie porównaj wysokości na rysunku.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "163e3c319c10073323607aa87810ca7f5fcb81eec17cda6f8e3df1b2f48f4985",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "376d11722bfb4737d73394ef379194119cd688d9073999de70c38ee8b9a8e470"
+  }
+}

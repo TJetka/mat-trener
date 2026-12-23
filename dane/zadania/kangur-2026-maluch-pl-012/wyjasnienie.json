@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Tylko jeden zapis zaczyna się dwiema takimi samymi literami. Odszyfruj go, a potem podstaw poznane cyfry do pozostałych zapisów.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "d6a63339f23e7ad9dcacb79b293691479ba9379ab82661bd8dec44d38bb49f04",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "06413ad6bd68c793563966abcf05659392a76d54fc02e66e25c140092f846180"
+  }
+}

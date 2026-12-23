@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Na czterech zdjęciach jest razem 12 miejsc. Oblicz liczbę wystąpień każdej biedronki i od łącznej sumy kropek odejmij te widoczne.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "251b46dd1196725e669da5b5abb61b045730872da3582af4a46ee83fa6152c6d",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "c0ad2ea65f59c0cd73ed87200265af7f8d133d2a64276d310031a768dac9b878"
+  }
+}

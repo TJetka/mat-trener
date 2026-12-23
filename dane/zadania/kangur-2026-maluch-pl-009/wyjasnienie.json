@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Na każdym zdjęciu ustal, które z dwóch zwierząt jest dalej od bramy. Połącz trzy porównania w jedną kolejność.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "e4a0a769aaf43f9a2d128ad20eccabb16315bc2e20f3951c363c1d4284387eac",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "b4bbd3337fe8f74870148ba1351bd11c1e257c49001e7a707eaea3b1fe627631"
+  }
+}

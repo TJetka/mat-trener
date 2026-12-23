@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Każdy mały sześcian potrzebuje co najmniej jednego białego klocka. Szukaj widoków, które wymuszają zbudowanie całego małego sześcianu z białych klocków.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2e231578810dd81f074cf736cf7aa339f7f5dbe78e7a27fb27795aaec4c75a4b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "ea199877f30b4d9d1a7f0107b4671045387bfc59bd24cbe9c7e20e0b003fb649"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Sprawdź, które liczby w ogóle mogą być różnicami. Największa liczba nie może leżeć w dolnym rzędzie.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "1afd27b4203191b607cc959a75cbd32600492de3c0151cc2d708d1f7fc1d459b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "33780f966c1f34ef397c550ee20de24204e0a1b0dadfcfb02f59b4ff3b1b6a88"
+  }
+}

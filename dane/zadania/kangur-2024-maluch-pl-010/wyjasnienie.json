@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Sprawdź, kto w ogóle może dostać jabłko. Cztery osoby mają listy ulubionych owoców bez jabłka.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "6838f9c7f50e4ae411be2202b17ec939290b65ea9c04f3c600cbaf80110ca958",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "9ec033c1f800dc6a305b70a7212d1e4e8f0450775f5160f4c931a08a0751e189"
+  }
+}

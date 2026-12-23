@@ -1,0 +1,28 @@
+{
+  "id": "kangur-2025-maluch-pl-021",
+  "id_edycji": "kangur-2025-maluch-pl",
+  "numer": 21,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "miary",
+  "tag": "uklad-warunkow",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2025-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2025-maluch-pl-klucz",
+    "litera": "C",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 21"
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "1d655ee88b0d0769eeed8d517724b0e3a2587e869934e235df23f3292cfce248"
+  }
+}

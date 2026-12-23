@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zacznij na lewym końcu narysowanej trasy przy zoo. Odlicz kolejno trzy skoki, pamiętając, że krok ukośny zmienia i wiersz, i kolumnę.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "eea84b0e85d803a4fee2896c9dbfff1b6cc684cca14a53b71da4c94cd1515cff",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "3eec67888a6b382d9a827c2b12a959f1d18cc1f9a3f3e5907eb906055f8447cf"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "kangur-2024-maluch-pl-023",
+  "id_edycji": "kangur-2024-maluch-pl",
+  "numer": 23,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "eliminacja-mozliwosci",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2024-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2024-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 23"
+  },
+  "kadry_pt": {
+    "rysunek.png": [
+      154.422,
+      537.415,
+      438.776,
+      571.429
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "408c83cde40fc743518e60c4fa94d433488c90e4583db3782c4619af00866d3b"
+  }
+}

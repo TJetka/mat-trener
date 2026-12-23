@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Sprawdź osobno szerokość i wysokość całej figury. Wysokość po lewej to jeden długi i dwa krótkie boki prostokąta.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "9532b1d1f0c134696d28de808e215869618869b1c820770aa9ef54f9b7fa56ef",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "77d2419a597e75224c87a8ff66dc8791687340c6d4240b2745fa7a656267f100"
+  }
+}

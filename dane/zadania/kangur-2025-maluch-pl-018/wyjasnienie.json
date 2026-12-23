@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zapisz kolejność dzieci według wieku. Przeczytaj uważnie warunek o najmłodszym dziecku i wykorzystaj całkowite liczby lat.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "da42cdac3afd8b38836987044fb79879f8f14247fe4680e61c7d64d67569c074",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "a0400d62aa1ed3058b007cee6e4b3b4415875d7c60837c15bef766988b0279d7"
+  }
+}

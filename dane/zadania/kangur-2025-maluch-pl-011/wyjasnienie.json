@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Porcja małej owcy odpowiada dwóm dużym porcjom. Przelicz całość na porcje dużej owcy.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "0fd2d58c3cacdc5c2d82fd46191cef9995a0d09a6a66547442ed7aab83e06ae4",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "ed84a5bf0e15b4113d22051ab25388116ca5cc8689f6fc59c5fe98c74e54b1a5"
+  }
+}

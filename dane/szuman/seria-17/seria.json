@@ -1,0 +1,119 @@
+{
+  "series": 17,
+  "source": "seria_17.pdf",
+  "sha256": "a0b4fdd285f202ba4b17c6fe43d5839960287f176db5f760d5a43165312c6259",
+  "answerPages": [
+    10,
+    11
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        123.6,
+        577.28,
+        320.82
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        333.22,
+        577.28,
+        494.39
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "losowanie",
+      "page": 3
+    },
+    {
+      "number": 4,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "brakujace-cyfry",
+      "page": 3,
+      "cropPt": [
+        24,
+        633.69,
+        577.28,
+        737.09
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "dzialania",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 8,
+      "topic": "wiek",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "mosty",
+      "page": 4,
+      "cropPt": [
+        24,
+        204.53,
+        577.28,
+        431.11
+      ]
+    },
+    {
+      "number": 12,
+      "topic": "namioty",
+      "page": 4,
+      "cropPt": [
+        24,
+        443.51,
+        577.28,
+        610.46
+      ]
+    },
+    {
+      "number": 13,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        622.86,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "85fcf22cb4ea3cce796e766fb1da22af58c7f0c054b9cfafbc8b5c5c770a5607"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Trzy kolejne patyczki dają 6 cm. Po ośmiu pełnych trójkach jest 48 cm. Rozważ, jak dołożyć brakujące 2 cm.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "413806e4ffe1cf396737b0c6fe255219d6d3465029eb74565c87c4bb79e931df",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "32afd9d2b0cef7cf3c844195c0bafd9d1defc3352f37d4b987e45e387029d1d0"
+  }
+}

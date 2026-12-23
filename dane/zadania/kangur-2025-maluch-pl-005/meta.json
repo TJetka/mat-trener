@@ -1,0 +1,75 @@
+{
+  "id": "kangur-2025-maluch-pl-005",
+  "id_edycji": "kangur-2025-maluch-pl",
+  "numer": 5,
+  "punkty": 3,
+  "latex": "zadanie.tex",
+  "grupa": "logika",
+  "tag": "eliminacja-mozliwosci",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2025-maluch-pl-arkusz",
+    "strony": [
+      1
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2025-maluch-pl-klucz",
+    "litera": "E",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 5"
+  },
+  "kadry_widok_560px": {
+    "A.png": {
+      "uprightWidth": 560,
+      "rect": [
+        63,
+        674,
+        112,
+        724
+      ]
+    },
+    "B.png": {
+      "uprightWidth": 560,
+      "rect": [
+        158,
+        674,
+        207,
+        724
+      ]
+    },
+    "C.png": {
+      "uprightWidth": 560,
+      "rect": [
+        254,
+        674,
+        303,
+        724
+      ]
+    },
+    "D.png": {
+      "uprightWidth": 560,
+      "rect": [
+        348,
+        674,
+        401,
+        724
+      ]
+    },
+    "E.png": {
+      "uprightWidth": 560,
+      "rect": [
+        445,
+        674,
+        496,
+        724
+      ]
+    }
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "7c14e7f04b83fd4c32e3cd81217be6fb5f4147be89d9f1f93321bfd63d85af25"
+  }
+}

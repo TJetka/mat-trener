@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "W każdej zasłoniętej kolumnie są trzy szare i trzy białe płytki. Kolumn jest siedem.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "772e2c0f26b645be9a71f6f3cbf14eb03505d7b82a23ec5503fc78df0f3e3114",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "fb6c8ac27c2913657aeeaf96b5fb6295a4d7acbb509d6c784ab8e73d36597e9f"
+  }
+}

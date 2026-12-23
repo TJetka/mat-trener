@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Środkowa liczba kończy się na 898, więc sąsiadujące kończą się na 897 i 899. Trzecia zaczyna się od 48.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "415ffb82c31fe0fb7445709ca3a23bb473dd8a7079331e56c3ed389241ba47b6",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "2b4a28a47eefea5c0178a88ca4112603a87e27d3a7d5504ef79c95195d605473"
+  }
+}

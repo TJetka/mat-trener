@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Suma dwóch cyfr ma co najwyżej 18, więc kwadrat oznacza 1. Teraz sprawdź pary cyfr, których suma to 11.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "5c9e2b14432cad9029eb3d9a95740564ca245dfab7fa825f47b7515201752f6b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "6165c21a15788200ace927aa89bb5ec920f1d60678b2e779bfc34ebe93d55640"
+  }
+}

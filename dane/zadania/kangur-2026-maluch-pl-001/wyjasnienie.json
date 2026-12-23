@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Dodanie i odjęcie zera daje ten sam wynik, jeśli reszta działania się nie zmienia.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "ffac720478e4da81edc408985f96133cbaa578b3485fa02ddf97f31815692d37",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "373a3bd27bd02b71134c38529ddeccf04365dc601836a8e9865096f0c3d7c97a"
+  }
+}

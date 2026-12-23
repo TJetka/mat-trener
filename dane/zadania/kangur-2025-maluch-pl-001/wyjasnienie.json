@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Uporządkuj budowle według liczby kostek. Czwarte zdjęcie przedstawia drugi najbardziej zaawansowany etap.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "a89c66d26e354e0e8f33666a42f69fc500ba3b18f4a7e79d6238f466c3e8517d",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "d3e97b1d5ff3e64e37d81e53c9c51fbaa9a3b2a9c10d3e536e0bb70062559281"
+  }
+}

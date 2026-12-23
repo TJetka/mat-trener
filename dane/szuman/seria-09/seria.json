@@ -1,0 +1,80 @@
+{
+  "series": 9,
+  "source": "seria_09.pdf",
+  "sha256": "3632cc26f6138b54a38e267f067c68bab5f9ae8fcfa17876581b427918615a68",
+  "answerPages": [
+    10
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 4,
+      "cropPt": [
+        24,
+        62.52,
+        577.28,
+        230.45
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 4,
+      "cropPt": [
+        24,
+        242.85,
+        577.28,
+        427.97
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 5,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 6,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        520.85,
+        577.28,
+        715.06
+      ]
+    },
+    {
+      "number": 7,
+      "topic": "czas",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "cyfry",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "9b9496150aa9da3e868f3db03c6ab3d00398fe038a186ef696a98692616d5adb"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

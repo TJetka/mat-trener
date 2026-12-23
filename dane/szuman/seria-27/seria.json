@@ -1,0 +1,119 @@
+{
+  "series": 27,
+  "source": "seria_27.pdf",
+  "sha256": "34a8edaf952ae7fd412ffa43fc416d972ef6d82d3d254340c6f4db5de2381b82",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        101.46,
+        577.28,
+        322.37
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        334.77,
+        577.28,
+        498.88
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        511.28,
+        577.28,
+        705.23
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "miary",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "losowanie",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        117.17,
+        577.28,
+        289.67
+      ]
+    },
+    {
+      "number": 8,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        55,
+        305,
+        550,
+        416
+      ]
+    },
+    {
+      "number": 9,
+      "topic": "miary",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 12,
+      "topic": "wiek",
+      "page": 4
+    },
+    {
+      "number": 13,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        548.2,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "009da423f0639ea32722c3b16f7404aa25a225a29be790442f618d10d81776bf"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

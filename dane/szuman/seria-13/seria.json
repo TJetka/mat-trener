@@ -1,0 +1,96 @@
+{
+  "series": 13,
+  "source": "seria_13.pdf",
+  "sha256": "1be5293a0c5dfd6dd0075c1385fba103c8a900665caeea21022cb3d80c9bbaa8",
+  "answerPages": [
+    10
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        99.28,
+        577.28,
+        307.01
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        319.41,
+        577.28,
+        509.74
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        522.14,
+        577.28,
+        680.59
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "logika",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "brakujace-cyfry",
+      "page": 4,
+      "cropPt": [
+        24,
+        68.16,
+        577.28,
+        159.81
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 7,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "losowanie",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "czas",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "zakupy",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "8cdef0874dc4584d5568b7ca53a85a29c14ccbf3e4b41665de6fb3625ec34b8c"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

@@ -1,0 +1,86 @@
+{
+  "series": 16,
+  "source": "seria_16.pdf",
+  "sha256": "b5203baacef4af0440e694b8dd9ca02297db1024a651a7a205f3f84e4bc58f73",
+  "answerPages": [
+    10,
+    11
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        473.04,
+        577.28,
+        668.44
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "losowanie",
+      "page": 3
+    },
+    {
+      "number": 3,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 4,
+      "topic": "dzialania",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "lamiglowki",
+      "page": 4,
+      "cropPt": [
+        24,
+        62.49,
+        577.28,
+        536.25
+      ]
+    },
+    {
+      "number": 6,
+      "topic": "brakujace-cyfry",
+      "page": 4,
+      "cropPt": [
+        24,
+        548.65,
+        577.28,
+        633.67
+      ]
+    },
+    {
+      "number": 7,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "logika",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "cyfry",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "6821c8692f31cf155e13d0f15fd58391545101b183f334d18e737b082cfd6692"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

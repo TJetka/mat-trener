@@ -1,0 +1,48 @@
+{
+  "id": "kangur-2024-maluch-pl-024",
+  "id_edycji": "kangur-2024-maluch-pl",
+  "numer": 24,
+  "punkty": 5,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "minimum-maksimum",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2024-maluch-pl-arkusz",
+    "strony": [
+      4
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2024-maluch-pl-klucz",
+    "litera": "D",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 24"
+  },
+  "kadry_pt": {
+    "bialy.png": [
+      267.347,
+      655.102,
+      311.565,
+      691.837
+    ],
+    "szary.png": [
+      349.66,
+      650.34,
+      391.837,
+      695.918
+    ],
+    "rysunek.png": [
+      463.946,
+      664.626,
+      550.34,
+      756.463
+    ]
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "2e231578810dd81f074cf736cf7aa339f7f5dbe78e7a27fb27795aaec4c75a4b"
+  }
+}

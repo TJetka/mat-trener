@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Prześledź cztery ruchy od zera. Rozpatrz osobno ruchy wstecz wykonane na starcie, które nie zmieniają położenia pionka.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "9ab307ca50b25c6be4d426444c1ace7abe78faacd294628584f3847e61b4facf",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "6d4b9f54700a8da37793ae0141697f141adaa0154745b8ab9fcd7edf1e1cdd5a"
+  }
+}

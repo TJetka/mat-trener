@@ -1,0 +1,157 @@
+{
+  "id_edycji": "kangur-2026-maluch-pl",
+  "id_konkursu": "kangur",
+  "rok": 2026,
+  "kategoria": "maluch",
+  "klasy": [
+    3,
+    4
+  ],
+  "wariant": "pl",
+  "oczekiwane": [
+    {
+      "numer": 1,
+      "punkty": 3
+    },
+    {
+      "numer": 2,
+      "punkty": 3
+    },
+    {
+      "numer": 3,
+      "punkty": 3
+    },
+    {
+      "numer": 4,
+      "punkty": 3
+    },
+    {
+      "numer": 5,
+      "punkty": 3
+    },
+    {
+      "numer": 6,
+      "punkty": 3
+    },
+    {
+      "numer": 7,
+      "punkty": 3
+    },
+    {
+      "numer": 8,
+      "punkty": 3
+    },
+    {
+      "numer": 9,
+      "punkty": 4
+    },
+    {
+      "numer": 10,
+      "punkty": 4
+    },
+    {
+      "numer": 11,
+      "punkty": 4
+    },
+    {
+      "numer": 12,
+      "punkty": 4
+    },
+    {
+      "numer": 13,
+      "punkty": 4
+    },
+    {
+      "numer": 14,
+      "punkty": 4
+    },
+    {
+      "numer": 15,
+      "punkty": 4
+    },
+    {
+      "numer": 16,
+      "punkty": 4
+    },
+    {
+      "numer": 17,
+      "punkty": 5
+    },
+    {
+      "numer": 18,
+      "punkty": 5
+    },
+    {
+      "numer": 19,
+      "punkty": 5
+    },
+    {
+      "numer": 20,
+      "punkty": 5
+    },
+    {
+      "numer": 21,
+      "punkty": 5
+    },
+    {
+      "numer": 22,
+      "punkty": 5
+    },
+    {
+      "numer": 23,
+      "punkty": 5
+    },
+    {
+      "numer": 24,
+      "punkty": 5
+    }
+  ],
+  "czas_sekundy": 4500,
+  "punktacja": {
+    "start_cwiartki": 96,
+    "kara_cwiartki_za_punkt": 1
+  },
+  "wersja_regul": "kangur-maluch-v1",
+  "zrodlo_regul": "https://www.kangur-mat.pl/zasady.php",
+  "reguly_sprawdzone": true,
+  "budzety_sekundy": {
+    "3": 120,
+    "4": 180,
+    "5": 270
+  },
+  "publikacja": {
+    "decyzja": "Właściciel projektu, 2026-12-23",
+    "podstawa": "Publish reviewed material from both collections with source attribution.",
+    "zadania": "wszystkie"
+  },
+  "dokumenty": [
+    {
+      "id": "kangur-2026-maluch-pl-arkusz",
+      "rodzaj": "arkusz",
+      "organizator": "Kangourou Sans Frontières / TUWiNM",
+      "rok": 2026,
+      "id_konkursu": "kangur",
+      "kategoria": "maluch",
+      "wariant": "pl",
+      "wersja": "dbc7c477875c",
+      "url": "https://kangur-krakow.pl/pliki/zadania2026/M-2026-PL.pdf",
+      "plik": "2026-m.pdf",
+      "sha256": "dbc7c477875ca6aefd3ea01ef953fade5a4918d807a6b2a5a1614134a9ad41e5",
+      "strony": 4
+    },
+    {
+      "id": "kangur-2026-maluch-pl-klucz",
+      "rodzaj": "klucz",
+      "organizator": "Kangourou Sans Frontières / TUWiNM",
+      "rok": 2026,
+      "id_konkursu": "kangur",
+      "kategoria": "maluch",
+      "wariant": "pl",
+      "wersja": "1ea6c78dd6ea",
+      "url": "https://kangur-krakow.pl/pliki/zadania2026/odpowiedzi2026.pdf",
+      "plik": "2026-key.pdf",
+      "sha256": "1ea6c78dd6eaa92259df02dd0eb354f0e0dd4762f5ec6e01b9823a8dfc3aa715",
+      "strony": 1
+    }
+  ]
+}

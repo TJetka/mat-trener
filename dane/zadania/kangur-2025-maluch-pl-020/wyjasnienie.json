@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zacznij od zaznaczonej ciemnej kostki. Zmiana piętra lub przesunięcie o jedno miejsce na tym samym piętrze zmienia kolor.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "3b3b0fe54ea912b535c235078240fe9878ecc07c1ab40bdb87eed397941f2e09",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "a95e57c50b326bf87542c205a1ab28dd033fb57893ef503813b0883eca4bdfc5"
+  }
+}

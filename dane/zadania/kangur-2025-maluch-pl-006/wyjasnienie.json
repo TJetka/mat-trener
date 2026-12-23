@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zamień każdą muszelkę na sześć żetonów. Dodaj żetony widoczne już w zestawie.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "09ff67ab07d8bf1b810c8fb4bc5ffd8a44ae89c9dfc88f93223bb83a15d5d2bc",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "c2322749c0a5ed11f5e058feaf73a1c510d450be8501702905a5fd00104fb66b"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "id": "kangur-2025-maluch-pl-001",
+  "id_edycji": "kangur-2025-maluch-pl",
+  "numer": 1,
+  "punkty": 3,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "systematyczne-zliczanie",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2025-maluch-pl-arkusz",
+    "strony": [
+      1
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2025-maluch-pl-klucz",
+    "litera": "A",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 1"
+  },
+  "kadry_widok_560px": {
+    "A.png": {
+      "uprightWidth": 560,
+      "rect": [
+        63,
+        305,
+        118,
+        368
+      ]
+    },
+    "B.png": {
+      "uprightWidth": 560,
+      "rect": [
+        161,
+        304,
+        216,
+        364
+      ]
+    },
+    "C.png": {
+      "uprightWidth": 560,
+      "rect": [
+        258,
+        308,
+        300,
+        361
+      ]
+    },
+    "D.png": {
+      "uprightWidth": 560,
+      "rect": [
+        339,
+        305,
+        395,
+        368
+      ]
+    },
+    "E.png": {
+      "uprightWidth": 560,
+      "rect": [
+        434,
+        305,
+        495,
+        368
+      ]
+    }
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "a89c66d26e354e0e8f33666a42f69fc500ba3b18f4a7e79d6238f466c3e8517d"
+  }
+}

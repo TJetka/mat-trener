@@ -1,0 +1,87 @@
+{
+  "series": 14,
+  "source": "seria_14.pdf",
+  "sha256": "685a1bd280a83bc8bf08d0fb97ec3a875623e0ab078ad2b374e1b4dc7594fb5c",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 2,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        134.66,
+        577.28,
+        340.64
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        353.04,
+        577.28,
+        535.05
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "brakujace-cyfry",
+      "page": 3,
+      "cropPt": [
+        52,
+        551,
+        241,
+        635
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        651.5,
+        577.28,
+        841.49
+      ]
+    },
+    {
+      "number": 7,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 8,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "logika",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "7d95d3692e03cabebb308768e8172271205067831f53d311c3529d10801aab06"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

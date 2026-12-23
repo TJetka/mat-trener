@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Policz białe kratki i porównaj z łączną liczbą kratek wszystkich pięciu części. Rozważ też kształty części o tej samej wielkości.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "44dc932c530fba0baa7d737919102060b723e2d89b6524a95d53109fdec29822",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "2e529ff3f9692244d64a1f868b764b90eacc49c739e502c347a7dcf063b98979"
+  }
+}

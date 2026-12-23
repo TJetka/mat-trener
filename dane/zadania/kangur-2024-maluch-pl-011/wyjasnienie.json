@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Porównaj długi bok prostokąta z krótkim bokiem i dwoma bokami małych kwadratów. Na rysunku zajmują tę samą długość.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2dd2f33399276dd194a1791d3b7ed79c61e03ce862d06054d9efe6d65fbb9baf",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "e363643a59a37083bb1f6e5b75b0446843b80a6dbda38bef91dba9ae4f4286b1"
+  }
+}

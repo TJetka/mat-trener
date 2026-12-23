@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Spróbuj nałożyć na siebie obie części, obracając jedną z nich. Policz też kratki po obu stronach cięcia.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "3c67c597f2338f8232f07972306f3bf1ff433a0f5bf176a6c4066444e63e27b2",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "f3b6f6e95931ec528635535c5a5c54391079cd90d4bb2efce4233a3e36a203bd"
+  }
+}

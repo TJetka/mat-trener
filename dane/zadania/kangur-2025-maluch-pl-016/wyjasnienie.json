@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zapisz najmniejsze możliwe liczebności z podanymi końcówkami. Oblicz, ile dziesiątek jeszcze brakuje, i sprawdź warunek podwojenia.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "c053d805db943e4398f433cbcaf7047806a01c6733668afff5b3388a5b3e6bc2",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "73471e7660b8112b60d808602f121302661cd29dbe8704330a7e2cd7aec17716"
+  }
+}

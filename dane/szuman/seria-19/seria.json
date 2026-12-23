@@ -1,0 +1,114 @@
+{
+  "series": 19,
+  "source": "seria_19.pdf",
+  "sha256": "6749e492e466cb1213040550c6ce7c981402949d28b68caaeb6c541b8465cc48",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        100.09,
+        577.28,
+        300.98
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        313.38,
+        577.28,
+        489.26
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "brakujace-cyfry",
+      "page": 3,
+      "cropPt": [
+        24,
+        501.66,
+        577.28,
+        593.31
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "dzialania",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "wiek",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "geometria",
+      "page": 3
+    },
+    {
+      "number": 8,
+      "topic": "miary",
+      "page": 3
+    },
+    {
+      "number": 9,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        62.49,
+        577.28,
+        112.41
+      ]
+    },
+    {
+      "number": 10,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        275,
+        100,
+        540,
+        200
+      ]
+    },
+    {
+      "number": 11,
+      "topic": "namioty",
+      "page": 4,
+      "cropPt": [
+        24,
+        215.51,
+        577.28,
+        385.29
+      ]
+    },
+    {
+      "number": 12,
+      "topic": "cyfry",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "c361336f9a214fbe2f32b67e0b7e525c3cfe581172f2ca2cda1524e8a51cf8b5"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

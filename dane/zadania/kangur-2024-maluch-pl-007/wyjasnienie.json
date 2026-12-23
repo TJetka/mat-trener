@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Wypisuj numery co trzy, wracając po 11 do 1. Ostatnie podanie wykona gracz stojący trzy miejsca przed graczem 1.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2fb05db8fe425d3a729bb3d3cbe85bd5b4ed21c1188a91813357cbb0999908c0",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "bcd4e24b862e6a63a4717b2fc93e8194ec1aec3a00cb75e1945c2e7bceeb80a7"
+  }
+}

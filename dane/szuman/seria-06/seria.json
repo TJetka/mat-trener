@@ -1,0 +1,80 @@
+{
+  "series": 6,
+  "source": "seria_06.pdf",
+  "sha256": "bbc6f9244faf7b48bcfa26da64fc9fdb287ad33033cbb85c75e6b812980f8374",
+  "answerPages": [
+    10
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        103.64,
+        577.28,
+        291.61
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 3,
+      "topic": "geometria",
+      "page": 3
+    },
+    {
+      "number": 4,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        440.92,
+        577.28,
+        639.21
+      ]
+    },
+    {
+      "number": 5,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "ciagi",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 8,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "kwadraty-magiczne",
+      "page": 4,
+      "cropPt": [
+        407,
+        74,
+        543,
+        210
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "b6e6a4be99c8825e35b765f862a3135199f31ca433ce51ebcd367ea2de24c3a2"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

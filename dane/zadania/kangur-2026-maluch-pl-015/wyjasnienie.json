@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Dla każdego z widocznych dolnych fragmentów wypisz pasujące cyfry. Sprawdź, które zestawienie daje prawdziwe działanie bez powtórzonych kart.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "12f4221fbe0ad4e490953c2607e033a10af99ac0aad6f703f62c82860af125a9",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "a734276eaf3e764264d5e68081b6af8a918fe72296580ca08a05ba82b496b80a"
+  }
+}

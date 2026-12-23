@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Policz plasterki na całej pizzy. Dla każdej linii sprawdź liczbę plasterków po jednej stronie.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "b4136a498d0f0b5e6656fcd8a2bbbe0d1692499df6bc268c3d74d77181c5f1c8",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "2705b84d96b1f836f14fffa91adf424b9fffd3dd077d64deaf1ce032428ac538"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "series": 1,
+  "source": "seria_01.pdf",
+  "sha256": "0479e8e832aed0719f15b3d754074e73a4e8a85c99e2866321ce9496c03af134",
+  "answerPages": [
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        397,
+        88,
+        540,
+        266
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 3,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 4,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "wiek",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 8,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 9,
+      "topic": "okrety",
+      "page": 4,
+      "cropPt": [
+        24,
+        342.03,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "644850758b00d9b4142dd070f8204d0d58f7335df8407c018fc69f73a67a361d"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

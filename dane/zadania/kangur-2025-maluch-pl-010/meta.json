@@ -1,0 +1,48 @@
+{
+  "id": "kangur-2025-maluch-pl-010",
+  "id_edycji": "kangur-2025-maluch-pl",
+  "numer": 10,
+  "punkty": 4,
+  "latex": "zadanie.tex",
+  "grupa": "geometria",
+  "tag": "podzial-figury",
+  "stan": "zatwierdzone",
+  "tresc_zrodlo": {
+    "dokument": "kangur-2025-maluch-pl-arkusz",
+    "strony": [
+      2
+    ]
+  },
+  "klucz": {
+    "dokument": "kangur-2025-maluch-pl-klucz",
+    "litera": "B",
+    "strona": 1,
+    "pozycja": "Maluch, wiersz 10"
+  },
+  "kadry_widok_560px": {
+    "czesci.png": {
+      "uprightWidth": 560,
+      "rect": [
+        90,
+        501,
+        329,
+        557
+      ]
+    },
+    "rysunek.png": {
+      "uprightWidth": 560,
+      "rect": [
+        388,
+        456,
+        503,
+        579
+      ]
+    }
+  },
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Opracowanie polskie na podstawie renderu arkusza, zachowano kolejność A–E. Literę odczytano z kolumny Maluch.",
+    "sha256": "c1e7a24991df4b25ba8cd5719e8f29bc723ca12def1cf0ba0232852480675a98"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Na rysunku widać trzy sąsiednie ścianki. Jeśli dwie z nich dają razem siedem oczek, taka kostka odpada. Jedna liczba oczek nie może się powtórzyć.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "7c14e7f04b83fd4c32e3cd81217be6fb5f4147be89d9f1f93321bfd63d85af25",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "ddebfc9218603a1db1f435fb0dc7299b41172ea0ccd18a44cf08d536cb868c4e"
+  }
+}

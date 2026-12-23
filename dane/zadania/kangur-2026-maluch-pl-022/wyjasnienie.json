@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Przenieś widoczne krawędzie na boczny widok. Spośród pasujących propozycji odrzuć takie, które wymagałyby zbyt wielu kostek jednego koloru.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "a3b79dba7633b69d02ef0ea8a06d52b5e5eba786da694ef12c4da9c3d7e0ff3b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "293adcfc82b5375c3c7f73922fbeda66145508cc3dae30f55c47ad66c0b83af2"
+  }
+}

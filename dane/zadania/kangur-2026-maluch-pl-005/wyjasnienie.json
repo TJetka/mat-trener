@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Uzupełnij najpierw górny rząd i lewą kolumnę. Potem wstawiaj kolory, które jeszcze nie wystąpiły ani w wierszu, ani w kolumnie.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "712bbbc95ad0e5c074ef544363eb6339ac67d5941f6b8a5bb195ea59d19b732b",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "1b08a6766649d5edd7a47a2c9cde565b1473278fa8a5e1f8ba35191d95a28e1a"
+  }
+}

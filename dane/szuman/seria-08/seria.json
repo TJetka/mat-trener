@@ -1,0 +1,85 @@
+{
+  "series": 8,
+  "source": "seria_08.pdf",
+  "sha256": "1c82f9d354148ed2cadae63d476d5d06d1f07adc174fce608a3932267a661b50",
+  "answerPages": [
+    10
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        120.54,
+        577.28,
+        319.5
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "kakuro",
+      "page": 3,
+      "cropPt": [
+        24,
+        331.9,
+        577.28,
+        516.02
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 4,
+      "topic": "dzialania",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "zakupy",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "czas",
+      "page": 3
+    },
+    {
+      "number": 7,
+      "topic": "geometria",
+      "page": 3
+    },
+    {
+      "number": 8,
+      "topic": "logika",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        50,
+        122,
+        545,
+        232
+      ]
+    },
+    {
+      "number": 10,
+      "topic": "cyfry",
+      "page": 4
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "81b519985f8e62caf441338b7753d29d4547569cd01d0f2d8a6ead070bfdc78e"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

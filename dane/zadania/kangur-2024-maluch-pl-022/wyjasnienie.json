@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Zacznij od komórki z trójką na samej górze. Ma tylko trzech sąsiadów, więc o każdym z nich możesz coś rozstrzygnąć.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "2c3e1302b93c82b244a1e37b03fad3f252504eabddfc6dad4b68e61bf013043d",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "94fbf9ec55a03f86bef233c7687fb791ebd8b55ae7b18e0db7fbf0cb4d2fb2e8"
+  }
+}

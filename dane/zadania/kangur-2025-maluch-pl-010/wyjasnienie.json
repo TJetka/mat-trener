@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Przymierz części do krawędzi luki. Oprócz kształtu sprawdź, czy wszystkie sąsiednie kratki mają różne kolory.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "c1e7a24991df4b25ba8cd5719e8f29bc723ca12def1cf0ba0232852480675a98",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "c3bc5794c6e9f9a3feea7c16e062ead88d315d82c51b6a6640f5dd6f764cd077"
+  }
+}

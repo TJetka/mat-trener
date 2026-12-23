@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Rozpatrz każdą kartkę osobno. Na jej rysunku zaznacz oba cięcia i policz tylko części o czterech równych bokach i prostych kątach.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "07a2adb66b8904be0bfd5e2a19f9a2e26f933783a515139b84e6c610642ee823",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "6949e88e7ad85738d10f912f5b4fd26727f4fb156e207c496746b901aa82971f"
+  }
+}

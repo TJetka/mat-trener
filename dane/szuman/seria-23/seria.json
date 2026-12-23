@@ -1,0 +1,115 @@
+{
+  "series": 23,
+  "source": "seria_23.pdf",
+  "sha256": "b64c3e03ba1f370cb518f5b54b56441c461ae6e41a421fe8725218ac31525536",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        104.95,
+        577.28,
+        317.36
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        329.76,
+        577.28,
+        493.08
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        505.48,
+        577.28,
+        702.26
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "geometria",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "podzial",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        73.83,
+        577.28,
+        240.67
+      ]
+    },
+    {
+      "number": 7,
+      "topic": "brakujace-cyfry",
+      "page": 4,
+      "cropPt": [
+        24,
+        253.07,
+        577.28,
+        337
+      ]
+    },
+    {
+      "number": 8,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        54,
+        338,
+        217,
+        501
+      ]
+    },
+    {
+      "number": 9,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "dzialania",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        621.32,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "1e450effb86d8b6c037c05c1a8ecfca27db576cc4351b476f70bb2dabdfd7c0b"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Dodaj pola trzech znanych kartoników i sprawdź, z którym czwartym pole całości będzie kwadratem liczby całkowitej. Sprawdź też, czy części da się ułożyć.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "37bb1ef58286ef03ee42300fc2455a8db0fae920953e1a3dcdc9c8076da934b3",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "9877a1dfbdf6048019457989c90f56425395932f625f1203143cc90b27e48508"
+  }
+}

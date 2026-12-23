@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "tekst": "Porównuj pary znaków leżących na końcach tego samego elementu. Zwróć uwagę na jego zagięcie.",
+  "autor": "Mat-Trener · opracowanie własne",
+  "wersja_zadania": "1ed6b8db7afd3a9c8912037bf14c0265df78bd892c84e2451d9f438c3f30526c",
+  "weryfikacja": {
+    "osoba": "Codex",
+    "data": "2026-12-23",
+    "uwagi": "Wskazówka opracowana dla tej wersji zadania.",
+    "sha256": "a6afb1d6fde50df4bf6ee2cbf3fedb4847b1fc2a4f6b3ac52e59e9ee44fdbcb4"
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "series": 24,
+  "source": "seria_24.pdf",
+  "sha256": "d45a5a4085cf691d61da9bef872c972ddee3cad2a121ab587f29dd4f7bb52b9b",
+  "answerPages": [
+    11,
+    12
+  ],
+  "tasks": [
+    {
+      "number": 1,
+      "topic": "mosty",
+      "page": 3,
+      "cropPt": [
+        24,
+        93.61,
+        577.28,
+        308.85
+      ]
+    },
+    {
+      "number": 2,
+      "topic": "namioty",
+      "page": 3,
+      "cropPt": [
+        24,
+        321.25,
+        577.28,
+        487.41
+      ]
+    },
+    {
+      "number": 3,
+      "topic": "okrety",
+      "page": 3,
+      "cropPt": [
+        24,
+        499.81,
+        577.28,
+        699.43
+      ]
+    },
+    {
+      "number": 4,
+      "topic": "czas",
+      "page": 3
+    },
+    {
+      "number": 5,
+      "topic": "cyfry",
+      "page": 3
+    },
+    {
+      "number": 6,
+      "topic": "kakuro",
+      "page": 4,
+      "cropPt": [
+        24,
+        62.49,
+        577.28,
+        220
+      ]
+    },
+    {
+      "number": 7,
+      "topic": "geometria",
+      "page": 4,
+      "cropPt": [
+        52,
+        222,
+        199,
+        342
+      ]
+    },
+    {
+      "number": 8,
+      "topic": "podzial",
+      "page": 4
+    },
+    {
+      "number": 9,
+      "topic": "zakupy",
+      "page": 4
+    },
+    {
+      "number": 10,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 11,
+      "topic": "brakujace-cyfry",
+      "page": 4,
+      "cropPt": [
+        24,
+        481.42,
+        577.28,
+        573.07
+      ]
+    },
+    {
+      "number": 12,
+      "topic": "cyfry",
+      "page": 4
+    },
+    {
+      "number": 13,
+      "topic": "algebrafy",
+      "page": 4,
+      "cropPt": [
+        24,
+        669.65,
+        577.28,
+        841.49
+      ]
+    }
+  ],
+  "review": {
+    "reviewer": "Codex",
+    "date": "2026-12-23",
+    "basis": "Porównanie sekcji klasy IV, numeracji, treści i rysunków z lokalnym plikiem źródłowym.",
+    "sha256": "9247133b0b33c6f4fedba677e2d5bb78ce791af80dd5d176363867eb0b11daaa"
+  },
+  "publication": "Publish reviewed material from both collections with source attribution."
+}
