@@ -2,6 +2,17 @@ import { shuffled } from './domain.ts';
 import { button, content, element } from './render.ts';
 import type { Club, ClubTask } from './types.ts';
 
+export const CLUB_NAME = 'Kółko XIII';
+export const CLUB_SECTION = 'kolko-xiii';
+
+function bookmarkKey(task: ClubTask): string {
+  return `${task.series}.${task.number}`;
+}
+
+function matchesBookmark(task: ClubTask, key: string | null): boolean {
+  return bookmarkKey(task) === key || task.id === key;
+}
+
 function choice(labelText: string, values: [string, string][], action: (value: string) => void, buttonText: string) {
   const form = element('form', 'club-choice');
   const label = element('label', 'year-label', labelText);
@@ -20,19 +31,19 @@ export function renderClub(main: HTMLElement, club: Club, redraw: () => void): v
   const series = club.series.find(s => String(s.number) === params.get('seria'));
   const topic = params.get('temat') ?? '';
   const ids = (params.get('miks') ?? '').split(',').filter(Boolean);
-  const mix = ids.map(id => club.tasks.find(q => q.id === id)).filter((q): q is ClubTask => !!q);
+  const mix = ids.map(id => club.tasks.find(q => matchesBookmark(q, id))).filter((q): q is ClubTask => !!q);
   function open(values: Record<string, string>, replace = false): void {
     const url = new URL(location.href);
-    url.search = new URLSearchParams({ dzial: 'szuman', ...values }).toString(); url.hash = '';
+    url.search = new URLSearchParams({ dzial: CLUB_SECTION, ...values }).toString(); url.hash = '';
     if (replace) history.replaceState(null, '', url);
     else history.pushState(null, '', url);
     redraw();
   }
-  const isMix = mix.length === 8 && ids.length === 8 && new Set(ids).size === 8;
+  const isMix = mix.length === 8 && ids.length === 8 && new Set(mix.map(q => q.id)).size === 8;
   const filtered = series ? club.tasks.filter(q => q.series === series.number)
     : Object.hasOwn(club.topics, topic) ? club.tasks.filter(q => q.topic === topic) : isMix ? mix : [];
   if (!filtered.length) {
-    main.append(element('h1', '', 'Kółko matematyczne Szumana'),
+    main.append(element('h1', '', CLUB_NAME),
       element('p', 'intro', `${club.tasks.length} zadań otwartych dla klasy IV. Przygotuj zeszyt na obliczenia i rysunki.`));
     const cards = element('div', 'mode-grid');
     const card = (title: string, detail: string, accent: string) => {
@@ -46,15 +57,15 @@ export function renderClub(main: HTMLElement, club: Club, redraw: () => void): v
       Object.entries(club.topics).sort((a, b) => a[1].localeCompare(b[1], 'pl')).map(([id, name]) =>
         [id, name + ' (' + club.tasks.filter(t => t.topic === id).length + ')']), temat => open({ temat }), 'Otwórz temat'));
     card('Miks', 'Osiem różnych zadań wylosowanych ze wszystkich serii.', 'orange')
-      .append(button('Wylosuj miks', () => open({ miks: shuffled(club.tasks).slice(0, 8).map(q => q.id).join(',') }), 'button primary'));
+      .append(button('Wylosuj miks', () => open({ miks: shuffled(club.tasks).slice(0, 8).map(bookmarkKey).join(',') }), 'button primary'));
     main.append(cards);
     return;
   }
-  const index = Math.max(0, filtered.findIndex(q => q.id === params.get('zadanie')));
+  const index = Math.max(0, filtered.findIndex(q => matchesBookmark(q, params.get('zadanie'))));
   const task = filtered[index];
   const title = series ? 'Seria ' + series.number : isMix ? 'Miks' : club.topics[topic];
-  const sectionArgs: Record<string, string> = series ? { seria: String(series.number) } : isMix ? { miks: ids.join(',') } : { temat: topic };
-  const jump = (i: number) => open({ ...sectionArgs, zadanie: filtered[i].id }, true);
+  const sectionArgs: Record<string, string> = series ? { seria: String(series.number) } : isMix ? { miks: mix.map(bookmarkKey).join(',') } : { temat: topic };
+  const jump = (i: number) => open({ ...sectionArgs, zadanie: bookmarkKey(filtered[i]) }, true);
   main.append(button('← Wybór zestawu', () => open({}), 'text-button'),
     element('h1', '', title), element('p', 'source-label', `Zadanie ${index + 1} z ${filtered.length}`));
   const card = element('article', 'question-card');

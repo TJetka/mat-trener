@@ -2,18 +2,19 @@ import './style.css';
 import './vendor/katex/katex.min.css';
 import { answer, completeEditions, durationForMode, eligible, expire, finish, formatPoints, isCorrect, LETTERS,
   navigate, score, startAttempt, unavailableReason } from './domain.ts';
-import { renderClub } from './club.ts';
+import { CLUB_NAME, CLUB_SECTION, renderClub } from './club.ts';
 import { includeArchive } from './paper.ts';
 import { base, button, content, element, zoom } from './render.ts';
 import { restore, save, STORAGE_KEY } from './storage.ts';
 import type { Attempt, Bank, ContentNode, Mode, Points, Task } from './types.ts';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
-const tabs = { alfik: 'Alfik', szuman: 'Kółko Szumana', kangur: 'Kangur' } as const;
+const tabs = { alfik: 'Alfik', [CLUB_SECTION]: CLUB_NAME, kangur: 'Kangur' } as const;
 type Section = keyof typeof tabs;
 function section(): Section {
   const query = new URLSearchParams(location.search).get('dzial');
-  return query === 'szuman' || query === 'kangur' ? query : 'alfik';
+  if (query === 'szuman' || query === CLUB_SECTION) return CLUB_SECTION;
+  return query === 'kangur' ? 'kangur' : 'alfik';
 }
 function storageKey(): string { return section() === 'kangur' ? STORAGE_KEY + ':kangur' : STORAGE_KEY; }
 function contestId(): string { return section() === 'kangur' ? 'kangur/maluch' : 'alfik/4-sp'; }
@@ -42,7 +43,7 @@ let loadError = '';
 let shownWarning = false;
 
 try {
-  const raw = section() === 'szuman' ? null : sessionStorage.getItem(storageKey());
+  const raw = section() === CLUB_SECTION ? null : sessionStorage.getItem(storageKey());
   if (raw) {
     attempt = restore(raw);
     if (!attempt) {
@@ -101,10 +102,10 @@ function render(focus = false): void {
   if (attempt) {
     if (attempt.status === 'active') renderQuestion(main);
     else renderResult(main);
-  } else if (section() === 'szuman' && bank?.club) renderClub(main, bank.club, () => render(true));
+  } else if (section() === CLUB_SECTION && bank?.club) renderClub(main, bank.club, () => render(true));
   else renderHome(main);
   const footer = element('footer', 'site-footer');
-  footer.append(element('span', '', section() === 'szuman' ? 'Szkolne Koło Matematyczne w Szczecinie' : section() === 'kangur' ? 'Kangourou Sans Frontières · TUWiNM' : 'Alfik Matematyczny · Łowcy Talentów JERSZ'),
+  footer.append(element('span', '', section() === CLUB_SECTION ? 'Szkolne Koło Matematyczne w Szczecinie' : section() === 'kangur' ? 'Kangourou Sans Frontières · TUWiNM' : 'Alfik Matematyczny · Łowcy Talentów JERSZ'),
     button('Źródła zadań', showSources, 'text-button'));
   app.append(header, main, footer);
   if (focus) {
@@ -117,7 +118,7 @@ function render(focus = false): void {
 function renderHome(main: HTMLElement): void {
   const hero = element('section', 'hero');
   const copy = element('div');
-  copy.append(element('h1', '', section() === 'kangur' ? 'Kangur Matematyczny' : section() === 'szuman' ? 'Kółko matematyczne Szumana' : 'Alfik Matematyczny'),
+  copy.append(element('h1', '', section() === 'kangur' ? 'Kangur Matematyczny' : section() === CLUB_SECTION ? CLUB_NAME : 'Alfik Matematyczny'),
     element('p', 'intro', section() === 'kangur' ? 'Maluch · klasy III i IV. Wybierz krótki trening, miks albo cały arkusz konkursowy.' : 'Klasa IV. Wybierz trening lub pełny arkusz i sprawdź swój wynik.'));
   const drawing = element('div', 'math-art'); drawing.setAttribute('aria-hidden', 'true');
   for (const [className, text] of [['tile tile-grid', ''], ['tile tile-fraction', '½'], ['tile tile-times', '×'], ['tile tile-circle', '']]) {
@@ -129,7 +130,7 @@ function renderHome(main: HTMLElement): void {
     if (loadError) main.append(button('Wczytaj ponownie', () => { void loadBank(); }));
     return;
   }
-  if (section() === 'szuman') { main.append(element('p', 'notice', 'Zbiór Szumana jest niedostępny.')); return; }
+  if (section() === CLUB_SECTION) { main.append(element('p', 'notice', 'Zadania kółka są chwilowo niedostępne.')); return; }
   const profileId = contestId();
   const profile = bank.profiles.find(p => p.id === profileId);
   if (!profile) { main.append(element('p', 'notice', 'Bank tego konkursu jest niedostępny.')); return; }
@@ -431,7 +432,7 @@ function showSources(): void {
   const dialog = element('dialog', 'sources-dialog');
   const title = element('h2', '', 'Źródła zadań'); title.id = 'sources-title'; dialog.setAttribute('aria-labelledby', title.id);
   dialog.append(title);
-  if (section() === 'szuman') {
+  if (section() === CLUB_SECTION) {
     dialog.append(element('p', '', 'Szkolne Koło Matematyczne w Szczecinie, serie 1–31. Opracowanie dla klasy IV z dostarczonych arkuszy z roku szkolnego 2025/26. Przy każdym zadaniu znajdziesz numer serii, zadania i strony.'));
   } else if (section() === 'kangur') {
     dialog.append(element('p', '', 'Zadania: Kangourou Sans Frontières. Polska wersja konkursu: Towarzystwo Upowszechniania Wiedzy i Nauk Matematycznych. Treść zadań w treningu opracowano na podstawie arkuszy Malucha.'),
@@ -439,7 +440,7 @@ function showSources(): void {
       sourceLink('Zasady i punktacja ↗', 'https://www.kangur-mat.pl/zasady.php'));
   } else dialog.append(element('p', '', 'Zadania i oficjalne klucze: Łowcy Talentów JERSZ, Alfik Matematyczny.'));
   const sourceEditions = attempt?.editions ?? bank?.editions ?? [];
-  for (const edition of sourceEditions.filter(e => section() !== 'szuman' && e.profileId === contestId())) {
+  for (const edition of sourceEditions.filter(e => section() !== CLUB_SECTION && e.profileId === contestId())) {
     dialog.append(element('h3', '', `Rocznik ${edition.year} · klasa IV`));
     for (const doc of edition.documents) {
       if (attempt?.status === 'active' && doc.rodzaj === 'klucz') continue;

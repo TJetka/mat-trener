@@ -282,10 +282,16 @@ test('wrong-answer explanations appear only in review and survive reload on mobi
   await expect(page.locator('.explanation')).toHaveCount(0);
 });
 
-test('Szuman series, topic and bookmarkable mix on a narrow phone', async ({ page }) => {
+test('Kółko XIII series, topic and bookmarkable mix on a narrow phone', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   const bank = JSON.parse(await readFile('public/bank.json', 'utf8')) as Bank;
-  await serve(page, bank); await page.goto(origin + base + '?dzial=szuman');
+  await serve(page, bank);
+  await page.goto(origin + base + '?dzial=szuman&seria=1&zadanie=szuman-01-02');
+  await expect(page.getByRole('heading', { name: 'Seria 1 · zadanie 2' })).toBeVisible();
+  const tab = page.getByRole('link', { name: 'Kółko XIII', exact: true });
+  await expect(tab).toHaveAttribute('href', '?dzial=kolko-xiii');
+  await tab.click();
+  await expect(page.getByRole('heading', { name: 'Kółko XIII', exact: true })).toBeVisible();
   await page.getByLabel('Wybierz serię').selectOption('31');
   await page.getByRole('button', { name: 'Otwórz serię' }).click();
   await expect(page.getByRole('heading', { name: 'Seria 31 · zadanie 1' })).toBeVisible();
@@ -303,6 +309,13 @@ test('Szuman series, topic and bookmarkable mix on a narrow phone', async ({ pag
   await page.getByRole('button', { name: 'Wylosuj miks' }).click();
   const ids = new URL(page.url()).searchParams.get('miks')!.split(',');
   expect(new Set(ids).size).toBe(8);
+  expect(ids.every(id => /^\d+\.\d+$/.test(id))).toBe(true);
+  const oldIds = ids.map(id => {
+    const [series, number] = id.split('.');
+    return 'szuman-' + series.padStart(2, '0') + '-' + number.padStart(2, '0');
+  });
+  await page.goto(origin + base + '?dzial=szuman&miks=' + oldIds.join(',') + '&zadanie=' + oldIds[4]);
+  await expect(page.getByText('Zadanie 5 z 8', { exact: true })).toBeVisible();
   await page.getByLabel('Przejdź do zadania').selectOption('7');
   await page.getByRole('button', { name: 'Przejdź', exact: true }).click();
   await page.reload();

@@ -6,7 +6,7 @@ Follow-up UI: correct/wrong/blank responses have distinct colors and symbols; na
 
 Archive review: all paper pages and class-IV key columns checked; 33 diagram crops retained. The 2012/14 key accepts D or E. The annulled 2018/16 receives full official credit even when blank and is excluded from training/mix. Source URLs, hashes, crop coordinates and review approvals are recorded in `dane/`.
 
-Szuman: 31 grade IV series, 354 open-ended problems, 20 topics. Each has editable TeX and a page locator. The reader supports ordered series, topic sets and bookmarkable eight-question mixes.
+Kółko XIII: 31 grade IV series, 354 open-ended problems, 20 topics. Each has editable TeX and a page locator. The reader supports ordered series, topic sets and bookmarkable eight-question mixes.
 
 Kangur: 408 keyed questions in 17 Maluch papers, 2010–2026. The 2024–2026 editions have 72 self-contained adaptations with Polish explanations. The earlier 336 use the organizer’s original pages or a printout with in-app scoring. Each full paper has 24 questions and 75 minutes. Short training uses 8 questions of one value. A mix uses three 3-point, three 4-point and two 5-point questions.
 
