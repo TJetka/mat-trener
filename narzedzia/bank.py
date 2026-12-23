@@ -201,6 +201,46 @@ def validate_edition(edition: dict) -> None:
         require(type(source.get("strony")) is int and source["strony"] > 0, "invalid page count")
 
 
+def read_club_guides(path: Path, topics: dict[str, str]) -> dict:
+    """Load one authored introduction and one or two worked examples per topic."""
+    guides = read_json(path)
+    require(set(guides) == set(topics), f"{path}: topic guide coverage mismatch")
+
+    def has_text(value: object) -> bool:
+        return isinstance(value, str) and bool(value.strip())
+
+    for topic, guide in guides.items():
+        require(isinstance(guide, dict) and has_text(guide.get("intro")), f"{topic}: missing intro")
+        examples = guide.get("examples")
+        require(
+            isinstance(examples, list) and 1 <= len(examples) <= 2, f"{topic}: invalid examples"
+        )
+        for example in examples:
+            require(
+                isinstance(example, dict)
+                and all(has_text(example.get(key)) for key in ("question", "solution")),
+                f"{topic}: incomplete example",
+            )
+            if "grid" in example:
+                grid = example["grid"]
+                require(
+                    isinstance(grid, dict) and has_text(grid.get("caption")),
+                    f"{topic}: missing grid caption",
+                )
+                rows = grid.get("rows")
+                require(
+                    isinstance(rows, list)
+                    and bool(rows)
+                    and all(
+                        isinstance(row, list) and row and all(has_text(cell) for cell in row)
+                        for row in rows
+                    )
+                    and len({len(row) for row in rows}) == 1,
+                    f"{topic}: invalid example grid",
+                )
+    return guides
+
+
 def compile_club(root: Path, assets: dict[str, Path]) -> dict:
     """Compile the approved open-ended series, binding each to its PDF, TeX and figures."""
     topics = read_json(root / "tematy.json")
@@ -261,7 +301,12 @@ def compile_club(root: Path, assets: dict[str, Path]) -> dict:
                     "stem": stem,
                 }
             )
-    return {"series": series, "tasks": tasks, "topics": topics}
+    return {
+        "series": series,
+        "tasks": tasks,
+        "topics": topics,
+        "guides": read_club_guides(root / "wprowadzenia.json", topics),
+    }
 
 
 def compile_kangur_archive(path: Path) -> dict:

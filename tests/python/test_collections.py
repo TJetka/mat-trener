@@ -4,7 +4,13 @@ from pathlib import Path
 
 import pytest
 
-from narzedzia.bank import compile_bank, compile_kangur_archive, read_json, write_json
+from narzedzia.bank import (
+    compile_bank,
+    compile_kangur_archive,
+    read_club_guides,
+    read_json,
+    write_json,
+)
 from narzedzia.latex import LatexError, parse_latex
 
 ROOT = Path(__file__).resolve().parents[2] / "dane"
@@ -23,6 +29,38 @@ def test_club_has_every_number_and_self_contained_diagrams() -> None:
             if node["type"] == "image":
                 assert assets[node["file"]].is_file() and node["alt"]
     assert len([q for q in club["tasks"] if q["series"] == 31]) == 16
+
+
+def test_all_club_topics_have_authored_worked_examples() -> None:
+    club = compile_bank(ROOT)[0]["club"]
+    assert {q["topic"] for q in club["tasks"]} == set(club["guides"])
+    for guide in club["guides"].values():
+        assert guide["intro"] and 1 <= len(guide["examples"]) <= 2
+        for example in guide["examples"]:
+            assert example["question"] != example["solution"]
+    kakuro = club["guides"]["kakuro"]["examples"][0]["grid"]["rows"]
+    grid = [[int(cell) for cell in row] for row in kakuro]
+    assert list(map(sum, grid)) == [7, 11]
+    assert list(map(sum, zip(*grid, strict=True))) == [4, 14]
+    magic = club["guides"]["kwadraty-magiczne"]["examples"][0]["grid"]["rows"]
+    square = [[int(cell) for cell in row] for row in magic]
+    assert sorted(n for row in square for n in row) == list(range(11, 20))
+    assert all(sum(line) == 45 for line in [*square, *zip(*square, strict=True)])
+    assert sum(square[i][i] for i in range(3)) == sum(square[i][2 - i] for i in range(3)) == 45
+
+
+def test_incomplete_topic_guides_cannot_be_published(tmp_path: Path) -> None:
+    path = tmp_path / "guides.json"
+    topics = {"test": "Test"}
+    write_json(path, {})
+    with pytest.raises(ValueError, match="coverage"):
+        read_club_guides(path, topics)
+    example = {"question": "Pytanie", "solution": "Wynik"}
+    guide = {"intro": "Wskazówka", "examples": [example]}
+    example["grid"] = {"caption": "Plansza", "rows": [["1"], ["2", "3"]]}
+    write_json(path, {"test": guide})
+    with pytest.raises(ValueError, match="grid"):
+        read_club_guides(path, topics)
 
 
 def test_open_questions_and_contest_questions_cannot_be_confused() -> None:

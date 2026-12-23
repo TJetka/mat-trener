@@ -1,0 +1,167 @@
+{
+  "kakuro": {
+    "intro": "Wpisuj cyfry od 1 do 9 w białe pola. Liczba przy bloku podaje sumę jego cyfr. W jednym bloku cyfry muszą być różne. Pole na skrzyżowaniu musi pasować do dwóch sum naraz.",
+    "examples": [{
+      "question": "Plansza ma dwa wiersze po dwa pola. Sumy wierszy to 7 i 11, a sumy kolumn od lewej to 4 i 14. Jakie cyfry wpiszesz?",
+      "solution": "W lewej kolumnie muszą stać 1 i 3. Para 2 i 2 powtarza cyfrę. Gdyby 1 była na dole, obok trzeba by wpisać 10, żeby uzyskać 11. Wpisz więc 1 na górze i 3 na dole. W prawych polach zostają 7 − 1 = 6 i 11 − 3 = 8. Sprawdź prawą kolumnę: 6 + 8 = 14.",
+      "grid": {"caption": "Wypełnione białe pola", "rows": [["1", "6"], ["3", "8"]]}
+    }]
+  },
+  "zakupy": {
+    "intro": "Ustal, ile sztuk obejmuje podana cena. Gdy porównujesz dwa koszyki, wykreśl z obu jednakowe zakupy. Różnica w cenie przypada na to, co zostało.",
+    "examples": [{
+      "question": "Bułka i sok kosztują razem 8 zł. Dwie takie bułki i ten sam sok kosztują 11 zł. Ile kosztuje sok?",
+      "solution": "Drugi koszyk ma o jedną bułkę więcej i kosztuje o 3 zł więcej. Bułka kosztuje więc 3 zł. Z pierwszego koszyka odejmij bułkę: 8 zł − 3 zł = 5 zł. Tyle kosztuje sok."
+    }]
+  },
+  "cyfry": {
+    "intro": "Zaznacz miejsca na cyfry i przeczytaj warunek dla każdego miejsca. W liczbie wielocyfrowej pierwsza cyfra nie może być zerem. Ta sama cyfra ma inną wartość na miejscu setek, dziesiątek i jedności.",
+    "examples": [{
+      "question": "Z cyfr 0, 4 i 7 ułóż najmniejszą liczbę trzycyfrową. Użyj każdej cyfry raz.",
+      "solution": "Na miejscu setek wybierz najmniejszą dostępną cyfrę różną od zera, czyli 4. Teraz możesz już użyć zera. Wpisz 0 na miejscu dziesiątek i 7 na miejscu jedności. Otrzymasz 407."
+    }, {
+      "question": "Ile jest liczb dwucyfrowych, których cyfry dają w sumie 4?",
+      "solution": "Próbuj kolejno cyfr dziesiątek 1, 2, 3 i 4. Pasują do nich cyfry jedności 3, 2, 1 i 0. Są cztery takie liczby: 13, 22, 31 i 40."
+    }]
+  },
+  "podzial": {
+    "intro": "Narysuj po jednym pasku dla każdej osoby. Jeśli ktoś ma o kilka więcej, zaznacz nadwyżkę. Jeśli ma kilka razy tyle, narysuj odpowiednią liczbę równych części.",
+    "examples": [{
+      "question": "Lena i Ola mają razem 34 naklejki. Ola ma o 6 więcej od Leny. Ile ma każda?",
+      "solution": "Odłóż na chwilę 6 dodatkowych naklejek Oli. Pozostałe 28 dzieli się po równo, czyli po 14. Lena ma 14 naklejek, a Ola 14 + 6 = 20."
+    }, {
+      "question": "Na dwóch półkach są 32 książki. Na dolnej jest trzy razy tyle co na górnej. Ile jest na dolnej?",
+      "solution": "Górna półka to jedna część, a dolna to trzy takie części. Razem są cztery. Jedna część to 32 : 4 = 8 książek. Na dolnej półce jest 3 × 8 = 24."
+    }]
+  },
+  "wiek": {
+    "intro": "Zapisz wiek każdej osoby w tej samej chwili, na przykład dzisiaj albo za pięć lat. Każdemu przybywa tyle samo lat, więc różnica wieku pozostaje stała.",
+    "examples": [{
+      "question": "Iga ma 8 lat, a jej brat 14 lat. Ile lat będzie miał brat, gdy Iga skończy 13?",
+      "solution": "Od 8 do 13 lat upłynie 5 lat. Brat też będzie wtedy starszy o 5 lat, czyli będzie miał 14 + 5 = 19 lat. Różnica nadal wynosi 6 lat."
+    }]
+  },
+  "okrety": {
+    "intro": "Umieść wszystkie statki pokazane pod planszą. Liczby przy brzegach mówią, ile pól zajmują w każdym wierszu i kolumnie. Statek biegnie prosto. Różne statki nie mogą się dotykać, nawet rogami.",
+    "examples": [{
+      "question": "Na planszy 3 × 3 ukryto jeden dwumasztowiec i jeden jednomasztowiec. Wiersze mają kolejno 2, 0 i 1 zajęte pole. W każdej kolumnie jest jedno zajęte pole. W lewym górnym rogu widać koniec dwumasztowca. Gdzie są statki?",
+      "solution": "Cały środkowy wiersz to woda, więc dwumasztowiec musi biec w prawo. Zajmuje dwa pierwsze pola u góry. Pierwsze dwie kolumny są już pełne. Jednomasztowiec trafia w prawy dolny róg.",
+      "grid": {"caption": "S oznacza pole statku, a kropka wodę.", "rows": [["S", "S", "."], [".", ".", "."], [".", ".", "S"]]}
+    }]
+  },
+  "dzialania": {
+    "intro": "Zapisz każde działanie osobno i pilnuj kolejności. Gdy znasz wynik i szukasz liczby początkowej, zacznij od końca. Cofaj po jednym kroku.",
+    "examples": [{
+      "question": "Pomyślałem liczbę, pomnożyłem ją przez 4 i dodałem 7. Wyszło 43. Jaka to liczba?",
+      "solution": "Cofnij dodawanie: 43 − 7 = 36. Cofnij mnożenie: 36 : 4 = 9. Pomyślana liczba to 9. Sprawdzenie: 9 × 4 + 7 = 43."
+    }]
+  },
+  "geometria": {
+    "intro": "Zrób prosty szkic i podpisz znane długości albo kierunki. Przy obwodzie obejdź palcem brzeg figury. W zadaniu o drodze odróżnij przebytą trasę od odległości między startem a metą.",
+    "examples": [{
+      "question": "Prostokąt ma obwód 30 cm. Jeden bok ma 4 cm. Ile ma sąsiedni bok?",
+      "solution": "Dwa boki po 4 cm zajmują 8 cm obwodu. Zostaje 30 − 8 = 22 cm na dwa równe boki. Każdy z nich ma 11 cm."
+    }, {
+      "question": "Idziesz prostą ścieżką 70 m na wschód, potem wracasz 25 m na zachód. Jak daleko jesteś od startu?",
+      "solution": "W drodze powrotnej zbliżasz się do startu. Odległość od niego to 70 − 25 = 45 m. Cała przebyta trasa jest dłuższa i wynosi 95 m."
+    }]
+  },
+  "ciagi": {
+    "intro": "Porównaj sąsiednie elementy. Czasem powtarza się cały fragment, a czasem liczby rosną według reguły. Sprawdź swój pomysł na kilku kolejnych miejscach.",
+    "examples": [{
+      "question": "Powtarzasz kolejno słowa „las, dom, most”. Jakie słowo wypowiesz jako czternaste?",
+      "solution": "Cztery pełne trójki zajmują 12 miejsc. Na miejscu 13 znów jest „las”, więc na miejscu 14 wypada „dom”."
+    }, {
+      "question": "Ciąg zaczyna się od 4. Dodajesz kolejno 2, 3, 4 i tak dalej. Jakie dwie liczby nastąpią po 4, 6, 9, 13?",
+      "solution": "Ostatnio dodano 4. Teraz dodaj 5, a potem 6. Otrzymasz 13 + 5 = 18 oraz 18 + 6 = 24."
+    }]
+  },
+  "czas": {
+    "intro": "Na osi czasu zaznacz początek i koniec. Minuty wygodnie liczyć do najbliższej pełnej godziny. W kalendarzu po siedmiu dniach wracasz do tego samego dnia tygodnia.",
+    "examples": [{
+      "question": "Zajęcia zaczęły się o 16:45 i trwały 50 minut. O której się skończyły?",
+      "solution": "Do 17:00 mija 15 minut. Z 50 minut zostaje jeszcze 35. Zajęcia kończą się o 17:35."
+    }, {
+      "question": "Dzisiaj jest środa. Jaki dzień tygodnia będzie za 16 dni?",
+      "solution": "Po 14 dniach, czyli dwóch pełnych tygodniach, znów będzie środa. Zostały 2 dni: czwartek i piątek. Odpowiedź to piątek."
+    }]
+  },
+  "losowanie": {
+    "intro": "Masz ustalić, ile losowań daje pewność. Wyobraź sobie najbardziej pechową dopuszczalną kolejność. Policz, ile razy można jeszcze nie mieć tego, czego szukasz, i sprawdź następne losowanie.",
+    "examples": [{
+      "question": "W pudełku są 3 zielone i 5 żółtych żetonów. Losujesz bez odkładania. Ile trzeba wyjąć, żeby na pewno mieć przynajmniej dwa żółte?",
+      "solution": "Możesz najpierw wyjąć wszystkie 3 zielone, a potem tylko 1 żółty. Cztery losowania jeszcze nie wystarczą. Piąty żeton musi być żółty, więc pięć losowań daje pewność."
+    }]
+  },
+  "kwadraty-magiczne": {
+    "intro": "W kwadracie magicznym sumy liczb są równe w każdym wierszu, w każdej kolumnie i na obu przekątnych. Odszukaj linię z jedną luką. Brakującą liczbę wyznacz przez odejmowanie.",
+    "examples": [{
+      "question": "Budujesz kwadrat z liczb od 11 do 19. Gotowy wiersz zawiera 13, 15 i 17. W innym wierszu są 18, puste pole i 16. Co wpiszesz w puste pole?",
+      "solution": "Gotowy wiersz daje 13 + 15 + 17 = 45. W drugim znasz już 18 + 16 = 34. Brakuje 45 − 34 = 11. W gotowej planszy możesz sprawdzić także przekątną: 18 + 15 + 12 = 45.",
+      "grid": {"caption": "Przykładowy gotowy kwadrat", "rows": [["18", "11", "16"], ["13", "15", "17"], ["14", "19", "12"]]}
+    }]
+  },
+  "miary": {
+    "intro": "Zapisz jednostkę przy każdej liczbie. Przy stałym tempie sprawdź, ile przypada na minutę lub godzinę. Żeby znaleźć średnią, podziel łączną ilość na liczbę równych części.",
+    "examples": [{
+      "question": "Kran napełnia wiadro w tempie 4 litrów na minutę. Po ilu minutach naleje 28 litrów?",
+      "solution": "Każda minuta to kolejne 4 litry. W 28 litrach mieści się 28 : 4 = 7 takich porcji. Potrzeba 7 minut."
+    }, {
+      "question": "W trzech dzbankach jest 200 ml, 300 ml i 700 ml soku. Ile będzie w każdym, jeśli rozlejesz sok po równo?",
+      "solution": "Razem jest 200 + 300 + 700 = 1200 ml. Podziel 1200 ml przez 3. W każdym dzbanku będzie po 400 ml, czyli tyle wynosi średnia."
+    }]
+  },
+  "logika": {
+    "intro": "Wypisz możliwości i odrzucaj te, które przeczą wskazówkom. Jeśli zadanie dotyczy ważenia, rozważ trzy wyniki: cięższa lewa szalka, cięższa prawa albo równowaga.",
+    "examples": [{
+      "question": "Masz trzy jednakowo wyglądające pionki. Jeden jest cięższy, a pozostałe ważą tyle samo. Jak jednym ważeniem na wadze szalkowej znaleźć cięższy?",
+      "solution": "Połóż po jednym pionku na każdej szalce, a trzeci zostaw na stole. Jeżeli szalka opadnie, wskazuje cięższy pionek. Jeżeli waga jest w równowadze, cięższy musi być pionek na stole."
+    }]
+  },
+  "namioty": {
+    "intro": "Do każdego drzewa dobierz jeden namiot na polu obok, przez wspólny bok. Dwa namioty nie mogą się stykać nawet rogami. Liczby na brzegach mówią, ile namiotów ma stanąć w danym wierszu lub kolumnie.",
+    "examples": [{
+      "question": "Plansza ma dwa wiersze i trzy kolumny. Drzewa stoją w obu górnych rogach. W górnym wierszu ma być 0 namiotów, a w dolnym 2. Gdzie je rozstawisz?",
+      "solution": "Skreśl wolne pole w górnym wierszu. Każdemu drzewu zostaje tylko pole tuż pod nim. Postaw namioty w dolnych rogach. Rozdziela je jedno wolne pole, więc się nie stykają.",
+      "grid": {"caption": "D oznacza drzewo, N namiot, a kropka wolne pole.", "rows": [["D", ".", "D"], ["N", ".", "N"]]}
+    }]
+  },
+  "brakujace-cyfry": {
+    "intro": "Wpisz cyfry w luki tak, żeby działanie było poprawne. W dodawaniu i odejmowaniu pisemnym zacznij od prawej strony. Pamiętaj, co przenosisz do następnej kolumny.",
+    "examples": [{
+      "question": "W działaniu 4? + 27 = 73 zniknęła cyfra jedności pierwszej liczby. Jaka to cyfra?",
+      "solution": "Jedności muszą dać na końcu 3. Do 7 trzeba dodać 6, bo 7 + 6 = 13. Zapisujesz 3 i przenosisz jedną dziesiątkę. Wtedy 4 + 2 + 1 = 7. Gotowe działanie to 46 + 27 = 73."
+    }]
+  },
+  "mosty": {
+    "intro": "Połącz wyspy w jedną sieć. Liczba na wyspie mówi, ile mostów ma z niej wychodzić. Prowadź mosty prosto w pionie lub poziomie do najbliższej wyspy. Między dwiema wyspami zmieszczą się najwyżej dwa mosty. Mosty nie mogą się krzyżować.",
+    "examples": [{
+      "question": "Trzy wyspy leżą w jednym rzędzie. Od lewej mają liczby 1, 3 i 2. Jak rozmieścić mosty?",
+      "solution": "Lewa wyspa może sięgnąć tylko do środkowej, więc poprowadź tam jeden most. Prawa także ma tylko środkową sąsiadkę i potrzebuje dwóch mostów. Środkowa ma teraz 1 + 2 = 3 mosty. Z każdej wyspy da się dojść do każdej innej."
+    }]
+  },
+  "lamiglowki": {
+    "intro": "Najpierw rozpoznaj planszę. W okrętach liczysz pola zajęte przez statki, w kakuro dodajesz cyfry, a przy drzewach liczysz namioty. Rozwiązuj po jednej planszy i sprawdzaj jej własne wskazówki.",
+    "examples": [{
+      "question": "Na planszy okrętów jest tylko jeden jednomasztowiec. W dwóch wierszach od góry podano 0 i 1, a w dwóch kolumnach od lewej 1 i 0. Gdzie jest statek?",
+      "solution": "Górny wiersz i prawa kolumna mają po 0 zajętych pól. Po ich wykreśleniu zostaje lewe dolne pole. Statek w tym polu spełnia obie jedynki."
+    }, {
+      "question": "W kakuro blok dwóch pól ma sumę 8, a w pierwszym polu jest 3. Na osobnej planszy namiotów jedyne wolne pole obok drzewa leży po jego prawej stronie. Co zrobisz na każdej planszy?",
+      "solution": "W kakuro wpisz 5, bo 3 + 5 = 8 i cyfry są różne. Na drugiej planszy postaw namiot po prawej stronie drzewa, przy jego boku."
+    }]
+  },
+  "algebrafy": {
+    "intro": "Każda litera zastępuje jedną cyfrę. W całej łamigłówce ta sama litera ma tę samą wartość, a różne litery oznaczają różne cyfry. Dwie litery obok siebie tworzą liczbę dwucyfrową.",
+    "examples": [{
+      "question": "W działaniu AA + B = 27 litery A i B oznaczają cyfry. Jakie?",
+      "solution": "AA ma dwie jednakowe cyfry, więc może oznaczać 11, 22, 33 i tak dalej. Od 33 wzwyż wynik byłby za duży. Dla 11 wyszłoby B = 16, a to nie jest cyfra. Pasuje 22 + 5 = 27. Zatem A = 2 i B = 5."
+    }]
+  },
+  "zliczanie": {
+    "intro": "Podziel możliwości na grupy według jednej cechy, a potem policz każdą grupę. Ustal, czy zmiana kolejności daje nową możliwość. W ten sposób niczego nie pominiesz ani nie policzysz dwa razy.",
+    "examples": [{
+      "question": "Masz monety po 1 zł i 2 zł, po kilka każdego rodzaju. Na ile sposobów zapłacisz dokładnie 6 zł? Kolejność monet się nie liczy.",
+      "solution": "Możesz użyć 0, 1, 2 albo 3 dwuzłotówek. Dobierz do nich odpowiednio 6, 4, 2 albo 0 złotówek. Każda z czterech grup daje jeden sposób, więc są 4 sposoby."
+    }]
+  }
+}

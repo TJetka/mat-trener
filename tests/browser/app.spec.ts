@@ -305,6 +305,14 @@ test('Kółko XIII series, topic and bookmarkable mix on a narrow phone', async 
   await page.getByLabel('Wybierz temat').selectOption('kakuro');
   await page.getByRole('button', { name: 'Otwórz temat' }).click();
   await expect(page.locator('.club-topic')).toHaveText('Kakuro');
+  const guide = page.locator('.topic-guide');
+  await expect(guide).toHaveAttribute('open', '');
+  await expect(guide).toContainText('Wpisuj cyfry od 1 do 9');
+  await guide.getByText('Przykład z rozwiązaniem', { exact: true }).click();
+  await expect(guide.getByRole('table', { name: 'Wypełnione białe pola' })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Następne' }).click();
+  await expect(guide).not.toHaveAttribute('open', '');
   await page.getByRole('button', { name: 'Wybór zestawu' }).click();
   await page.getByRole('button', { name: 'Wylosuj miks' }).click();
   const ids = new URL(page.url()).searchParams.get('miks')!.split(',');
@@ -316,6 +324,9 @@ test('Kółko XIII series, topic and bookmarkable mix on a narrow phone', async 
   });
   await page.goto(origin + base + '?dzial=szuman&miks=' + oldIds.join(',') + '&zadanie=' + oldIds[4]);
   await expect(page.getByText('Zadanie 5 z 8', { exact: true })).toBeVisible();
+  const currentTopic = await page.locator('.club-topic').innerText();
+  await guide.getByText(`Wskazówki do tematu „${currentTopic}”`, { exact: true }).click();
+  await expect(guide.locator('.worked-example').first()).toBeVisible();
   await page.getByLabel('Przejdź do zadania').selectOption('7');
   await page.getByRole('button', { name: 'Przejdź', exact: true }).click();
   await page.reload();

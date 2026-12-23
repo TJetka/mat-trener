@@ -49,7 +49,12 @@ export interface Attempt {
 export interface ClubTask {
   id: string; series: number; number: number; topic: string; page: number; stem: ContentNode[];
 }
+export interface TopicGuide {
+  intro: string;
+  examples: { question: string; solution: string; grid?: { caption: string; rows: string[][] } }[];
+}
 export interface Club {
+  guides?: Record<string, TopicGuide>;
   topics: Record<string, string>;
   series: { number: number; source: string; answerPages: number[] }[];
   tasks: ClubTask[];

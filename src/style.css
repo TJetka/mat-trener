@@ -26,3 +26,12 @@
 .club-choice .button { justify-self:start; }
 .club-topic { color:#285647; font-weight:650; }
 @media(max-width:700px) { .collection-nav { width:100%; } .collection-nav a { flex:1; justify-content:center; padding:0 .4rem; } }
+
+.topic-guide { margin:1rem 0; padding:.35rem 1rem; border:1px solid #cbd8d2; border-radius:12px; background:#f0f5ef; }
+.topic-guide summary { min-height:44px; padding:.7rem 0; cursor:pointer; font-weight:650; color:#245441; }
+.topic-guide p { max-width:68ch; margin:.25rem 0 .85rem; line-height:1.55; }
+.worked-example { border-top:1px solid #cbd8d2; }
+.worked-example .example-question { font-weight:650; }
+.example-grid { border-collapse:collapse; margin:.75rem 0; }
+.example-grid td { border:1px solid #61776c; min-width:2.4rem; height:2.4rem; text-align:center; font-weight:650; background:white; }
+.example-grid caption { caption-side:bottom; text-align:left; font-size:.9rem; padding:.4rem 0; width:max-content; max-width:min(65vw,32rem); }

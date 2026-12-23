@@ -1,6 +1,6 @@
 import { shuffled } from './domain.ts';
 import { button, content, element } from './render.ts';
-import type { Club, ClubTask } from './types.ts';
+import type { Club, ClubTask, TopicGuide } from './types.ts';
 
 export const CLUB_NAME = 'Kółko XIII';
 export const CLUB_SECTION = 'kolko-xiii';
@@ -24,6 +24,28 @@ function choice(labelText: string, values: [string, string][], action: (value: s
   const start = element('button', 'button primary', buttonText);
   form.append(label, start); form.addEventListener('submit', event => { event.preventDefault(); action(select.value); });
   return form;
+}
+
+function renderGuide(name: string, guide: TopicGuide, open: boolean): HTMLElement {
+  const panel = element('details', 'topic-guide'); panel.open = open;
+  panel.append(element('summary', '', `Wskazówki do tematu „${name}”`), element('p', '', guide.intro));
+  for (const [i, example] of guide.examples.entries()) {
+    const worked = element('details', 'worked-example');
+    const label = guide.examples.length === 1 ? 'Przykład z rozwiązaniem' : `Przykład ${i + 1} z rozwiązaniem`;
+    worked.append(element('summary', '', label), element('p', 'example-question', example.question),
+      element('p', '', example.solution));
+    if (example.grid) {
+      const table = element('table', 'example-grid');
+      table.createCaption().textContent = example.grid.caption;
+      for (const row of example.grid.rows) {
+        const tr = table.insertRow();
+        for (const value of row) tr.insertCell().textContent = value;
+      }
+      worked.append(table);
+    }
+    panel.append(worked);
+  }
+  return panel;
 }
 
 export function renderClub(main: HTMLElement, club: Club, redraw: () => void): void {
@@ -68,6 +90,8 @@ export function renderClub(main: HTMLElement, club: Club, redraw: () => void): v
   const jump = (i: number) => open({ ...sectionArgs, zadanie: bookmarkKey(filtered[i]) }, true);
   main.append(button('← Wybór zestawu', () => open({}), 'text-button'),
     element('h1', '', title), element('p', 'source-label', `Zadanie ${index + 1} z ${filtered.length}`));
+  const guide = club.guides?.[task.topic];
+  if (guide) main.append(renderGuide(club.topics[task.topic], guide, !series && !isMix && index === 0));
   const card = element('article', 'question-card');
   card.append(element('h2', '', `Seria ${task.series} · zadanie ${task.number}`), element('p', 'club-topic', club.topics[task.topic]));
   const stem = element('div', 'question-stem'); stem.append(content(task.stem)); card.append(stem);
