@@ -28,3 +28,9 @@ Preserved 33 diagram/option crops in 2005–2011. Crop coordinates and two masks
 ## Authored explanations — 2026-11-06
 
 All 600 records now have a separate `wyjasnienie.json`, bound to the approved task/key hash and independently hashed for review. Guides are original Polish plain text, not organizer solutions. All source diagrams referenced by guides were inspected; original TeX, metadata and edition records remain unchanged. Dates use the edition year. The 2012/14 guide explains the official D/E exception; 2018/16 records the cancellation without inventing an answer. Config, input/content hashes, per-edition counts and preparation Git SHA are recorded in `dane/audyty/wyjasnienia-2026-11-06.json`.
+
+## Szuman and Kangur — 2026-12-23
+
+Preparation started from commit `39e56cb785255fb4ca7db5173f572e5b35ac10bb`. The grade IV sheets were identified by their printed class headings in all 31 supplied PDFs. Text was extracted with Poppler 26.01.0 and compared with the rendered pages. There are 354 numbered tasks and 143 diagram files. Series manifests bind source hashes, crop rectangles, question ordering and topic assignments to the reviewed TeX. The compiled print workbook uses the same question and diagram files as the web bank.
+
+The [Kraków archive](https://kangur-krakow.pl/viewpage.php?page_id=68) yielded Maluch papers and keys for 2010–2026. SHA-256 digests, the 24-letter Maluch column, URLs and page boundaries are in `dane/kangur/archiwum.json`. The 2010, 2011 and 2014 key columns were read from scans. Each of the 72 local adaptations from 2024–2026 has a key locator, tagged question, guide and independent review data. There are 88 diagram files across these three editions. Pages 2–4 of the 2025 scan were turned upright before cropping. Earlier editions retain the organizer's original page layout.

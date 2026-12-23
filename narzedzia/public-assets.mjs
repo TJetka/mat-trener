@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 export function publicationAssets(directory) {
   const raw = readFileSync(resolve(directory, 'bank.json'));
   const bank = JSON.parse(raw.toString('utf8'));
-  const files = new Set(bank.tasks.flatMap(t => [t.stem, ...Object.values(t.options)]
+  const files = new Set([...bank.tasks, ...(bank.club?.tasks ?? [])].flatMap(t => [t.stem, ...Object.values(t.options ?? {})]
     .flat().filter(n => n.type === 'image').map(n => n.file)));
   const assets = new Map([['bank.json', raw]]);
   for (const file of files) {

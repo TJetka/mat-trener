@@ -19,7 +19,9 @@ class LatexError(ValueError):
     """An unsupported construct with a source location."""
 
 
-def parse_latex(source: str, filename: str = "zadanie.tex") -> dict[str, list[Node]]:
+def parse_latex(
+    source: str, filename: str = "zadanie.tex", *, open_question: bool = False
+) -> dict[str, list[Node]]:
     """Return stem/A–E nodes. Only the explicit PRD subset is accepted."""
     result: dict[str, list[Node]] = {}
     cursor = 0
@@ -97,6 +99,8 @@ def parse_latex(source: str, filename: str = "zadanie.tex") -> dict[str, list[No
             fail(f"empty {key}", cursor)
         result[key] = nodes
         cursor = end + len(close)
-    if list(result) != ["stem", "A", "B", "C", "D", "E"]:
+    if open_question and list(result) != ["stem"]:
+        fail("require one tresc for an open question", 0)
+    if not open_question and list(result) != ["stem", "A", "B", "C", "D", "E"]:
         fail("require one tresc then five variants A–E in order", 0)
     return result

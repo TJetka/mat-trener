@@ -8,3 +8,21 @@
 @media(max-width:700px){.site-header:has(.mode-home){height:auto;min-height:78px;padding:12px 0;gap:6px 12px}.mode-home{flex-basis:100%;text-align:left;margin:0;padding:8px 0}.task-tags li{font-size:.75rem}.live-score{font-size:1rem}.question-nav button{width:48px}}
 
 .explanation{margin-top:1.5rem;padding:1.25rem;border-left:4px solid #315e92;background:#eef4fb;border-radius:.5rem;color:#20384f}.explanation h4{margin:0 0 .6rem;font-size:1.1rem}.explanation p{line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}.explanation .source-label{margin-bottom:0}
+
+.collection-nav { display:flex; flex-wrap:wrap; gap:.3rem; padding:.35rem; margin:0 0 1.5rem; border:1px solid #cbd8d2; border-radius:14px; background:#edf2ee; width:fit-content; }
+.collection-nav a { display:inline-flex; min-height:44px; align-items:center; padding:0 1.2rem; color:#285647; text-decoration:none; border-radius:10px; font-weight:650; }
+.collection-nav a[aria-current] { background:#176854; color:white; }
+.club-choice .year-label { display:grid; gap:.5rem; }
+.club-choice select { width:100%; min-width:0; max-width:32rem; min-height:44px; }
+.practice-pool { display:flex; align-items:center; gap:.75rem; min-height:44px; margin:0 0 1.2rem; }
+.practice-pool input { width:1.2rem; height:1.2rem; flex:none; }
+.paper-reader { margin:.75rem 0 1.2rem; }
+.paper-reader summary { padding:.65rem 0; min-height:44px; cursor:pointer; font-weight:650; }
+.paper-reader iframe { width:100%; height:65vh; border:1px solid #cbd8d2; }
+.paper-reader img { display:block; max-width:100%; height:auto; }
+.archive-links { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin:.5rem 0; }
+.source-link { display:inline-flex; align-items:center; min-height:44px; }
+.club-choice { display:grid; gap:1rem; align-items:end; margin:1rem 0; }
+.club-choice .button { justify-self:start; }
+.club-topic { color:#285647; font-weight:650; }
+@media(max-width:700px) { .collection-nav { width:100%; } .collection-nav a { flex:1; justify-content:center; padding:0 .4rem; } }

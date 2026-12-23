@@ -9,13 +9,18 @@ ROOT = Path(__file__).resolve().parents[2] / "dane"
 
 def test_all_available_class_iv_years_are_complete_and_attributed() -> None:
     bank, report, assets = compile_bank(ROOT)
-    assert [edition["year"] for edition in bank["editions"]] == [
+    editions = [e for e in bank["editions"] if e["profileId"] == "alfik/4-sp"]
+    assert [edition["year"] for edition in editions] == [
         *range(2005, 2020),
         *range(2021, 2026),
     ]
-    assert len(bank["tasks"]) == 600
-    assert all(row["complete"] and row["approved"] == 30 for row in report.values())
-    for edition in bank["editions"]:
+    assert sum(t["id"].startswith("alfik-") for t in bank["tasks"]) == 600
+    assert all(
+        row["complete"] and row["approved"] == 30
+        for key, row in report.items()
+        if key.startswith("alfik-")
+    )
+    for edition in editions:
         tasks = [task for task in bank["tasks"] if task["editionId"] == edition["id"]]
         assert [task["number"] for task in tasks] == list(range(1, 31))
         assert sum(task["points"] for task in tasks) == 120
@@ -53,7 +58,7 @@ def test_archive_clock_notation_and_footer_boundaries() -> None:
 
 def test_every_archive_task_has_a_reviewed_source_bound_explanation() -> None:
     bank, _, _ = compile_bank(ROOT)
-    assert len(bank["tasks"]) == 600
+    assert sum(t["id"].startswith("alfik-") for t in bank["tasks"]) == 600
     for task in bank["tasks"]:
         guide = task["explanation"]
         record = read_json(ROOT / "zadania" / task["id"] / "wyjasnienie.json")

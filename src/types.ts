@@ -20,6 +20,7 @@ export interface SourceDocument {
   sha256: string; wersja: string; plik: string;
 }
 export interface Edition {
+  paperOnly?: boolean;
   id: string; profileId: string; year: number; grades: number[]; complete: boolean;
   expected: { number: number; points: Points }[]; durationSeconds: number;
   rulesVersion: string; startQuarters: number; penaltyQuartersPerPoint: number;
@@ -30,11 +31,12 @@ export interface Profile {
   trainingSeconds: Record<Points, number>;
 }
 export interface Bank {
+  club?: Club; kangurArchive?: KangurArchive;
   schema: 1; version: string; tasks: Task[]; editions: Edition[]; profiles: Profile[];
   dictionary: { grupy: Record<string, { nazwa: string; opis: string }>;
     tagi: Record<string, { nazwa: string; opis: string }> };
 }
-export type Mode = { kind: 'training'; points: Points } | { kind: 'mix' }
+export type Mode = { kind: 'training'; points: Points; includeArchive?: boolean } | { kind: 'mix'; includeArchive?: boolean }
   | { kind: 'year'; editionId: string | 'random' };
 export interface Attempt {
   schema: 1; bankVersion: string; profile: Profile; mode: Mode;
@@ -42,4 +44,20 @@ export interface Attempt {
   index: number; startedAt: number; deadline: number;
   status: 'active' | 'finished'; finishedAt: number | null;
   finishReason: 'manual' | 'time' | null;
+}
+
+export interface ClubTask {
+  id: string; series: number; number: number; topic: string; page: number; stem: ContentNode[];
+}
+export interface Club {
+  topics: Record<string, string>;
+  series: { number: number; source: string; answerPages: number[] }[];
+  tasks: ClubTask[];
+}
+export interface ArchiveYear {
+  year: number; ends: number[]; answers: string;
+  documents: { part: string; year: number; file: string; sha256: string; url: string }[];
+}
+export interface KangurArchive {
+  source: string; rules: string; attribution: string; version: string; editions: ArchiveYear[];
 }

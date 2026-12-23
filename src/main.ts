@@ -1,14 +1,39 @@
 import './style.css';
 import './vendor/katex/katex.min.css';
-import { answer, completeEditions, durationForMode, expire, finish, formatPoints, isCorrect, LETTERS,
+import { answer, completeEditions, durationForMode, eligible, expire, finish, formatPoints, isCorrect, LETTERS,
   navigate, score, startAttempt, unavailableReason } from './domain.ts';
+import { renderClub } from './club.ts';
+import { includeArchive } from './paper.ts';
 import { base, button, content, element, zoom } from './render.ts';
 import { restore, save, STORAGE_KEY } from './storage.ts';
 import type { Attempt, Bank, ContentNode, Mode, Points, Task } from './types.ts';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
-const profileId = 'alfik/4-sp';
+const tabs = { alfik: 'Alfik', szuman: 'Kółko Szumana', kangur: 'Kangur' } as const;
+type Section = keyof typeof tabs;
+function section(): Section {
+  const query = new URLSearchParams(location.search).get('dzial');
+  return query === 'szuman' || query === 'kangur' ? query : 'alfik';
+}
+function storageKey(): string { return section() === 'kangur' ? STORAGE_KEY + ':kangur' : STORAGE_KEY; }
+function contestId(): string { return section() === 'kangur' ? 'kangur/maluch' : 'alfik/4-sp'; }
+
+function sectionNav(): HTMLElement {
+  const nav = element('nav', 'collection-nav'); nav.setAttribute('aria-label', 'Zbiory zadań');
+  for (const [key, name] of Object.entries(tabs)) {
+    const link = element('a', '', name); link.href = '?dzial=' + key;
+    if (section() === key) link.setAttribute('aria-current', 'page');
+    nav.append(link);
+  }
+  return nav;
+}
+function sourceLink(label: string, url: string): HTMLAnchorElement {
+  const a = element('a', 'source-link', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
+}
+
 let bank: Bank | null = null;
+let archiveBank: Bank | null = null;
+let practiceWithPapers = false;
 let attempt: Attempt | null = null;
 let trainingPoints: Points = 3;
 let selectedYear = 'random';
@@ -17,11 +42,11 @@ let loadError = '';
 let shownWarning = false;
 
 try {
-  const raw = sessionStorage.getItem(STORAGE_KEY);
+  const raw = section() === 'szuman' ? null : sessionStorage.getItem(storageKey());
   if (raw) {
     attempt = restore(raw);
     if (!attempt) {
-      sessionStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(storageKey());
       storageWarning = 'Nie udało się odczytać poprzedniej próby. Możesz zacząć nową.';
     }
   }
@@ -30,16 +55,20 @@ try {
 function persist(): void {
   if (!attempt) return;
   try {
-    if (!save(sessionStorage, attempt)) storageWarning = 'Nie udało się zapisać próby. Nie odświeżaj strony.';
+    if (!save(sessionStorage, attempt, storageKey())) storageWarning = 'Nie udało się zapisać próby. Nie odświeżaj strony.';
   } catch { storageWarning = 'Przeglądarka blokuje zapis. Nie odświeżaj strony.'; }
   const warning = document.querySelector<HTMLElement>('#storage-warning');
   if (warning && storageWarning) { warning.textContent = storageWarning; warning.hidden = false; }
 }
 
+function bankFor(mode: Mode): Bank {
+  return section() === 'kangur' && (mode.kind === 'year' || mode.includeArchive) ? archiveBank! : bank!;
+}
+
 function start(mode: Mode): void {
   if (!bank) return;
   try {
-    attempt = startAttempt(bank, profileId, mode);
+    attempt = startAttempt(bankFor(mode), contestId(), mode);
     shownWarning = false;
     persist();
     render(true);
@@ -47,8 +76,10 @@ function start(mode: Mode): void {
 }
 
 function home(): void {
+  const url = new URL(location.href); url.search = '?dzial=' + section();
+  history.replaceState(null, '', url);
   attempt = null;
-  try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* Current in-memory state remains usable. */ }
+  try { sessionStorage.removeItem(storageKey()); } catch { /* Current in-memory state remains usable. */ }
   render(true);
 }
 
@@ -57,21 +88,23 @@ function render(focus = false): void {
   const header = element('header', 'site-header');
   const brand = element('div', 'brand');
   brand.append(element('span', 'brand-mark', '+'), element('span', '', 'mat-trener'));
-  header.append(brand, element('span', 'class-label', 'Alfik · klasa IV'));
+  header.append(brand, element('span', 'class-label', tabs[section()] + ' · klasa IV'));
   if (attempt) header.append(button('← Wybierz tryb', confirmHome, 'text-button mode-home'));
   const main = element('main', attempt ? 'workspace' : 'home');
   main.id = 'main';
   const warning = element('p', 'notice', storageWarning);
   warning.id = 'storage-warning'; warning.hidden = !storageWarning;
   warning.setAttribute('role', 'status');
+  if (!attempt) main.append(sectionNav());
   main.append(warning);
   if (loadError) main.append(element('p', 'notice', loadError));
   if (attempt) {
     if (attempt.status === 'active') renderQuestion(main);
     else renderResult(main);
-  } else renderHome(main);
+  } else if (section() === 'szuman' && bank?.club) renderClub(main, bank.club, () => render(true));
+  else renderHome(main);
   const footer = element('footer', 'site-footer');
-  footer.append(element('span', '', 'Małe kroki. Coraz więcej możliwości.'),
+  footer.append(element('span', '', section() === 'szuman' ? 'Szkolne Koło Matematyczne w Szczecinie' : section() === 'kangur' ? 'Kangourou Sans Frontières · TUWiNM' : 'Alfik Matematyczny · Łowcy Talentów JERSZ'),
     button('Źródła zadań', showSources, 'text-button'));
   app.append(header, main, footer);
   if (focus) {
@@ -84,9 +117,8 @@ function render(focus = false): void {
 function renderHome(main: HTMLElement): void {
   const hero = element('section', 'hero');
   const copy = element('div');
-  copy.append(element('p', 'eyebrow', 'TWOJA PRZESTRZEŃ DO ĆWICZEŃ'),
-    element('h1', '', 'Rozruszaj głowę.\nOdkryj, ile potrafisz.'),
-    element('p', 'intro', 'Wybierz swój trening i spróbuj. Możesz wracać do zadań, zmieniać odpowiedzi i sprawdzać się we własnym rytmie.'));
+  copy.append(element('h1', '', section() === 'kangur' ? 'Kangur Matematyczny' : section() === 'szuman' ? 'Kółko matematyczne Szumana' : 'Alfik Matematyczny'),
+    element('p', 'intro', section() === 'kangur' ? 'Maluch · klasy III i IV. Wybierz krótki trening, miks albo cały arkusz konkursowy.' : 'Klasa IV. Wybierz trening lub pełny arkusz i sprawdź swój wynik.'));
   const drawing = element('div', 'math-art'); drawing.setAttribute('aria-hidden', 'true');
   for (const [className, text] of [['tile tile-grid', ''], ['tile tile-fraction', '½'], ['tile tile-times', '×'], ['tile tile-circle', '']]) {
     drawing.append(element('span', className, text));
@@ -97,13 +129,25 @@ function renderHome(main: HTMLElement): void {
     if (loadError) main.append(button('Wczytaj ponownie', () => { void loadBank(); }));
     return;
   }
+  if (section() === 'szuman') { main.append(element('p', 'notice', 'Zbiór Szumana jest niedostępny.')); return; }
+  const profileId = contestId();
   const profile = bank.profiles.find(p => p.id === profileId);
-  if (!profile) { main.append(element('p', 'notice', 'Bank Alfika dla klasy IV nie jest jeszcze dostępny.')); return; }
-  const count = bank.tasks.filter(t => bank!.editions.some(e => e.id === t.editionId && e.profileId === profileId)).length;
-  const years = completeEditions(bank, profileId);
+  if (!profile) { main.append(element('p', 'notice', 'Bank tego konkursu jest niedostępny.')); return; }
+  const fullBank = bankFor({ kind: 'year', editionId: 'random' });
+  const years = completeEditions(fullBank, profileId);
+  const count = eligible(fullBank, profileId).length;
   const heading = element('div', 'section-heading');
   heading.append(element('h2', '', 'Na co masz dziś ochotę?'), element('span', 'bank-count', `${count} zadań · pełne roczniki: ${years.length}`));
   main.append(heading);
+  const archived = years.filter(e => e.paperOnly);
+  if (archived.length) {
+    const label = element('label', 'practice-pool');
+    const checkbox = element('input'); checkbox.type = 'checkbox'; checkbox.id = 'practice-papers'; checkbox.checked = practiceWithPapers;
+    checkbox.addEventListener('change', () => { practiceWithPapers = checkbox.checked; render(); document.getElementById(checkbox.id)?.focus(); });
+    label.append(checkbox, element('span', '', `Dołącz starsze arkusze (${archived.at(-1)!.year}–${archived[0].year}) do treningu i miksu. Zadania z tych lat czytasz w arkuszu organizatora.`));
+    main.append(label);
+  }
+  const practice = practiceWithPapers && archived.length ? { includeArchive: true } : {};
   const cards = element('div', 'mode-grid');
   const training = modeCard('01', 'Krótki trening', 'Jeden poziom, osiem małych wyzwań. Dobry początek albo szybka powtórka.', 'green');
   const levels = element('fieldset', 'levels'); levels.append(element('legend', '', 'Wybierz poziom'));
@@ -118,7 +162,7 @@ function renderHome(main: HTMLElement): void {
     label.append(input, element('span', '', `${points} pkt`)); levels.append(label);
   }
   training.append(levels);
-  const trainMode: Mode = { kind: 'training', points: trainingPoints };
+  const trainMode: Mode = { kind: 'training', points: trainingPoints, ...practice };
   training.append(element('p', 'mode-facts', `8 zadań · ${durationForMode(profile, trainMode) / 60} min · ${trainingPoints * 8} pkt`),
     element('p', 'scoring-note', 'Punkty za dobre odpowiedzi. Bez punktów ujemnych.'));
   addStart(training, trainMode, 'Zacznij trening');
@@ -127,12 +171,12 @@ function renderHome(main: HTMLElement): void {
   for (const text of ['3 × 3 pkt', '3 × 4 pkt', '2 × 5 pkt']) mixBars.append(element('span', '', text));
   mix.append(mixBars, element('p', 'mode-facts', `8 zadań · ${durationForMode(profile, { kind: 'mix' }) / 60} min · 31 pkt`),
     element('p', 'scoring-note', 'Punkty za dobre odpowiedzi. Bez punktów ujemnych.'));
-  addStart(mix, { kind: 'mix' }, 'Zacznij miks');
+  addStart(mix, { kind: 'mix', ...practice }, 'Zacznij miks');
   const full = modeCard('03', 'Pełny rocznik', 'Poczuj atmosferę konkursu. Oryginalny arkusz, zadanie po zadaniu.', 'blue');
   const label = element('label', 'year-label', 'Wybierz rocznik'); label.htmlFor = 'year';
   const select = element('select'); select.id = 'year';
   const random = element('option', '', 'Wylosuj rocznik'); random.value = 'random'; select.append(random);
-  for (const edition of years) { const option = element('option', '', String(edition.year)); option.value = edition.id; select.append(option); }
+  for (const edition of years) { const option = element('option', '', edition.year + (edition.paperOnly ? ' · z arkuszem organizatora' : '')); option.value = edition.id; select.append(option); }
   if (selectedYear !== 'random' && !years.some(e => e.id === selectedYear)) selectedYear = 'random';
   select.value = selectedYear;
   select.addEventListener('change', () => { selectedYear = select.value; render(); document.getElementById('year')?.focus(); });
@@ -142,9 +186,39 @@ function renderHome(main: HTMLElement): void {
     element('p', 'scoring-note', selected ? `Start: ${formatPoints(selected.startQuarters)} pkt. Za błąd: −¼ wartości zadania. Puste: 0 pkt.` : 'Wkrótce pojawią się pełne roczniki.'));
   addStart(full, { kind: 'year', editionId: selectedYear }, 'Zacznij arkusz');
   cards.append(training, mix, full); main.append(cards);
+  const archiveYear = bank.kangurArchive?.editions.find(y => section() === 'kangur' && selected?.year === y.year);
+  if (archiveYear && selectedYear !== 'random') {
+    const links = element('div', 'archive-links');
+    const parts = archiveYear.documents.filter(d => d.part !== 'key');
+    for (const [i, doc] of parts.entries()) links.append(sourceLink(parts.length === 1 ? 'Arkusz do wydruku ↗' : `Strona ${i + 1} ↗`, doc.url));
+    full.append(links);
+  }
   const note = element('aside', 'gentle-note');
   note.append(element('strong', '', 'Spróbuj. Pomyśl. Wróć do zadania.'), element('p', '', 'Wynik aktualizuje się po każdym wyborze. Poprawne odpowiedzi zobaczysz w podsumowaniu. Zapisujemy tylko bieżącą próbę w tej karcie. Bez konta i bez rankingu.'));
   main.append(note);
+}
+
+function paperReader(task: Task, edition: Attempt['editions'][number]): HTMLElement {
+  const panel = element('div', 'paper-reader');
+  const doc = edition.documents.find(d => d.id === task.source.paper.dokument);
+  if (!doc) return panel;
+  const url = new URL(doc.url);
+  if (url.origin !== 'https://kangur-krakow.pl' || !/\.(?:pdf|jpe?g)$/i.test(url.pathname)) return panel;
+  const isImage = /\.jpe?g$/i.test(url.pathname);
+  if (!isImage) url.hash = 'page=' + task.source.paper.strony[0];
+  const title = `Maluch ${edition.year} · strona z zadaniem ${task.number}`;
+  const preview = element('details');
+  preview.append(element('summary', '', 'Pokaż arkusz tutaj'));
+  preview.addEventListener('toggle', () => {
+    if (!preview.open || preview.childElementCount > 1) return;
+    if (isImage) {
+      const img = element('img'); img.alt = title; img.referrerPolicy = 'no-referrer'; img.src = url.href; preview.append(img);
+    } else {
+      const frame = element('iframe'); frame.title = title; frame.referrerPolicy = 'no-referrer'; frame.src = url.href; preview.append(frame);
+    }
+  });
+  panel.append(preview, sourceLink('Otwórz stronę z zadaniem ↗', url.href));
+  return panel;
 }
 
 function modeCard(number: string, title: string, description: string, accent: string): HTMLElement {
@@ -154,7 +228,7 @@ function modeCard(number: string, title: string, description: string, accent: st
 }
 
 function addStart(card: HTMLElement, mode: Mode, label: string): void {
-  const reason = unavailableReason(bank!, profileId, mode);
+  const reason = unavailableReason(bankFor(mode), contestId(), mode);
   const startButton = button(label + ' →', () => start(mode), 'button primary');
   startButton.disabled = !!reason;
   if (reason) card.append(element('p', 'pool-warning', reason));
@@ -167,6 +241,7 @@ function timerText(): string {
 }
 
 function taskTags(task: Task): HTMLElement {
+  if (!task.group) return document.createElement('span');
   const tags = element('ul', 'task-tags'); tags.setAttribute('aria-label', 'Tematy zadania');
   const dictionary = bank?.dictionary;
   for (const label of [dictionary?.grupy[task.group]?.nazwa ?? task.group,
@@ -209,13 +284,14 @@ function renderQuestion(main: HTMLElement): void {
   title.append(element('h1', '', `Zadanie ${current.index + 1} z ${current.tasks.length}`), element('span', 'point-badge', `${task.points} pkt`));
   main.append(title, taskTags(task));
   const edition = current.editions.find(e => e.id === task.editionId)!;
-  main.append(element('p', 'source-label', `Alfik ${edition.year} · zadanie ${task.number}. Daty w treści odnoszą się do roku arkusza.`));
+  main.append(element('p', 'source-label', `${tabs[section()]} ${edition.year} · zadanie ${task.number}. Daty w treści odnoszą się do roku arkusza.`));
   if (task.awardAll) main.append(element('p', 'notice', 'Zadanie anulowane przez organizatora. Pełne punkty są przyznane także bez odpowiedzi.'));
   const progress = element('progress'); progress.max = current.tasks.length;
   progress.value = Object.values(current.answers).filter(v => v !== null).length;
   progress.setAttribute('aria-label', 'Liczba zaznaczonych odpowiedzi'); main.append(progress);
   const card = element('section', 'question-card');
   const stem = element('div', 'question-stem'); stem.id = 'question-stem'; stem.append(content(task.stem)); card.append(stem);
+  if (edition.paperOnly) card.append(paperReader(task, edition));
   const options = element('fieldset', 'options');
   options.append(element('legend', 'sr-only', 'Wybierz jedną odpowiedź'));
   for (const letter of LETTERS) {
@@ -324,8 +400,9 @@ function renderResult(main: HTMLElement): void {
   const edition = current.editions.find(e => e.id === task.editionId)!;
   const card = element('section', `question-card review review-${outcome(task)}`);
   card.append(element('h3', '', `Zadanie ${current.index + 1} · ${task.awardAll ? 'Anulowane — pełne punkty' : chosen === null ? 'Pominięta odpowiedź' : isCorrect(task, chosen) ? 'Poprawna odpowiedź' : 'Błędna odpowiedź'}`),
-    element('p', 'source-label', `Alfik ${edition.year} · zadanie ${task.number} · ${task.points} pkt`), taskTags(task));
+    element('p', 'source-label', `${tabs[section()]} ${edition.year} · zadanie ${task.number} · ${task.points} pkt`), taskTags(task));
   const stem = element('div', 'question-stem'); stem.append(content(task.stem)); card.append(stem);
+  if (edition.paperOnly) card.append(paperReader(task, edition));
   for (const letter of LETTERS) {
     const row = element('div', `review-option ${isCorrect(task, letter) ? 'correct' : letter === chosen ? 'wrong' : ''}`);
     row.append(element('span', 'option-letter', letter));
@@ -353,10 +430,19 @@ function renderResult(main: HTMLElement): void {
 function showSources(): void {
   const dialog = element('dialog', 'sources-dialog');
   const title = element('h2', '', 'Źródła zadań'); title.id = 'sources-title'; dialog.setAttribute('aria-labelledby', title.id);
-  dialog.append(title, element('p', '', 'Zadania i oficjalne klucze: Łowcy Talentów JERSZ, Alfik Matematyczny. Mat-Trener jest niezależnym narzędziem do nauki.'));
-  for (const edition of bank?.editions ?? attempt?.editions ?? []) {
+  dialog.append(title);
+  if (section() === 'szuman') {
+    dialog.append(element('p', '', 'Szkolne Koło Matematyczne w Szczecinie, serie 1–31. Opracowanie dla klasy IV z dostarczonych arkuszy z roku szkolnego 2025/26. Przy każdym zadaniu znajdziesz numer serii, zadania i strony.'));
+  } else if (section() === 'kangur') {
+    dialog.append(element('p', '', 'Zadania: Kangourou Sans Frontières. Polska wersja konkursu: Towarzystwo Upowszechniania Wiedzy i Nauk Matematycznych. Treść zadań w treningu opracowano na podstawie arkuszy Malucha.'),
+      sourceLink('Archiwum Małopolskiego Stowarzyszenia Matematycznego Kangur ↗', 'https://kangur-krakow.pl/viewpage.php?page_id=68'),
+      sourceLink('Zasady i punktacja ↗', 'https://www.kangur-mat.pl/zasady.php'));
+  } else dialog.append(element('p', '', 'Zadania i oficjalne klucze: Łowcy Talentów JERSZ, Alfik Matematyczny.'));
+  const sourceEditions = attempt?.editions ?? bank?.editions ?? [];
+  for (const edition of sourceEditions.filter(e => section() !== 'szuman' && e.profileId === contestId())) {
     dialog.append(element('h3', '', `Rocznik ${edition.year} · klasa IV`));
     for (const doc of edition.documents) {
+      if (attempt?.status === 'active' && doc.rodzaj === 'klucz') continue;
       const link = element('a', 'source-link', doc.rodzaj === 'arkusz' ? 'Arkusz konkursowy ↗' : 'Oficjalny klucz ↗');
       link.href = doc.url; link.target = '_blank'; link.rel = 'noopener'; dialog.append(link);
     }
@@ -386,7 +472,7 @@ async function loadBank(): Promise<void> {
     if (!response.ok) throw new Error('Bank zadań jest chwilowo niedostępny.');
     const incoming = await response.json() as Bank;
     if (incoming.schema !== 1 || !Array.isArray(incoming.tasks) || !Array.isArray(incoming.editions)) throw new Error('Nieprawidłowy format banku zadań.');
-    bank = incoming; loadError = '';
+    bank = incoming; archiveBank = section() === 'kangur' ? includeArchive(incoming) : incoming; loadError = '';
   } catch (error) { loadError = error instanceof Error ? error.message : 'Nie udało się wczytać banku.'; }
   render();
 }
@@ -397,3 +483,4 @@ void loadBank();
 setInterval(tick, 250);
 document.addEventListener('visibilitychange', tick);
 window.addEventListener('pageshow', tick);
+window.addEventListener('popstate', () => render(true));

@@ -72,7 +72,7 @@ export function restore(raw: string, now = Date.now()): Attempt | null {
   } catch { return null; }
 }
 
-export function save(storage: TabStorage, attempt: Attempt): boolean {
-  try { storage.setItem(STORAGE_KEY, JSON.stringify(attempt)); return true; }
+export function save(storage: TabStorage, attempt: Attempt, key = STORAGE_KEY): boolean {
+  try { storage.setItem(key, JSON.stringify(attempt)); return true; }
   catch { return false; }
 }

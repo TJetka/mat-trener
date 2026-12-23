@@ -24,7 +24,7 @@ export function checkRelease(directory) {
   const root = resolve(directory);
   const bank = JSON.parse(readFileSync(resolve(root, 'bank.json'), 'utf8'));
   assertReleaseBank(bank);
-  const publishedImages = new Set(bank.tasks.flatMap(t => [t.stem, ...Object.values(t.options)]
+  const publishedImages = new Set([...bank.tasks, ...(bank.club?.tasks ?? [])].flatMap(t => [t.stem, ...Object.values(t.options ?? {})]
     .flat().filter(n => n.type === 'image').map(n => n.file)));
   for (const file of walk(root)) {
     const name = relative(root, file).replaceAll('\\', '/');

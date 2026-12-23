@@ -201,6 +201,103 @@ def validate_edition(edition: dict) -> None:
         require(type(source.get("strony")) is int and source["strony"] > 0, "invalid page count")
 
 
+def compile_club(root: Path, assets: dict[str, Path]) -> dict:
+    """Compile the approved open-ended series, binding each to its PDF, TeX and figures."""
+    topics = read_json(root / "tematy.json")
+    series, tasks = [], []
+    for path in sorted(root.glob("seria-*/seria.json")):
+        record = read_json(path)
+        number = record["series"]
+        require(
+            type(number) is int and number > 0 and path.parent.name == f"seria-{number:02}",
+            "invalid series",
+        )
+        require(
+            record["source"] == f"seria_{number:02}.pdf"
+            and re.fullmatch(r"[a-f0-9]{64}", record["sha256"]),
+            "invalid source",
+        )
+        require(
+            record.get("publication")
+            and record["review"].get("reviewer")
+            and record["review"].get("date"),
+            "missing club review",
+        )
+        expected_hash = record["review"].pop("sha256")
+        hashes = [file_hash(p) for p in sorted(path.parent.glob("z*"))]
+        require(expected_hash == digest([record, hashes]), f"{path}: review is stale")
+        require(
+            [t["number"] for t in record["tasks"]] == list(range(1, len(record["tasks"]) + 1)),
+            "invalid club numbering",
+        )
+        series.append(
+            {"number": number, "source": record["source"], "answerPages": record["answerPages"]}
+        )
+        for item in record["tasks"]:
+            index = item["number"]
+            identity = f"szuman-{number:02}-{index:02}"
+            require(
+                item["topic"] in topics and item["page"] in (3, 4),
+                f"{identity}: invalid locator or topic",
+            )
+            tex = local_file(path.parent, f"z{index:02}.tex")
+            stem = parse_latex(tex.read_text(encoding="utf-8"), str(tex), open_question=True)[
+                "stem"
+            ]
+            for node in stem:
+                if node["type"] == "image":
+                    image = local_file(path.parent, node["file"])
+                    validate_image(image)
+                    name = f"rysunki/{identity}/{file_hash(image)[:16]}-{image.name}"
+                    assets[name] = image
+                    node["file"] = name
+            tasks.append(
+                {
+                    "id": identity,
+                    "series": number,
+                    "number": index,
+                    "page": item["page"],
+                    "topic": item["topic"],
+                    "stem": stem,
+                }
+            )
+    return {"series": series, "tasks": tasks, "topics": topics}
+
+
+def compile_kangur_archive(path: Path) -> dict:
+    """Validate reviewed paper locators and their official Maluch answer columns."""
+    archive = read_json(path)
+    version = archive.pop("sha256")
+    require(
+        version == digest(archive) and archive["publication"] and archive["review"],
+        "stale archive review",
+    )
+    years: set[int] = set()
+    for entry in archive["editions"]:
+        year, ends, docs = entry["year"], entry["ends"], entry["documents"]
+        require(type(year) is int and year not in years, "duplicate archive year")
+        years.add(year)
+        require(
+            len(ends) == 4 and ends == sorted(set(ends)) and 0 < ends[0] and ends[-1] == 24,
+            "invalid paper boundaries",
+        )
+        require(re.fullmatch(r"[ABCDE]{24}", entry["answers"]), "invalid Maluch answer column")
+        roles = [d["part"] for d in docs]
+        require(
+            roles in (["M", "key"], ["M1", "M2", "M3", "M4", "key"]), "incomplete paper/key pair"
+        )
+        for doc in docs:
+            require(
+                doc["year"] == year and re.fullmatch(r"[a-f0-9]{64}", doc["sha256"]),
+                "archive year/hash mismatch",
+            )
+            require(
+                re.fullmatch(r"https://kangur-krakow\.pl/[\w./-]+\.(?:pdf|jpg)", doc["url"]),
+                "invalid archive URL",
+            )
+    return {**archive, "version": version}
+
+
 def compile_bank(root: Path) -> tuple[dict, dict, dict[str, Path]]:
     """Compile approved records only; any broken approved record fails the entire build.
 
@@ -411,6 +508,10 @@ def compile_bank(root: Path) -> tuple[dict, dict, dict[str, Path]]:
         "tasks": tasks,
         "dictionary": dictionaries,
     }
+    if (root / "szuman").is_dir():
+        bank["club"] = compile_club(root / "szuman", assets)
+    if (root / "kangur/archiwum.json").is_file():
+        bank["kangurArchive"] = compile_kangur_archive(root / "kangur/archiwum.json")
     bank["version"] = digest(bank)
     bank["provenance"] = {
         "toolVersion": TOOL_VERSION,
@@ -430,8 +531,8 @@ def compile_bank(root: Path) -> tuple[dict, dict, dict[str, Path]]:
     # Copy only assets actually reachable from published tasks.
     used = {
         node["file"]
-        for task in tasks
-        for nodes in [task["stem"], *task["options"].values()]
+        for task in [*tasks, *bank.get("club", {}).get("tasks", [])]
+        for nodes in [task["stem"], *task.get("options", {}).values()]
         for node in nodes
         if node["type"] == "image"
     }

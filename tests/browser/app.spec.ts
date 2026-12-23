@@ -115,11 +115,12 @@ test('full-year official ordering, source attribution and blank score', async ({
 });
 
 test('all historical tasks render exact questions, options and wrong-answer explanations', async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const bank = JSON.parse(await readFile('public/bank.json', 'utf8')) as Bank;
   await serve(page, bank); await page.goto(origin + base);
   await page.screenshot({ path: 'test-results/desktop-home.png', fullPage: true });
   for (const edition of bank.editions) {
+    if (edition.profileId === 'kangur/maluch') await page.getByRole('link', { name: 'Kangur', exact: true }).click();
     await page.getByLabel('Wybierz rocznik').selectOption(edition.id);
     await page.getByRole('button', { name: 'Zacznij arkusz' }).click();
     const tasks = bank.tasks.filter(t => t.editionId === edition.id).sort((a, b) => a.number - b.number);
@@ -279,4 +280,70 @@ test('wrong-answer explanations appear only in review and survive reload on mobi
   await page.screenshot({ path: 'test-results/mobile-explanation.png', fullPage: true });
   await page.getByRole('button', { name: 'Zadanie 3, bez odpowiedzi', exact: true }).click();
   await expect(page.locator('.explanation')).toHaveCount(0);
+});
+
+test('Szuman series, topic and bookmarkable mix on a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 });
+  const bank = JSON.parse(await readFile('public/bank.json', 'utf8')) as Bank;
+  await serve(page, bank); await page.goto(origin + base + '?dzial=szuman');
+  await page.getByLabel('Wybierz serię').selectOption('31');
+  await page.getByRole('button', { name: 'Otwórz serię' }).click();
+  await expect(page.getByRole('heading', { name: 'Seria 31 · zadanie 1' })).toBeVisible();
+  await page.getByRole('button', { name: 'Powiększ rysunek' }).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.getByRole('button', { name: 'Zamknij rysunek' }).click();
+  await page.getByRole('button', { name: 'Następne' }).click();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Seria 31 · zadanie 2' })).toBeVisible();
+  await page.getByRole('button', { name: 'Wybór zestawu' }).click();
+  await page.getByLabel('Wybierz temat').selectOption('kakuro');
+  await page.getByRole('button', { name: 'Otwórz temat' }).click();
+  await expect(page.locator('.club-topic')).toHaveText('Kakuro');
+  await page.getByRole('button', { name: 'Wybór zestawu' }).click();
+  await page.getByRole('button', { name: 'Wylosuj miks' }).click();
+  const ids = new URL(page.url()).searchParams.get('miks')!.split(',');
+  expect(new Set(ids).size).toBe(8);
+  await page.getByLabel('Przejdź do zadania').selectOption('7');
+  await page.getByRole('button', { name: 'Przejdź', exact: true }).click();
+  await page.reload();
+  await expect(page.getByText('Zadanie 8 z 8', { exact: true })).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.getByRole('button', { name: 'Zakończ zestaw' }).click();
+  await expect(page.getByLabel('Wybierz serię')).toBeVisible();
+});
+
+test('Kangur tablet practice and split-page archive scoring survive interruption', async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 1024 });
+  const bank = JSON.parse(await readFile('public/bank.json', 'utf8')) as Bank;
+  await serve(page, bank); await page.goto(origin + base + '?dzial=kangur');
+  await page.getByRole('button', { name: 'Zacznij miks' }).click();
+  await expect(page.getByRole('heading', { name: 'Zadanie 1 z 8' })).toBeVisible();
+  let active = await page.evaluate(key => JSON.parse(sessionStorage.getItem(key)!), storageKey + ':kangur');
+  expect(active.tasks.every((t: { id: string }) => t.id.startsWith('kangur-'))).toBe(true);
+  await page.getByRole('button', { name: 'Wybierz tryb' }).click();
+  await page.getByRole('button', { name: 'Tak, wybierz tryb' }).click();
+  await page.getByLabel('Dołącz starsze arkusze').check();
+  await page.getByRole('button', { name: 'Zacznij trening' }).click();
+  const extended = await page.evaluate(key => JSON.parse(sessionStorage.getItem(key)!), storageKey + ':kangur');
+  expect(extended.mode.includeArchive).toBe(true);
+  await page.getByRole('button', { name: 'Wybierz tryb' }).click();
+  await page.getByRole('button', { name: 'Tak, wybierz tryb' }).click();
+  await page.getByLabel('Wybierz rocznik').selectOption('kangur-2011-arkusz');
+  await expect(page.getByRole('link', { name: 'Strona 4' })).toHaveAttribute('href', /m4.jpg$/);
+  await page.getByRole('button', { name: 'Zacznij arkusz' }).click();
+  await expect(page.locator('#live-score')).toHaveText('Twój wynik: 24 / 120 pkt');
+  await page.locator('#answer-B').check();
+  await page.reload();
+  await expect(page.locator('#live-score')).toHaveText('Twój wynik: 23,25 / 120 pkt');
+  await expect(page.locator('#answer-B')).toBeChecked();
+  await page.getByRole('button', { name: 'Zadanie 24, bez odpowiedzi', exact: true }).click();
+  await expect(page.getByRole('link', { name: 'Otwórz stronę z zadaniem' })).toHaveAttribute('href', /m4.jpg/);
+  await page.route('https://kangur-krakow.pl/**/*m4.jpg', route => route.fulfill({ contentType: 'image/svg+xml', body: image }));
+  await page.getByText('Pokaż arkusz tutaj', { exact: true }).click();
+  await expect(page.getByRole('img', { name: 'Maluch 2011 · strona z zadaniem 24' })).toBeVisible();
+  active = await page.evaluate(key => JSON.parse(sessionStorage.getItem(key)!), storageKey + ':kangur');
+  expect(active.tasks).toHaveLength(24);
+  await page.getByRole('button', { name: 'Zakończ test', exact: true }).click();
+  await page.getByRole('button', { name: 'Tak, zakończ test' }).click();
+  await expect(page.getByText('23,25 / 120 pkt', { exact: true })).toBeVisible();
 });
