@@ -22,3 +22,7 @@ The owner selected “Publish reviewed material from both collections with sourc
 For Kółko XIII, the class IV section is on PDF pages 3 and 4 of every supplied series. Use the printed numbering, including multi-part puzzles counted as one problem. Keep the exercises open-ended. The series 2 key gives an incorrect sum for one final entry in task 1. The series 14 key has inconsistent numbering and omits the third board for task 6. The workbook presents the questions independently of these keys.
 
 For Kangur, Maluch serves grades III–IV. The archive has a 2009 key but no matching Maluch paper. In 2010 and 2011 the four M files are successive pages of one edition. The full-year simulator uses the contest's 75 minutes, 24 starting points and a deduction of one quarter of a question's value for a wrong answer. The short-practice budgets of 2, 3 and 4½ minutes are trainer settings. The 2024–2026 texts are Polish adaptations with authored guides. Earlier editions use links to their reviewed organizer pages paired with the Maluch answer column. A fully transcribed edition takes precedence when sampling a year.
+
+## Trening 25 (2026-12-27)
+
+The owner confirmed continued hosting of the existing Kangur material on GitHub Pages. The 25-minute programme uses separate authored questions and hides feedback until submission. The original modes keep live scoring. The curriculum starts from the supplied v1.0.0 pack at reference 3e39300. Each item and drawing is bound to the review of its pattern. The source archive stays outside the repository.

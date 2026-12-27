@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve, relative } from 'node:path';
+import { publicationAssets } from './public-assets.mjs';
 import { pathToFileURL } from 'node:url';
 
 /** The public launch needs one complete year and usable tasks from at least two years. */
@@ -24,11 +25,12 @@ export function checkRelease(directory) {
   const root = resolve(directory);
   const bank = JSON.parse(readFileSync(resolve(root, 'bank.json'), 'utf8'));
   assertReleaseBank(bank);
-  const publishedImages = new Set([...bank.tasks, ...(bank.club?.tasks ?? [])].flatMap(t => [t.stem, ...Object.values(t.options ?? {})]
-    .flat().filter(n => n.type === 'image').map(n => n.file)));
+  const published = publicationAssets(root);
+  const publishedImages = new Set([...published.keys()].filter(path => path.startsWith('rysunki/')));
   for (const file of walk(root)) {
     const name = relative(root, file).replaceAll('\\', '/');
     if (/\.(pdf|tex)$/i.test(name) || /(?:^|\/)\.env/.test(name)) throw new Error(`Non-public source in release: ${name}`);
+    if (name === 'kangur25.json' && !bank.kangur25) throw new Error('Stale training plan');
     if (name.startsWith('rysunki/') && !publishedImages.has(name)) throw new Error(`Unpublished image in release: ${name}`);
     if (name.endsWith('.css') || name === 'index.html') {
       const content = readFileSync(file, 'utf8');

@@ -22,6 +22,7 @@ from narzedzia.bank import (
     verify_math,
     write_json,
 )
+from narzedzia.kangur25 import compile_course
 from narzedzia.pdf_import import extract_key, extract_tasks, pdf_text
 
 LOGGER = logging.getLogger(__name__)
@@ -294,6 +295,10 @@ def main() -> int:
             print(f"Inventoried {result['count']} PDFs")
         else:
             bank, report, assets = compile_bank(args.bank)
+            course, drawings = compile_course(args.bank / "kangur25")
+            if course:
+                bank["kangur25"] = course["version"]
+                assets.update(drawings)
             verify_math(bank)
             write_json(args.report, report)
             if args.command == "buduj":
@@ -301,6 +306,10 @@ def main() -> int:
                     destination = args.output / name
                     destination.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(path, destination)
+                if course:
+                    write_json(args.output / "kangur25.json", course)
+                else:
+                    (args.output / "kangur25.json").unlink(missing_ok=True)
                 write_json(args.output / "bank.json", bank)
             for edition, row in report.items():
                 print(

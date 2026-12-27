@@ -8,6 +8,7 @@
 node_modules/
 dist/
 public/bank.json
+public/kangur25.json
 public/rysunki/
 lokalne/
 raporty/

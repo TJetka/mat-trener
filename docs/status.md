@@ -17,3 +17,5 @@ Delivery: coherent commits on `main`, normal SSH pushes to `git@github.com:TJetk
 Offline review copy: run `node narzedzia/offline-preview.mjs` after a build, then open `lokalne/podglad.html`. This is not the deployment artifact.
 
 Alfik explanations: all 600 tasks have a short authored Polish guide, shown only for wrong answers in the final review. Each guide has an independent approval bound to the exact question/key version. Historical year context, D/E acceptance and cancellation are preserved. Old snapshots without guides remain readable. The content audit is recorded in `dane/audyty/wyjasnienia-2026-11-06.json`.
+
+Trening 25 content: 52 reviewed authored patterns, 736 items, 100 SVG diagrams. The 12-week plan uses 444 individual IDs and 292 reserves. A missing approval withholds the course. A stale approval blocks publication.
