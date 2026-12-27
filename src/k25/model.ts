@@ -41,11 +41,16 @@ export interface Row extends Slot {
 }
 export interface Visit { index: number; at: number; ms: number }
 export interface Session {
-  id: string; bankVersion: string; week: number; day: number; mode: Mode; extra: boolean;
+  id: string; bankVersion: string; week: number; day: number; mode: Mode | 'topic'; extra: boolean; topic?: string;
   date: string; startedAt: number; reviewAt: number; deadline: number;
   snapshotAt: number | null; index: number; visits: Visit[]; rows: Row[];
   sheetMs: number; sheet: boolean; diagnosticUntil: number | null;
 }
+export function sessionName(s: Session): string {
+  if (s.mode === 'topic') return (s.rows[0].level === null ? 'Sędzia' : 'Zadania') + ' · ' + s.topic;
+  return 'Tydzień ' + s.week + ' · ' + modes[s.mode] + (s.extra ? ' · dodatkowy' : '');
+}
+
 export interface Report extends Session {
   finishedAt: number; reason: 'time' | 'manual'; keys: Choice[];
 }

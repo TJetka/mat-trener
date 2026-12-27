@@ -26,3 +26,5 @@ For Kangur, Maluch serves grades III–IV. The archive has a 2009 key but no mat
 ## Trening 25 (2026-12-27)
 
 The owner confirmed continued hosting of the existing Kangur material on GitHub Pages. The 25-minute programme uses separate authored questions and hides feedback until submission. The original modes keep live scoring. The curriculum starts from the supplied v1.0.0 pack at reference 3e39300. Each item and drawing is bound to the review of its pattern. The source archive stays outside the repository.
+
+The owner requested free choice of week and task type after losing local history. Progress now suggests a week without locking any of them. The plan, topics, parent panel and ongoing exercise have separate URLs. A bookmark restores the selected content. It contains no answers or history. Focused practice uses only reserve items so it cannot expose future mini contests.

@@ -10,6 +10,28 @@ export function progress(state: TrainingState, now: number) {
     today: planned.some(r => localDay(r.finishedAt) === localDay(now)) };
 }
 
+// The suggested week follows the learner's last choice. It never restricts access.
+export function suggestedWeek(course: Course, state: TrainingState, now: number): number {
+  const { completed, week } = progress(state, now);
+  const recent = [...state.reports].reverse().find(r => !r.extra)?.week ?? 1;
+  for (let w = recent; w <= course.weeks.length; w++) {
+    if (course.weeks[w - 1].days.some((_, d) => !completed.has((w - 1) * 5 + d))) return w;
+  }
+  return Math.min(week, course.weeks.length);
+}
+
+/** Topic practice uses only reserve variants, even with no saved history. */
+export function topics(course: Course) {
+  const groups = new Map<string, { family: string; tag: string; kind: Item['kind']; ids: string[] }>();
+  for (const id of course.reserve) {
+    const { family, tag, kind } = course.items[id];
+    const group = groups.get(family) ?? { family, tag, kind, ids: [] as string[] };
+    group.ids.push(id);
+    groups.set(family, group);
+  }
+  return [...groups.values()].sort((a,b) => a.tag.localeCompare(b.tag, 'pl'));
+}
+
 function compatible(slot: Item, candidate: Item): boolean {
   if (slot.kind === 'judge') return candidate.kind === 'judge' && slot.verdict === candidate.verdict;
   return candidate.kind === 'solve' && candidate.points === slot.points && !!candidate.trap === !!slot.trap;

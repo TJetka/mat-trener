@@ -5,26 +5,32 @@ export const TAB = 'mat-trener:k25:active:v1';
 export const LOCAL = 'mat-trener:k25:history:v1';
 
 function validSession(s: Session): boolean {
-  if (!s || typeof s.id !== 'string' || typeof s.bankVersion !== 'string' || !Object.hasOwn(modes, s.mode)
-    || !Number.isInteger(s.week) || s.week < 1 || s.week > 12 || !Number.isInteger(s.day) || s.day < 0 || s.day > 4
+  if (!s || !Array.isArray(s.rows) || !s.rows.length || !s.rows[0]) return false;
+  if (s.mode === 'topic') {
+    if (s.week !== 0 || s.day !== -1 || !s.extra || typeof s.topic !== 'string' || !s.topic
+      || !s.rows.every(row => row.source === 'extra' && row.family === s.rows[0].family && row.level === s.rows[0].level)) return false;
+  } else if (!Number.isInteger(s.week) || s.week < 1 || s.week > 12 || !Number.isInteger(s.day) || s.day < 0 || s.day > 4
+    || Object.keys(modes)[s.day] !== s.mode || s.rows.length !== [8,10,6,5,8][s.day]
+    || !s.rows.every(row => (row.level === null) === (s.mode === 'judge'))) return false;
+  if (typeof s.id !== 'string' || typeof s.bankVersion !== 'string'
     || !Number.isFinite(s.startedAt) || s.deadline !== s.startedAt + 1380000 || s.reviewAt !== s.startedAt + 1080000
-    || Object.keys(modes)[s.day] !== s.mode || !Number.isInteger(s.index) || typeof s.extra !== 'boolean'
+    || !Number.isInteger(s.index) || typeof s.extra !== 'boolean'
     || typeof s.sheet !== 'boolean' || !Number.isFinite(s.sheetMs) || s.sheetMs < 0
     || (s.diagnosticUntil !== null && s.diagnosticUntil !== s.startedAt + 240000)
     || (s.snapshotAt !== null && (!Number.isFinite(s.snapshotAt) || s.snapshotAt < s.startedAt || s.snapshotAt > s.reviewAt))
-    || !Array.isArray(s.rows) || s.rows.length !== [8,10,6,5,8][s.day] || !s.rows[s.index]
+    || !s.rows[s.index]
     || !Array.isArray(s.visits) || !s.visits.length || !s.visits.every(v => Number.isInteger(v.index) && s.rows[v.index] && Number.isFinite(v.at) && Number.isFinite(v.ms) && v.ms >= 0)) return false;
   return s.rows.every(row => typeof row.id === 'string' && typeof row.family === 'string' && typeof row.version === 'string'
     && causes.includes(row.cause) && ['plan','extra','retry','blind','variant'].includes(row.source)
     && typeof row.flagged === 'boolean' && typeof row.revealed === 'boolean' && [row.first, row.before, row.choice].every(choice => choice === null ||
-      (s.mode === 'judge' ? Object.hasOwn(verdicts, choice) : LETTERS.some(key => key === choice))));
+      (row.level === null ? Object.hasOwn(verdicts, choice) : LETTERS.some(key => key === choice))));
 }
 
 export function decode(raw: string): TrainingState {
   const data = JSON.parse(raw) as TrainingState;
   if (data.schema !== 1 || !Number.isInteger(data.revision) || (data.active !== null && !validSession(data.active))
     || !Array.isArray(data.reports) || !data.reports.every(r => validSession(r) && Array.isArray(r.keys)
-      && r.keys.length === r.rows.length && r.keys.every(key => r.mode === 'judge' ? Object.hasOwn(verdicts,key) : LETTERS.some(k => k === key))
+      && r.keys.length === r.rows.length && r.keys.every((key,i) => r.rows[i].level === null ? Object.hasOwn(verdicts,key) : LETTERS.some(k => k === key))
       && Number.isFinite(r.finishedAt))
     || !Array.isArray(data.papers) || !data.papers.every(p => Number.isInteger(p.year) && p.year >= 1991
       && Number.isInteger(p.reviewMinutes) && p.reviewMinutes >= 0 && p.reviewMinutes <= 75 && paperScore(p.wrong, p.blank) >= 0)

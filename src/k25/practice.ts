@@ -1,7 +1,7 @@
 import { LETTERS } from '../domain.ts';
 import { button, element, content, zoom } from '../render.ts';
 import { choiceName, assessment, evidence, workedAnswer } from './report.ts';
-import { modes, reviewStats, verdicts, type Choice, type Course, type Report, type Session, type Visible } from './model.ts';
+import { sessionName, reviewStats, verdicts, type Choice, type Course, type Report, type Session, type Visible } from './model.ts';
 
 interface Actions {
   choose: (value: Choice | null) => void; flag: () => void; move: (index: number) => void;
@@ -74,7 +74,7 @@ export function practice(main: HTMLElement, session: Session, item: Visible, act
   const { rows, index, mode, snapshotAt, diagnosticUntil } = session;
   const current = rows[index];
   const top = element('div', 'k-top');
-  top.append(element('span', 'eyebrow', `Tydzień ${session.week} · ${modes[mode]}${session.extra ? ' · dodatkowy' : ''}`));
+  top.append(element('span', 'eyebrow', sessionName(session)));
   const timer = element('div', 'timer'); timer.id = 'k-timer'; timer.setAttribute('role','timer'); top.append(timer);
   main.append(top);
   if (session.sheet) {

@@ -1,14 +1,27 @@
 import { LETTERS, type RandomWord } from '../domain.ts';
-import { activeMs, localDay, verdicts, type Choice, type Course, type Report, type Session, type TrainingState } from './model.ts';
-import { progress, schedule, selectSlots } from './plan.ts';
+import { activeMs, localDay, verdicts, type Choice, type Course, type Report, type Session, type Slot, type TrainingState } from './model.ts';
+import { progress, schedule, selectSlots, topics } from './plan.ts';
 
 export function begin(course: Course, state: TrainingState, week: number, day: number, now: number, random?: RandomWord): Session {
-  if (state.active) throw new Error('Dokończ rozpoczęty trening.');
   const current = progress(state, now);
   const target = course.weeks[week - 1]?.days[day];
-  if (!target || week > current.week) throw new Error('Ten dzień jest jeszcze zamknięty.');
+  if (!target) throw new Error('Nie ma takiego dnia w planie.');
   const extra = current.today || current.completed.has((week - 1) * 5 + day);
   const slots = selectSlots(course, state, target, extra, now, random);
+  return createSession(course, state, { week, day, extra, mode: target.mode }, slots, now);
+}
+
+export function beginTopic(course: Course, state: TrainingState, family: string, now: number): Session {
+  const group = topics(course).find(t => t.family === family);
+  if (!group) throw new Error('Nie ma takiego tematu.');
+  const seen = new Set(state.reports.flatMap(r => r.rows.map(row => row.id)));
+  const slots = group.ids.map(id => ({ id, source: 'extra' as const, repeated: seen.has(id) }));
+  return createSession(course, state, { week: 0, day: -1, extra: true, mode: 'topic', topic: group.tag }, slots, now);
+}
+
+function createSession(course: Course, state: TrainingState, target: Pick<Session,'week'|'day'|'extra'|'mode'|'topic'>,
+  slots: Slot[], now: number): Session {
+  if (state.active) throw new Error('Dokończ rozpoczęty trening.');
   const diagnostic = slots.findIndex(slot => slot.source === 'blind' || slot.source === 'variant');
   const index = Math.max(0, diagnostic);
   const rows = slots.map(slot => {
@@ -18,7 +31,7 @@ export function begin(course: Course, state: TrainingState, week: number, day: n
       suggested: false, revealed: false, cause: 'nieustalone' };
   });
   const session: Session = {
-    id: crypto.getRandomValues(new Uint32Array(4)).join('-'), week, day, extra, mode: target.mode, date: localDay(now), bankVersion: course.version,
+    id: crypto.getRandomValues(new Uint32Array(4)).join('-'), ...target, date: localDay(now), bankVersion: course.version,
     startedAt: now, reviewAt: now + 1080000, deadline: now + 1380000, snapshotAt: null, index, rows,
     sheet: false, sheetMs: 0, visits: [{ index, at: now, ms: 0 }], diagnosticUntil: diagnostic < 0 ? null : now + 240000,
   };
@@ -47,7 +60,7 @@ export function endDiagnostic(session: Session, now: number): void {
 export function edit(session: Session, choice: Choice | null, now: number): void {
   if (now >= session.deadline || session.sheet) return;
   const row = session.rows[session.index];
-  if (choice && !(session.mode === 'judge' ? Object.hasOwn(verdicts, choice) : LETTERS.some(l => l === choice))) return;
+  if (choice && !(row.level === null ? Object.hasOwn(verdicts, choice) : LETTERS.some(l => l === choice))) return;
   if (choice && !row.first) {
     row.first = choice;
     row.firstMs = activeMs(session, session.index);
@@ -83,7 +96,7 @@ export function submit(state: TrainingState, course: Course, now: number): void 
     });
     state.reports.push(report);
     state.discussion = report.id;
-    schedule(state, report);
+    if (report.mode !== 'topic') schedule(state, report);
   }
   state.active = null;
 }

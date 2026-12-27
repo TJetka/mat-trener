@@ -1,6 +1,6 @@
 import { formatPoints } from '../domain.ts';
 import { button, content, element } from '../render.ts';
-import { activeMs, causes, localDay, median, modes, outcomes, paperScore, reviewStats, verdicts,
+import { activeMs, causes, localDay, median, modes, sessionName, outcomes, paperScore, reviewStats, verdicts,
   type Choice, type Course, type Paper, type Report, type Row, type TrainingState, type Verdict } from './model.ts';
 
 export const sources = { plan: 'plan', extra: 'dodatkowe', retry: 'powtórka', blind: 'ponowna próba', variant: 'wariant po podglądzie' };
@@ -63,7 +63,7 @@ export function assessment(row: Row, save: () => void): HTMLElement {
 function details(report: Report, course: Course, save: () => void): HTMLElement {
   const panel = element('details', 'k-report');
   const stats = reviewStats(report);
-  panel.append(element('summary', '', `${localDay(report.finishedAt)} · Tydzień ${report.week} · ${modes[report.mode]}${report.extra ? ' (dodatkowy)' : ''} · ${stats.correct}/${report.rows.length}`));
+  panel.append(element('summary', '', `${localDay(report.finishedAt)} · ${sessionName(report)} · ${stats.correct}/${report.rows.length}`));
   panel.addEventListener('toggle', () => {
     if (!panel.open || panel.childElementCount > 1) return;
     panel.append(element('p', '', evidence(report)),
@@ -159,7 +159,7 @@ export function csv(state: TrainingState): string {
   ];
   for (const report of state.reports) {
     const visits = report.visits.map(v => v.index + 1).join(' ');
-    report.rows.forEach((row,i) => rows.push([localDay(report.finishedAt),report.week,modes[report.mode],report.extra,i+1,row.id,row.version,row.level,
+    report.rows.forEach((row,i) => rows.push([localDay(report.finishedAt),report.week || '',report.mode === 'topic' ? sessionName(report) : modes[report.mode],report.extra,i+1,row.id,row.version,row.level,
       sources[row.source],row.repeated,choiceName(row.first),choiceName(row.before),choiceName(row.choice),row.choice === report.keys[i],row.flagged,row.revealed,
       row.cause,row.outcome ?? '',report.visits.find(v => v.index === i)?.ms ?? null,activeMs(report,i),row.firstMs,visits,report.sheetMs]));
   }

@@ -1,10 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fixtureCourse } from '../fixtures/k25.ts';
-import { schedule, progress, selectSlots } from '../../src/k25/plan.ts';
+import { schedule, progress, selectSlots, suggestedWeek, topics } from '../../src/k25/plan.ts';
 import { compatible, decode } from '../../src/k25/store.ts';
 import { localDay, childView, emptyState, paperScore, reviewStats } from '../../src/k25/model.ts';
-import { accrue, begin, edit, advance, enterReview, submit, visit } from '../../src/k25/session.ts';
+import { accrue, begin, beginTopic, edit, advance, enterReview, submit, visit } from '../../src/k25/session.ts';
 
 test('child projection carries no answer or difficulty, review is a single snapshot', () => {
   const course = fixtureCourse(), state = emptyState();
@@ -144,4 +144,38 @@ test('waking past both deadlines does not invent a visit after the diagnostic', 
   assert.equal(s.visits.length,1);
   assert.equal(s.visits[0].ms,240000);
   assert.equal(reviewStats(state.reports[0]).unseen,7);
+});
+
+test('any week is selectable on a fresh device and does not credit skipped days', () => {
+  const course = fixtureCourse(), state = emptyState();
+  course.weeks = Array.from({length:12}, (_,index) => ({...course.weeks[0], week:index+1}));
+  assert.equal(suggestedWeek(course,state,0),1);
+  assert.throws(() => begin(course,state,13,1,0));
+  const s = begin(course,state,10,3,0);
+  assert.equal(s.week,10);
+  assert.equal(s.extra,false);
+  assert.equal(s.mode,'hard');
+  submit(state,course,100);
+  assert.equal(suggestedWeek(course,state,100),10);
+  assert.deepEqual([...progress(state,100).completed],[48]);
+  assert.equal(begin(course,state,2,4,86400000).week,2);
+});
+
+test('direct topics are isolated reserve sets with typed answers and no plan progress', () => {
+  const course = fixtureCourse(), state = emptyState();
+  assert.throws(() => beginTopic(course,state,'unknown',0));
+  for (const {family, kind} of topics(course)) {
+    const s = beginTopic(course,state,family,0);
+    assert.ok(s.rows.every(r => r.family === family && course.reserve.includes(r.id)));
+    assert.throws(() => beginTopic(course,state,family,1));
+    edit(s,kind === 'judge' ? 'A' : 'wrong',5);
+    assert.equal(s.rows[0].choice,null);
+    edit(s,kind === 'judge' ? 'wrong' : 'A',10);
+    assert.equal(decode(JSON.stringify(state)).active?.rows[0].choice,kind === 'judge' ? 'wrong' : 'A');
+    submit(state,course,20);
+  }
+  assert.equal(progress(state,30).completed.size,0);
+  assert.equal(progress(state,30).today,false);
+  assert.equal(state.queue.length,0);
+  assert.ok(decode(JSON.stringify(state)).reports.every(r => r.extra));
 });
