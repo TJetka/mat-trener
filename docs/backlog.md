@@ -18,3 +18,5 @@
 | F5 | Kangur Maluch training, mixed questions and full papers | 17 paired papers/keys; 3 self-contained editions and 14 editions read from the organizer’s sheets |
 | F6 | Introduce each Kółko XIII topic with worked examples | All 20 topics covered in the web reader and print workbook |
 | K25-D | Review the authored course, check the key and isolate its published assets | 52 patterns, each variant and diagram version-bound |
+| K25-A | Five practice modes, review, discussion, compatible retries and daily progress | Implemented with a separate timer and opt-in history |
+| K25-R | Parent reports, paper results, CSV and reset | Covers the three verdicts, paper scoring and isolated storage |

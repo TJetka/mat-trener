@@ -31,6 +31,7 @@ export interface Profile {
   trainingSeconds: Record<Points, number>;
 }
 export interface Bank {
+  kangur25?: string;
   club?: Club; kangurArchive?: KangurArchive;
   schema: 1; version: string; tasks: Task[]; editions: Edition[]; profiles: Profile[];
   dictionary: { grupy: Record<string, { nazwa: string; opis: string }>;

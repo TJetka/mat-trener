@@ -35,3 +35,9 @@
 .example-grid { border-collapse:collapse; margin:.75rem 0; }
 .example-grid td { border:1px solid #61776c; min-width:2.4rem; height:2.4rem; text-align:center; font-weight:650; background:white; }
 .example-grid caption { caption-side:bottom; text-align:left; font-size:.9rem; padding:.4rem 0; width:max-content; max-width:min(65vw,32rem); }
+
+.k-actions { display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; }
+.k-actions a, a.mode-home { display:inline-flex; align-items:center; justify-content:center; text-decoration:none; min-height:44px; }
+.k-entry { margin-top:1.25rem; }
+.k-entry .card-description { max-width:65ch; min-height:0; }
+.k-entry .button { width:auto; margin:0; }

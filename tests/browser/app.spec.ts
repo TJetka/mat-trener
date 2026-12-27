@@ -11,7 +11,7 @@ const image = '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" 
 
 /** Fulfil every request locally: no HTTP server and no external services. */
 async function serve(page: Page, bank: Bank = fixtureBank()): Promise<void> {
-  const mime: Record<string, string> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png' };
+  const mime: Record<string, string> = { '.json': 'application/json', '.svg': 'image/svg+xml', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.png': 'image/png' };
   await page.route('**/*', async route => {
     const url = new URL(route.request().url());
     if (url.origin !== origin) throw new Error(`Unexpected external request: ${url.origin}`);
@@ -370,4 +370,148 @@ test('Kangur tablet practice and split-page archive scoring survive interruption
   await page.getByRole('button', { name: 'Zakończ test', exact: true }).click();
   await page.getByRole('button', { name: 'Tak, zakończ test' }).click();
   await expect(page.getByText('23,25 / 120 pkt', { exact: true })).toBeVisible();
+});
+
+const k25 = origin + base + '?dzial=kangur&tryb=25';
+const kTab = 'mat-trener:k25:active:v1';
+const kLocal = 'mat-trener:k25:history:v1';
+async function training(page: Page) {
+  await serve(page, JSON.parse(await readFile('dist/bank.json','utf8')));
+  await page.clock.install({ time: new Date('2026-12-17T10:00:00Z') });
+  await page.clock.pauseAt(new Date('2026-12-17T10:00:01Z'));
+}
+
+test('Trening 25 · phone, separate bank, keyboard, zoom, blind review and timed finish exactly once', async ({page}) => {
+  await page.setViewportSize({width:360,height:800});
+  await training(page);
+  const errors: string[] = [];
+  page.on('pageerror', e => errors.push(e.message));
+  await page.goto(origin + base + '?dzial=kangur');
+  await expect(page.getByText('Trening 25', {exact:true})).toBeVisible();
+  await page.evaluate(keys => keys.forEach(k => sessionStorage.setItem(k, 'preserve')), [storageKey,storageKey + ':kangur']);
+  await page.getByRole('link', {name:'Zacznij', exact:true}).click();
+  await expect(page.locator('h1')).toHaveText('Zadanie 1 z 8');
+  await expect(page.getByRole('radio')).toHaveCount(5);
+  await page.getByRole('button',{name:/Powiększ rysunek/}).click();
+  await expect(page.getByRole('dialog')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await page.locator('#k-A').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#k-B')).toBeChecked();
+  await page.locator('#k-flag').click();
+  await page.getByRole('button',{name:'Następne →'}).click();
+  await page.getByRole('button',{name:'← Poprzednie'}).click();
+  await expect(page.locator('#k-flag')).toHaveAttribute('aria-pressed','true');
+  await expect(page.locator('.correct,.wrong,.live-score,.k-answer')).toHaveCount(0);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  await page.screenshot({path:'test-results/trening-phone.png',fullPage:true});
+  await page.clock.fastForward(1079000);
+  await page.reload();
+  await expect(page.locator('#k-B')).toBeChecked();
+  await expect(page.locator('#k-timer')).toContainText('Rozwiązywanie · 0:01');
+  await page.clock.fastForward(2000);
+  await page.reload();
+  await expect(page.locator('#k-timer')).toContainText('Do oddania 4:59');
+  await expect(page.locator('h1')).toHaveText('Sprawdź kartę');
+  await page.getByRole('button',{name:'Oddaj kartę'}).click();
+  await expect(page.getByRole('dialog')).toContainText('Puste pola: 7');
+  await page.clock.fastForward(300000);
+  await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(page.locator('h1')).toHaveText('Porozmawiajmy');
+  await page.reload();
+  await expect(page.locator('h1')).toHaveText('Porozmawiajmy');
+  await page.locator('.k-report summary').nth(1).click();
+  await expect(page.locator('.k-report').nth(1)).toContainText('Pokaż rozwiązanie');
+  await expect(page.locator('.k-answer strong')).toHaveCount(0);
+  await page.locator('.k-report').nth(1).getByRole('button',{name:'Pokaż rozwiązanie'}).click();
+  const saved = await page.evaluate(([key,local,legacy]) => ({
+    data: JSON.parse(sessionStorage.getItem(key)!), local:localStorage.getItem(local),
+    a:sessionStorage.getItem(legacy), k:sessionStorage.getItem(legacy+':kangur'),
+  }),[kTab,kLocal,storageKey]);
+  expect(saved.data.reports).toHaveLength(1);
+  expect(saved.data.reports[0].rows[1].revealed).toBe(true);
+  expect([saved.a,saved.k,saved.local]).toEqual(['preserve','preserve',null]);
+  expect(errors).toEqual([]);
+});
+
+test('Trening 25 · tablet plan, opt-in, judge, manual submission, paper, export and isolated reset', async ({page}) => {
+  await page.setViewportSize({width:768,height:960});
+  await training(page);
+  await page.goto(k25);
+  await expect(page.locator('.k-day')).toHaveCount(5);
+  await page.getByRole('button',{name:/Włącz historię/}).click();
+  await page.reload();
+  await expect(page.getByText(/Historia jest włączona/)).toBeVisible();
+  await page.screenshot({path:'test-results/trening-plan.png',fullPage:true});
+  await page.getByRole('button',{name:/Zacznij · Zostań sędzią/}).click();
+  await expect(page.getByRole('radio')).toHaveCount(3);
+  await page.locator('label[for=k-lucky]').click();
+  await page.getByRole('link',{name:/Wróć do Kangura/}).click();
+  await page.getByRole('link',{name:'Wznów trening'}).click();
+  await expect(page.locator('#k-lucky')).toBeChecked();
+  await page.getByRole('button',{name:/Przejdź do sprawdzania/}).click();
+  await page.getByRole('button',{name:/Zadanie 1,/}).click();
+  await page.locator('label[for=k-wrong]').click();
+  await page.getByRole('button',{name:'Wróć do karty'}).click();
+  await page.getByRole('button',{name:'Oddaj kartę'}).click();
+  await page.getByRole('button',{name:'Tak, oddaj kartę'}).click();
+  await page.getByRole('button',{name:'Zakończ podsumowanie'}).click();
+  await expect(page.getByRole('button',{name:/Ćwicz dodatkowo/})).toHaveCount(5);
+  await page.getByRole('button',{name:'Dla rodzica'}).click();
+  await expect(page.getByText(/Wszystkie oceny w planie: 6/)).toBeVisible();
+  await page.getByText('Dodaj pełny arkusz').click();
+  await page.getByLabel('Błędne').first().fill('1');
+  await expect(page.locator('output')).toHaveText('116,25 / 120 pkt');
+  await page.getByLabel('Puste').first().fill('8');
+  await expect(page.getByRole('button',{name:'Zapisz arkusz'})).toBeDisabled();
+  await page.getByLabel('Błędne').first().fill('0');
+  await page.getByLabel('Puste').first().fill('1');
+  await expect(page.locator('output')).toHaveText('117 / 120 pkt');
+  await page.getByRole('button',{name:'Zapisz arkusz'}).click();
+  await expect(page.getByText('23/24')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(768);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button',{name:/Pobierz historię/}).click();
+  expect((await download).suggestedFilename()).toBe('trening-25.csv');
+  await page.getByRole('button',{name:'Usuń historię treningu'}).click();
+  await page.getByRole('button',{name:'Anuluj'}).click();
+  const record = await page.evaluate(key => JSON.parse(localStorage.getItem(key)!),kLocal);
+  expect(record.reports[0].rows[0]).toMatchObject({first:'lucky',before:'lucky',choice:'wrong'});
+  expect(record.papers).toHaveLength(1);
+  await page.getByRole('button',{name:'Usuń historię treningu'}).click();
+  await page.getByRole('button',{name:'Usuń historię',exact:true}).click();
+  expect(await page.evaluate(key => localStorage.getItem(key),kLocal)).toBeNull();
+});
+
+test('Trening 25 · concurrent tabs share one report, incompatible and damaged saves need a decision', async ({page,context}) => {
+  await training(page);
+  await page.goto(k25);
+  await page.getByRole('button',{name:/Włącz historię/}).click();
+  await page.getByRole('button',{name:'Zacznij · Minikonkurs'}).click();
+  const second = await context.newPage();
+  await training(second);
+  await second.goto(k25);
+  await expect(second.getByRole('radio')).toHaveCount(5);
+  await page.locator('label[for=k-B]').click();
+  await expect(second.locator('#k-B')).toBeChecked();
+  await second.clock.fastForward(1400000);
+  await expect(second.locator('h1')).toHaveText('Porozmawiajmy');
+  await expect(page.locator('h1')).toHaveText('Porozmawiajmy');
+  await second.close();
+  await page.getByRole('button',{name:'Zakończ podsumowanie'}).click();
+  await page.getByRole('button',{name:/Ćwicz dodatkowo · Minikonkurs/}).click();
+  await page.evaluate(key => {
+    const data = JSON.parse(localStorage.getItem(key)!);
+    data.active.bankVersion = 'old';
+    localStorage.setItem(key,JSON.stringify(data));
+  },kLocal);
+  await page.reload();
+  await expect(page.locator('h1')).toHaveText('Zestaw się zmienił');
+  await page.getByRole('button',{name:'Odrzuć tę próbę'}).click();
+  await page.getByRole('button',{name:'Odrzuć',exact:true}).click();
+  expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!).reports.length,kLocal)).toBe(1);
+  await page.evaluate(key => localStorage.setItem(key,'broken'),kLocal);
+  await page.reload();
+  await expect(page.getByRole('button',{name:'Usuń uszkodzony zapis'})).toBeVisible();
+  expect(await page.evaluate(key => localStorage.getItem(key),kLocal)).toBe('broken');
 });

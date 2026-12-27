@@ -19,3 +19,5 @@ Offline review copy: run `node narzedzia/offline-preview.mjs` after a build, the
 Alfik explanations: all 600 tasks have a short authored Polish guide, shown only for wrong answers in the final review. Each guide has an independent approval bound to the exact question/key version. Historical year context, D/E acceptance and cancellation are preserved. Old snapshots without guides remain readable. The content audit is recorded in `dane/audyty/wyjasnienia-2026-11-06.json`.
 
 Trening 25 content: 52 reviewed authored patterns, 736 items, 100 SVG diagrams. The 12-week plan uses 444 individual IDs and 292 reserves. A missing approval withholds the course. A stale approval blocks publication.
+
+Trening 25 is available through the fourth Kangur card. Its session, optional durable history and parent reports are isolated from the historical contests. See [training notes](kangur25.md) for the review process and remaining limits.

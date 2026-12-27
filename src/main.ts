@@ -3,6 +3,7 @@ import './vendor/katex/katex.min.css';
 import { answer, completeEditions, durationForMode, eligible, expire, finish, formatPoints, isCorrect, LETTERS,
   navigate, score, startAttempt, unavailableReason } from './domain.ts';
 import { CLUB_NAME, CLUB_SECTION, renderClub } from './club.ts';
+import { hasActive } from './k25/store.ts';
 import { includeArchive } from './paper.ts';
 import { base, button, content, element, zoom } from './render.ts';
 import { restore, save, STORAGE_KEY } from './storage.ts';
@@ -32,6 +33,15 @@ function sourceLink(label: string, url: string): HTMLAnchorElement {
   const a = element('a', 'source-link', label); a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a;
 }
 
+const trainingUrl = '?dzial=kangur&tryb=25';
+const isTraining = section() === 'kangur' && new URLSearchParams(location.search).get('tryb') === '25';
+
+function trainingLink(text: string, view = '', style = 'button secondary'): HTMLAnchorElement {
+  const link = element('a', style, text);
+  link.href = trainingUrl + (view ? '&widok=' + view : '');
+  return link;
+}
+
 let bank: Bank | null = null;
 let archiveBank: Bank | null = null;
 let practiceWithPapers = false;
@@ -43,7 +53,7 @@ let loadError = '';
 let shownWarning = false;
 
 try {
-  const raw = section() === CLUB_SECTION ? null : sessionStorage.getItem(storageKey());
+  const raw = isTraining || section() === CLUB_SECTION ? null : sessionStorage.getItem(storageKey());
   if (raw) {
     attempt = restore(raw);
     if (!attempt) {
@@ -90,6 +100,9 @@ function render(focus = false): void {
   const brand = element('div', 'brand');
   brand.append(element('span', 'brand-mark', '+'), element('span', '', 'mat-trener'));
   header.append(brand, element('span', 'class-label', tabs[section()] + ' · klasa IV'));
+  if (section() === 'kangur' && bank?.kangur25 && hasActive()) {
+    header.append(trainingLink('Wznów trening', '', 'text-button mode-home'));
+  }
   if (attempt) header.append(button('← Wybierz tryb', confirmHome, 'text-button mode-home'));
   const main = element('main', attempt ? 'workspace' : 'home');
   main.id = 'main';
@@ -187,6 +200,14 @@ function renderHome(main: HTMLElement): void {
     element('p', 'scoring-note', selected ? `Start: ${formatPoints(selected.startQuarters)} pkt. Za błąd: −¼ wartości zadania. Puste: 0 pkt.` : 'Wkrótce pojawią się pełne roczniki.'));
   addStart(full, { kind: 'year', editionId: selectedYear }, 'Zacznij arkusz');
   cards.append(training, mix, full); main.append(cards);
+  if (section() === 'kangur' && bank.kangur25) {
+    const card = modeCard('04', 'Trening 25', 'Pięć krótkich treningów w tygodniu. Rozwiązuj, zaznaczaj wątpliwości i sprawdzaj własnym sposobem. Wynik poznasz po oddaniu karty.', 'green k-entry');
+    const actions = element('div', 'k-actions');
+    actions.append(trainingLink(hasActive() ? 'Wznów' : 'Zacznij', 'start', 'button primary'),
+      trainingLink('Plan tygodnia'), trainingLink('Dla rodzica', 'rodzic'));
+    card.append(actions);
+    main.append(card);
+  }
   const archiveYear = bank.kangurArchive?.editions.find(y => section() === 'kangur' && selected?.year === y.year);
   if (archiveYear && selectedYear !== 'random') {
     const links = element('div', 'archive-links');
@@ -195,7 +216,7 @@ function renderHome(main: HTMLElement): void {
     full.append(links);
   }
   const note = element('aside', 'gentle-note');
-  note.append(element('strong', '', 'Spróbuj. Pomyśl. Wróć do zadania.'), element('p', '', 'Wynik aktualizuje się po każdym wyborze. Poprawne odpowiedzi zobaczysz w podsumowaniu. Zapisujemy tylko bieżącą próbę w tej karcie. Bez konta i bez rankingu.'));
+  note.append(element('strong', '', 'Spróbuj. Pomyśl. Wróć do zadania.'), element('p', '', (section() === 'kangur' && bank.kangur25 ? 'W trybach 01–03 wynik' : 'Wynik') + ' aktualizuje się po każdym wyborze. Poprawne odpowiedzi zobaczysz w podsumowaniu. Zapisujemy tylko bieżącą próbę w tej karcie. Bez konta i bez rankingu.'));
   main.append(note);
 }
 
@@ -478,10 +499,22 @@ async function loadBank(): Promise<void> {
   render();
 }
 
-render();
-if (attempt) persist();
-void loadBank();
-setInterval(tick, 250);
-document.addEventListener('visibilitychange', tick);
-window.addEventListener('pageshow', tick);
-window.addEventListener('popstate', () => render(true));
+if (isTraining) {
+  app.append(element('p', 'notice', 'Wczytuję Trening 25…'));
+  void import('./k25/app.ts').then(({ mount }) => mount(app, sectionNav)).catch(() => {
+    const link = element('a', 'button secondary', 'Wróć do Kangura');
+    link.href = '?dzial=kangur';
+    app.replaceChildren(element('p', 'notice', 'Nie udało się wczytać Treningu 25. Spróbuj ponownie później.'), link);
+  });
+} else {
+  render();
+  if (attempt) persist();
+  void loadBank();
+  setInterval(tick, 250);
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', event => {
+    tick();
+    if (event.persisted && section() === 'kangur' && !attempt) render();
+  });
+  window.addEventListener('popstate', () => render(true));
+}
