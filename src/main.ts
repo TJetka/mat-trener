@@ -101,7 +101,7 @@ function render(focus = false): void {
   brand.append(element('span', 'brand-mark', '+'), element('span', '', 'mat-trener'));
   header.append(brand, element('span', 'class-label', tabs[section()] + ' · klasa IV'));
   if (section() === 'kangur' && bank?.kangur25 && hasActive()) {
-    header.append(trainingLink('Wznów trening', '', 'text-button mode-home'));
+    header.append(trainingLink('Wznów trening', 'trening', 'text-button mode-home'));
   }
   if (attempt) header.append(button('← Wybierz tryb', confirmHome, 'text-button mode-home'));
   const main = element('main', attempt ? 'workspace' : 'home');
@@ -132,7 +132,13 @@ function renderHome(main: HTMLElement): void {
   const hero = element('section', 'hero');
   const copy = element('div');
   copy.append(element('h1', '', section() === 'kangur' ? 'Kangur Matematyczny' : section() === CLUB_SECTION ? CLUB_NAME : 'Alfik Matematyczny'),
-    element('p', 'intro', section() === 'kangur' ? 'Maluch · klasy III i IV. Wybierz krótki trening, miks albo cały arkusz konkursowy.' : 'Klasa IV. Wybierz trening lub pełny arkusz i sprawdź swój wynik.'));
+    element('p', 'intro', section() === 'kangur' ? (bank?.kangur25 ? 'Maluch · klasy III i IV. Otwórz plan treningów lub wybierz niżej jeden z trybów konkursowych.' : 'Maluch · klasy III i IV. Wybierz krótki trening, miks albo cały arkusz konkursowy.') : 'Klasa IV. Wybierz trening lub pełny arkusz i sprawdź swój wynik.'));
+  if (section() === 'kangur' && bank?.kangur25) {
+    const shortcuts = element('div', 'k-actions k-shortcuts');
+    shortcuts.append(trainingLink('Trening 25 · wybierz tydzień', 'plan', 'button primary'),
+      trainingLink('Ćwicz według tematu', 'tematy'));
+    copy.append(shortcuts);
+  }
   const drawing = element('div', 'math-art'); drawing.setAttribute('aria-hidden', 'true');
   for (const [className, text] of [['tile tile-grid', ''], ['tile tile-fraction', '½'], ['tile tile-times', '×'], ['tile tile-circle', '']]) {
     drawing.append(element('span', className, text));
@@ -203,8 +209,8 @@ function renderHome(main: HTMLElement): void {
   if (section() === 'kangur' && bank.kangur25) {
     const card = modeCard('04', 'Trening 25', 'Pięć krótkich treningów w tygodniu. Rozwiązuj, zaznaczaj wątpliwości i sprawdzaj własnym sposobem. Wynik poznasz po oddaniu karty.', 'green k-entry');
     const actions = element('div', 'k-actions');
-    actions.append(trainingLink(hasActive() ? 'Wznów' : 'Zacznij', 'start', 'button primary'),
-      trainingLink('Plan tygodnia'), trainingLink('Dla rodzica', 'rodzic'));
+    actions.append(trainingLink('Plan tygodnia', 'plan', 'button primary'), trainingLink('Według tematu', 'tematy'),
+      trainingLink('Dla rodzica', 'rodzic'), trainingLink(hasActive() ? 'Wznów' : 'Zacznij', 'start'));
     card.append(actions);
     main.append(card);
   }

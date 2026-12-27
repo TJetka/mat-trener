@@ -20,4 +20,4 @@ Alfik explanations: all 600 tasks have a short authored Polish guide, shown only
 
 Trening 25 content: 52 reviewed authored patterns, 736 items, 100 SVG diagrams. The 12-week plan uses 444 individual IDs and 292 reserves. A missing approval withholds the course. A stale approval blocks publication.
 
-Trening 25 is available through the fourth Kangur card. Its session, optional durable history and parent reports are isolated from the historical contests. See [training notes](kangur25.md) for the review process and remaining limits.
+Trening 25 opens from the Kangur header or the fourth card. All weeks and topics are bookmarkable. The plan stays accessible during practice. Its session, optional durable history and parent reports are isolated from the historical contests. See [training notes](kangur25.md) for the review process and remaining limits.

@@ -41,3 +41,5 @@
 .k-entry { margin-top:1.25rem; }
 .k-entry .card-description { max-width:65ch; min-height:0; }
 .k-entry .button { width:auto; margin:0; }
+.k-shortcuts { margin-top:1.25rem; }
+@media(max-width:700px) { .k-shortcuts a { width:100%; } }

@@ -20,3 +20,4 @@
 | K25-D | Review the authored course, check the key and isolate its published assets | 52 patterns, each variant and diagram version-bound |
 | K25-A | Five practice modes, review, discussion, compatible retries and daily progress | Implemented with a separate timer and opt-in history |
 | K25-R | Parent reports, paper results, CSV and reset | Covers the three verdicts, paper scoring and isolated storage |
+| K25-N | Make the plan reachable during an attempt, open all weeks and add topic practice | 12 weeks and 52 topics with independent links and explicit switching |

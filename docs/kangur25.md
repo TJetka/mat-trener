@@ -1,6 +1,14 @@
 # Trening 25
 
-Open `?dzial=kangur&tryb=25` under the Pages base. The fourth Kangur card offers direct start, the weekly plan and the parent panel. The historical bank carries only the release identifier. The separate course loads on entry.
+Open `?dzial=kangur&tryb=25` under the Pages base. The Kangur home screen links directly to the week and topic pickers. The fourth card also offers quick start and the parent panel. All 12 weeks are selectable with no saved progress. Choosing a week never credits earlier sessions. The default suggestion follows the most recent planned week while it still has unfinished days.
+
+Use `&widok=plan&tydzien=9` for week 9 or `&widok=tematy&temat=F24` for clock problems. The copy buttons share the selection without learner data. Bookmarks never start the timer. Results, answers and the retry queue stay in browser storage.
+
+The panel remains available during an attempt. Only the working view counts question time. The submission deadline keeps running in every view. Resume restores the same session and switching sets requires confirmation before discarding unfinished answers.
+
+The topic picker groups the reserve by family into 40 solve and 12 judge topics. Each focused session uses the selected family's reserve items. Results appear in history and CSV as extra practice, leaving weekly credit, planned scores and retry dates unchanged.
+
+The historical bank carries only the release identifier. The separate course loads on entry.
 
 ## Content and release
 

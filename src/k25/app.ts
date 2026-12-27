@@ -1,10 +1,11 @@
 import './style.css';
 import { base, button, element } from '../render.ts';
-import { childView, modes, type Course, type Session, type TrainingState } from './model.ts';
-import { progress } from './plan.ts';
+import { childView, sessionName, type Course, type Session } from './model.ts';
+import { address, byTopic, navigation, plan, type Panel, type Selection, type View } from './panel.ts';
+import { progress, suggestedWeek } from './plan.ts';
 import { discussion, practice, remaining, updateClocks } from './practice.ts';
 import { parentView } from './report.ts';
-import { accrue, advance, begin, edit, endDiagnostic, enterReview, submit, visit } from './session.ts';
+import { accrue, advance, begin, beginTopic, edit, endDiagnostic, enterReview, submit, visit } from './session.ts';
 import { compatible, LOCAL, TrainingStore } from './store.ts';
 
 function confirmAction(title: string, message: string, label: string, accept: () => void): void {
@@ -19,51 +20,6 @@ function confirmAction(title: string, message: string, label: string, accept: ()
   dialog.showModal();
 }
 
-const goals = {
-  traps: 'Przeczytaj jeszcze raz ostatnie zdanie. O co dokładnie pytają?',
-  pace: 'Jeśli utkniesz, zaznacz zadanie i wróć do niego później.',
-  judge: 'Sprawdź wynik i sposób rozumowania.',
-  hard: 'Spróbuj drugiego sposobu lub narysuj przykład.',
-  mini: 'Rozwiąż zestaw i samodzielnie sprawdź kartę.',
-};
-
-function plan(main: HTMLElement, state: TrainingState, course: Course, start: (week: number, day: number) => void): void {
-  const current = progress(state, Date.now());
-  const done = current.week > course.weeks.length;
-  const last = Math.min(current.week, course.weeks.length);
-  main.append(element('h1', '', 'Trening 25'),
-    element('p', '', '18 minut na zadania, 5 na sprawdzenie karty i 2 na rozmowę. Wynik poznasz po oddaniu karty. Przygotuj kartkę i ołówek.'),
-    element('h2', '', done ? 'Plan ukończony!' : 'Tydzień ' + current.week + ' z ' + course.weeks.length));
-  const count = current.completed.size + ' z ' + course.weeks.length * 5 + ' treningów';
-  main.append(element('p', 'k-reminder', count + (done ? '. Wybierz dodatkowe ćwiczenie. Wyniki znajdziesz w panelu rodzica.'
-    : current.today ? '. Plan na dziś gotowy. Kolejny trening będzie dodatkowy.' : '. Wybierz dzień. Po przerwie wrócisz do pierwszego otwartego dnia.')));
-  const list = element('div', 'k-days');
-  function show(week: number) {
-    list.replaceChildren();
-    course.weeks[week - 1].days.forEach(({ mode, ids }, day) => {
-      const completed = current.completed.has((week - 1) * 5 + day);
-      const extra = completed || current.today;
-      const next = !extra && current.day === day;
-      const row = element('section', 'k-day' + (next ? ' k-next' : ''));
-      const info = element('div');
-      info.append(element('div', 'eyebrow', 'Dzień ' + (day + 1) + ' · ' + ids.length + ' zadań' + (completed ? ' · ✓ gotowe' : '')),
-        element('h3', '', modes[mode]), element('p', '', goals[mode]));
-      const action = button(extra ? 'Ćwicz dodatkowo' : 'Zacznij', () => start(week, day), next ? 'button primary' : 'button secondary');
-      action.setAttribute('aria-label', action.textContent + ' · ' + modes[mode]);
-      row.append(info, action); list.append(row);
-    });
-  }
-  if (last > 1) {
-    const label = element('label', 'k-field', 'Wybierz tydzień');
-    const select = element('select');
-    for (let w = last; w >= 1; w--) select.append(new Option('Tydzień ' + w, String(w)));
-    select.addEventListener('change', () => show(Number(select.value)));
-    label.append(select); main.append(label);
-  }
-  show(last);
-  main.append(list, element('p', 'source-label', 'Zadania autorskie do treningu przed Kangurem. Dwa dni w tygodniu zostaw na odpoczynek.'));
-}
-
 export async function mount(app: HTMLElement, sectionNav: () => HTMLElement): Promise<void> {
   const response = await fetch(base + 'kangur25.json');
   if (!response.ok) throw new Error('Brak zestawu');
@@ -72,9 +28,18 @@ export async function mount(app: HTMLElement, sectionNav: () => HTMLElement): Pr
     !course.weeks.every(w => w.days.length === 5 && w.days.every(d => d.ids.every(id => course.items[id]?.id === id))) ||
     !course.reserve.every(id => course.items[id]?.id === id)) throw new Error('Niepełny zestaw');
   const store = new TrainingStore();
-  const view = new URLSearchParams(location.search).get('widok');
-  let parent = view === 'rodzic' && !store.data.active;
-  const route = '?dzial=kangur&tryb=25';
+  const panel: Panel = { view: 'plan', week: 1, family: '', open, start };
+  const entry = new URLSearchParams(location.search).get('widok');
+  function readAddress() {
+    const params = new URLSearchParams(location.search);
+    const week = Number(params.get('tydzien'));
+    const view = params.get('widok');
+    panel.view = view === 'rodzic' || view === 'tematy' || view === 'trening' ? view : 'plan';
+    panel.week = course.weeks[week - 1] ? week : store.data.active?.week || suggestedWeek(course, store.data, Date.now());
+    panel.family = params.get('temat') ?? '';
+    if (view === 'start' && (store.data.active || store.data.discussion)) panel.view = 'trening';
+  }
+  readAddress();
   const main = element('main', 'workspace k25');
   main.id = 'main';
   const header = element('header', 'site-header');
@@ -95,31 +60,63 @@ export async function mount(app: HTMLElement, sectionNav: () => HTMLElement): Pr
     if (before !== store.data) draw();
     else notify();
   }
-  function changeView(showParent: boolean) {
-    parent = showParent;
-    history.replaceState(null, '', route + (parent ? '&widok=rodzic' : ''));
+  function navigate(view: View, week = panel.week, family = panel.family) {
+    panel.view = view;
+    panel.week = week;
+    panel.family = family;
+    const url = address(view, week, family);
+    if (url !== location.search) history.pushState(null, '', url);
     draw();
   }
-  function start(week: number, day: number) {
-    try {
-      begin(course, store.data, week, day, Date.now());
-      wall = Date.now(); mono = performance.now();
-      save();
-    } catch (error) { store.warning = (error as Error).message; }
-    changeView(false);
+  function open(view: View, week?: number, family?: string) {
+    sync();
+    if (store.data.active && panel.view === 'trening') save();
+    if (view === 'trening') {
+      const session = store.data.active ?? store.data.reports.find(r => r.id === store.data.discussion);
+      if (!session) return;
+      week = session.week || panel.week;
+      family = session.mode === 'topic' ? session.rows[0].family : '';
+    }
+    navigate(view, week, family);
+    if (view === 'trening') sync();
+    if (week && view === 'plan') main.querySelector<HTMLAnchorElement>('.k-weeks [aria-current]')?.focus();
+  }
+  function start(choice: Selection) {
+    if (sync()) return;
+    const state = store.data;
+    const previous = state.active;
+    function launch() {
+      if (sync() || store.data !== state || state.active !== previous) return;
+      // Build the replacement first so a failed selection leaves the original attempt intact.
+      const next = { ...state, active: null };
+      try {
+        const now = Date.now();
+        const s = 'family' in choice ? beginTopic(course, next, choice.family, now)
+          : begin(course, next, choice.week, choice.day, now);
+        state.active = s;
+        state.discussion = null;
+        wall = now; mono = performance.now();
+        save();
+        if (state === store.data) navigate('trening', s.week || panel.week, 'family' in choice ? choice.family : '');
+      } catch (error) { store.warning = (error as Error).message; notify(); }
+    }
+    if (!previous) launch();
+    else confirmAction('Zacząć inny trening?', sessionName(previous) +
+      '. Stracisz odpowiedzi z rozpoczętej próby. Nie zaliczymy jej do planu. Wcześniejsze wyniki pozostaną.',
+      'Porzuć próbę i zacznij', launch);
   }
   function erase() {
     confirmAction('Usunąć historię Treningu 25?', 'Usuniesz plan, odpowiedzi i zapisane wyniki arkuszy tylko w Treningu 25. Tej operacji nie można cofnąć.',
-      'Usuń historię', () => { store.clear(); changeView(false); });
+      'Usuń historię', () => { store.clear(); navigate('plan'); });
   }
-  function privacy() {
+  function privacy(isParent: boolean) {
     const panel = element('aside', 'k-privacy');
     panel.append(element('h2', '', 'Historia treningu'),
       element('p', '', 'Plan, odpowiedzi, czasy pracy, powtórki i wyniki arkuszy mogą zostać w tej przeglądarce po zamknięciu karty. Każdy, kto korzysta z tego profilu, może je zobaczyć. Niczego nie wysyłamy.'));
     if (!store.persistent) panel.append(button('Włącz historię w tej przeglądarce', () => { store.save(true); draw(); }, 'button secondary'));
     else panel.append(element('strong', '', 'Historia jest włączona na tym urządzeniu.'));
-    if (parent) panel.append(button('Usuń historię treningu', erase, 'text-button'));
-    if (parent) main.querySelector('h1')!.after(panel);
+    if (isParent) panel.append(button('Usuń historię treningu', erase, 'text-button'));
+    if (isParent) main.querySelector('h1')!.after(panel);
     else main.append(panel);
   }
 
@@ -157,14 +154,23 @@ export async function mount(app: HTMLElement, sectionNav: () => HTMLElement): Pr
         element('p', '', 'Nie można wznowić próby z innymi zadaniami. Możesz wrócić później lub odrzucić tylko tę próbę.'),
         button('Odrzuć tę próbę', () => confirmAction('Odrzucić próbę?', 'Wcześniejsze wyniki pozostaną w historii.', 'Odrzuć',
           () => { state.active = null; save(); draw(); })));
-    } else if (state.active) working(state.active);
-    else if (report && !parent) discussion(main, report, course, save, () => { state.discussion = null; save(); changeView(false); });
-    else {
-      main.prepend(sectionNav());
-      header.append(button(parent ? 'Plan tygodnia' : 'Dla rodzica', () => changeView(!parent), 'text-button mode-home'));
-      if (parent) parentView(main, state, course, save, () => draw());
-      else plan(main, state, course, start);
-      privacy();
+    } else {
+      if (panel.view === 'trening' && !state.active && !report) panel.view = panel.family ? 'tematy' : 'plan';
+      const url = address(panel.view, panel.week, panel.family);
+      if (location.search !== url) history.replaceState(null, '', url);
+      main.prepend(navigation(state, panel));
+      if (panel.view === 'trening' && state.active) working(state.active);
+      else if (panel.view === 'trening' && report) discussion(main, report, course, save, () => {
+        state.discussion = null; save();
+        navigate(report.mode === 'topic' ? 'tematy' : 'plan');
+      });
+      else {
+        main.prepend(sectionNav());
+        if (panel.view === 'rodzic') parentView(main, state, course, save, () => draw());
+        else if (panel.view === 'tematy') byTopic(main, course, panel);
+        else plan(main, state, course, panel);
+        privacy(panel.view === 'rodzic');
+      }
     }
     clocks(Date.now());
     const target = focus ? document.getElementById(focus) : main.querySelector('h1');
@@ -174,6 +180,8 @@ export async function mount(app: HTMLElement, sectionNav: () => HTMLElement): Pr
   function clocks(now: number) {
     const s = store.data.active;
     if (s) {
+      const left = document.getElementById('k-left');
+      if (left) left.textContent = 'Czas biegnie · do oddania ' + remaining(s.deadline, now);
       updateClocks(s, now);
       const row = s.rows[s.index];
       const reminder = document.getElementById('k-suggest');
@@ -195,16 +203,17 @@ export async function mount(app: HTMLElement, sectionNav: () => HTMLElement): Pr
   function sync(): boolean {
     const now = Date.now(), next = performance.now();
     const s = store.data.active;
-    if (visible && s && !store.damaged) accrue(s, wall, next - mono);
+    if (visible && panel.view === 'trening' && s && !store.damaged) accrue(s, wall, next - mono);
     wall = now; mono = next; visible = !document.hidden;
-    if (s && !store.damaged && compatible(store.data, course) && advance(store.data, course, now)) {
+    if (s && !store.damaged && compatible(store.data, course)
+      && (panel.view === 'trening' || now >= s.reviewAt) && advance(store.data, course, now)) {
       save(); draw(); return true;
     }
     clocks(now);
     return false;
   }
   function suspend() {
-    if (!sync() && store.data.active && compatible(store.data, course)) save();
+    if (!sync() && panel.view === 'trening' && store.data.active && compatible(store.data, course)) save();
   }
   function reload() {
     store.load();
@@ -216,10 +225,18 @@ export async function mount(app: HTMLElement, sectionNav: () => HTMLElement): Pr
   window.addEventListener('pagehide', suspend);
   window.addEventListener('pageshow', event => { if (event.persisted) reload(); });
   setInterval(() => { if (!document.hidden) sync(); }, 250);
-  if (view === 'start') history.replaceState(null, '', route);
+  window.addEventListener('popstate', () => {
+    if (location.search === address(panel.view,panel.week,panel.family)) return;
+    suspend();
+    readAddress();
+    if (!sync()) draw();
+  });
   if (sync()) return;
-  const current = progress(store.data, wall);
-  if (view === 'start' && !store.damaged && !store.data.active && !store.data.discussion && current.week <= course.weeks.length) {
-    start(current.week, current.day);
-  } else draw();
+  if (entry === 'start' && !store.damaged && !store.data.active && !store.data.discussion) {
+    const { completed } = progress(store.data, wall);
+    const day = course.weeks[panel.week - 1].days.findIndex((_,d) => !completed.has((panel.week - 1) * 5 + d));
+    history.replaceState(null, '', address('plan', panel.week, ''));
+    if (day >= 0) { start({ week: panel.week, day }); return; }
+  }
+  draw();
 }
